@@ -9,9 +9,13 @@
 - Edge Function `xcape-radio` para consultar o AzuraCast e enviar arquivos do Storage para a biblioteca de mídia da estação.
 - O motor de áudio é externo: AzuraCast + Liquidsoap + Icecast. O painel não mantém streaming no navegador.
 
-## Publicação do frontend
+## Publicação pelo GitHub Pages
 
-Publique o repositório no Vercel, Netlify ou serviço compatível com Vite. Configure as variáveis públicas:
+O workflow `.github/workflows/pages.yml` faz build e deploy do frontend a cada push em `main`. Na primeira ativação, configure **Settings → Pages → Build and deployment → Source: GitHub Actions**. Acompanhe o resultado na aba **Actions**. A rota administrativa usa hash (`/#admin`) para funcionar em hospedagem estática.
+
+O site publicado pelo GitHub Pages é uma camada frontend. Sem Supabase, login, biblioteca persistente, upload e dados administrativos reais permanecem indisponíveis. Sem AzuraCast, não existe AutoDJ nem transmissão contínua. GitHub Actions executa builds/deploys curtos; não é um servidor de rádio 24 horas.
+
+Para outros hosts compatíveis com Vite, configure as variáveis públicas:
 
 - `VITE_SUPABASE_URL`
 - `VITE_SUPABASE_ANON_KEY`
