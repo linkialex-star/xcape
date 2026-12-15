@@ -1,0 +1,4 @@
+project_id = "xcape-radio"
+
+[functions.xcape-radio]
+verify_jwt = true
