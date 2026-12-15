@@ -1,22 +1,39 @@
 # XCAPE Radio
 
-Plataforma web para rádio online 24/7. O frontend é separado do motor de transmissão: AzuraCast/Liquidsoap/Icecast executam o AutoDJ e a distribuição de áudio; o site consome o stream e as APIs configuradas.
+Plataforma web profissional para rádio online 24/7. O site público e o painel administrativo são construídos em React/TypeScript; a transmissão contínua é executada fora do navegador por AzuraCast, Liquidsoap e Icecast.
+
+## Aplicação
+
+- **Site do ouvinte:** player de rádio, controle de volume/mute, status, música atual, histórico de eventos e programação semanal.
+- **Painel administrativo:** acesso por Supabase Auth em `/admin`, dashboard operacional, biblioteca, playlists, AutoDJ, programação, transmissão, webcam, conexões, estatísticas, usuários e configurações.
+- **Biblioteca:** upload múltiplo para Supabase Storage privado, metadados no Postgres e sincronização de arquivos para a estação AzuraCast pela Edge Function.
+- **AutoDJ:** execução 24 horas no AzuraCast/Liquidsoap. Fechar o painel ou desligar o computador do operador não interrompe a automação no servidor.
+- **Segurança:** API key do AzuraCast e Supabase service role ficam nos secrets da Edge Function, nunca no frontend.
 
 ## Stack
-- React + TypeScript + Vite
-- Tailwind CSS
-- Supabase Auth, Postgres e Storage
-- Integração prevista com AzuraCast (stream, API e gestão de mídia)
+
+- React 18 + TypeScript + Vite
+- Tailwind CSS + lucide-react
+- Supabase Auth, Postgres, Storage e Edge Functions
+- AzuraCast + Liquidsoap + Icecast
+- LiveKit/WebRTC previsto para a camada de vídeo ao vivo
 
 ## Desenvolvimento
-1. Instale Node.js 20+.
-2. Copie `.env.example` para `.env.local` e preencha as variáveis.
-3. Execute `npm install` e `npm run dev`.
 
-Sem credenciais, o site abre em modo de demonstração visual. Isso não inicia nem simula um servidor de rádio real.
+1. Node.js 20+
+2. `cp .env.example .env.local`
+3. Preencha as variáveis públicas do Supabase e do stream.
+4. `npm ci`
+5. `npm run dev`
 
-## Infraestrutura
-Consulte [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) e [docs/DEPLOY.md](docs/DEPLOY.md). Nunca publique chaves privadas no frontend. A integração administrativa com AzuraCast deve passar por um backend seguro.
+Sem credenciais, a interface abre, mas não há transmissão real nem dados persistidos.
 
-## Estado
-Fundação inicial do produto. Os módulos de operação dependem da configuração de Supabase e de uma instância AzuraCast acessível.
+## Publicação e ativação
+
+Leia [docs/DEPLOY-XCAPE.md](docs/DEPLOY-XCAPE.md) para publicar o frontend, aplicar a migração Supabase, promover a primeira conta proprietária, configurar os secrets da Edge Function e conectar o AzuraCast.
+
+Arquitetura: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+## Limite operacional transparente
+
+O código do site e a integração estão versionados neste repositório. A rádio só entra efetivamente no ar após conectar um projeto Supabase e uma estação AzuraCast hospedada. A interface não inventa status online quando o motor não está conectado.
