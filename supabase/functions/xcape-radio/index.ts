@@ -89,6 +89,20 @@ Deno.serve(async (req) => {
         if (!createResponse.ok || !created.id) return json({ error: "AzuraCast não conseguiu criar a playlist.", details: created }, createResponse.status || 502);
         remotePlaylistId = created.id;
         await admin.from("radio_playlists").update({ azuracast_playlist_id: remotePlaylistId }).eq("id", playlist.id);
+      } else {
+        const updateResponse = await api(`playlist/${remotePlaylistId}`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            is_enabled: playlist.is_enabled,
+            order: playlist.is_random ? "shuffle" : "sequential",
+            avoid_duplicates: playlist.avoid_replay_minutes > 0,
+          }),
+        });
+        if (!updateResponse.ok) {
+          const details = await updateResponse.json().catch(() => ({}));
+          return json({ error: "Não foi possível atualizar a playlist no AzuraCast.", details }, updateResponse.status);
+        }
       }
 
       const { data: members, error: membersError } = await admin
