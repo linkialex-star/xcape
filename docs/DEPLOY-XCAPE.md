@@ -58,10 +58,12 @@ O ambiente Supabase fornece `SUPABASE_URL`, `SUPABASE_ANON_KEY` e `SUPABASE_SERV
 3. Configure playlists, rotação, ordem aleatória, regras anti-repetição, crossfade e Liquidsoap no painel AzuraCast.
 4. Copie o ID da estação e crie uma API key com as permissões necessárias para consultar a estação e gerenciar arquivos.
 5. No painel XCAPE, configure a URL pública do mount de áudio e o endpoint Now Playing.
-6. Envie músicas na Biblioteca XCAPE. Use o botão de sincronização para transferir o arquivo do Supabase Storage para a biblioteca de mídia do AzuraCast.
-7. Associe os arquivos às playlists do AzuraCast e confirme que o AutoDJ está habilitado no servidor.
+6. Envie músicas na Biblioteca XCAPE. Use o botão de sincronização da faixa para transferir o arquivo do Supabase Storage para a biblioteca de mídia do AzuraCast.
+7. Na Biblioteca XCAPE, escolha uma playlist no seletor da faixa para associá-la.
+8. Em Playlists, use **Sincronizar com AutoDJ**. A função cria a playlist correspondente no AzuraCast (se ainda não existir) e associa as faixas sincronizadas.
+9. Confirme no AzuraCast que a playlist está habilitada e que o AutoDJ da estação está ativo.
 
-**Importante:** criar uma playlist no painel XCAPE ainda registra a organização no banco da aplicação. A configuração de rotação e agendamento do AutoDJ é executada pelo AzuraCast. A integração atual sincroniza os arquivos de áudio para a estação; ela não deve ser confundida com a configuração automática de todas as regras de playlist do AzuraCast.
+**Importante:** criar uma playlist no painel XCAPE ainda registra a organização no banco da aplicação. A configuração de rotação e agendamento do AutoDJ é executada pelo AzuraCast. A integração sincroniza os arquivos de áudio, cria playlists de rotação geral e vincula as faixas marcadas. Agendamentos avançados por horário, grupos de playlists, blocos comerciais e regras especiais ainda devem ser ajustados no AzuraCast.
 
 ## Segurança e limites
 
