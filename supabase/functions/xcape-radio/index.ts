@@ -57,6 +57,58 @@ Deno.serve(async (req) => {
       const data = await response.json();
       return json(data, response.status);
     }
+    if (body.action === "sync_playlist" && typeof body.playlist_id === "string") {
+      const { data: playlist, error: playlistError } = await admin
+        .from("radio_playlists").select("*").eq("id", body.playlist_id).single();
+      if (playlistError || !playlist) return json({ error: "Playlist XCAPE não encontrada." }, 404);
+
+      let remotePlaylistId = playlist.azuracast_playlist_id;
+      if (!remotePlaylistId) {
+        const createResponse = await api("playlists", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: playlist.name,
+            source: "songs",
+            type: "default",
+            order: playlist.is_random ? "shuffle" : "sequential",
+            is_enabled: playlist.is_enabled,
+            is_jingle: playlist.playlist_type === "jingle" || playlist.playlist_type === "commercial",
+            play_per_songs: 0,
+            play_per_minutes: 0,
+            play_per_hour_minute: 0,
+            weight: 3,
+            include_in_automation: true,
+            include_in_requests: false,
+            include_in_on_demand: false,
+            avoid_duplicates: true,
+            schedule_items: [],
+          }),
+        });
+        const created = await createResponse.json().catch(() => ({}));
+        if (!createResponse.ok || !created.id) return json({ error: "AzuraCast não conseguiu criar a playlist.", details: created }, createResponse.status || 502);
+        remotePlaylistId = created.id;
+        await admin.from("radio_playlists").update({ azuracast_playlist_id: remotePlaylistId }).eq("id", playlist.id);
+      }
+
+      const { data: members, error: membersError } = await admin
+        .from("playlist_tracks").select("track_id").eq("playlist_id", playlist.id);
+      if (membersError) return json({ error: membersError.message }, 500);
+      let attached = 0;
+      for (const member of members ?? []) {
+        const { data: track } = await admin.from("music_library")
+          .select("azuracast_media_id").eq("id", member.track_id).single();
+        if (!track?.azuracast_media_id || !/^\\d+$/.test(track.azuracast_media_id)) continue;
+        const updateResponse = await api(`file/${track.azuracast_media_id}`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ playlists: [{ id: remotePlaylistId }] }),
+        });
+        if (updateResponse.ok) attached++;
+      }
+      return json({ ok: true, playlist_id: remotePlaylistId, attached, total: members?.length ?? 0,
+        message: `Playlist sincronizada; ${attached} faixa(s) vinculada(s) no AzuraCast.` });
+    }
     if (body.action === "sync_media" && typeof body.track_id === "string") {
       const { data: track, error: trackError } = await admin
         .from("music_library").select("*").eq("id", body.track_id).single();
