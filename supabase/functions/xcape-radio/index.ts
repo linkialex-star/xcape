@@ -169,7 +169,7 @@ Deno.serve(async (req) => {
         azuracast_media_id: mediaId ? String(mediaId) : null,
         updated_at: new Date().toISOString(),
       }).eq("id", track.id);
-      return json({ ok: true, message: "Arquivo enviado ao AzuraCast.", azuracast: result });
+      return json({ ok: true, media_id: mediaId, message: mediaId ? "Arquivo enviado e identificado no AzuraCast." : "Arquivo enviado, mas não foi possível identificar o ID da mídia. Confira a biblioteca do AzuraCast antes de associar à playlist.", azuracast: result });
     }
     return json({ error: "Unknown action" }, 400);
   } catch (error) {
