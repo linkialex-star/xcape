@@ -57,6 +57,18 @@ Deno.serve(async (req) => {
       const data = await response.json();
       return json(data, response.status);
     }
+    if (body.action === "delete_playlist" && typeof body.playlist_id === "string") {
+      const { data: playlist, error } = await admin.from("radio_playlists")
+        .select("*").eq("id", body.playlist_id).single();
+      if (error || !playlist) return json({ error: "Playlist XCAPE não encontrada." }, 404);
+      if (playlist.azuracast_playlist_id) {
+        const response = await api(`playlist/${playlist.azuracast_playlist_id}`, { method: "DELETE" });
+        if (!response.ok) return json({ error: "Não foi possível excluir a playlist no AzuraCast." }, response.status);
+      }
+      const { error: deleteError } = await admin.from("radio_playlists").delete().eq("id", playlist.id);
+      if (deleteError) return json({ error: deleteError.message }, 500);
+      return json({ ok: true, message: "Playlist removida do painel e do AutoDJ." });
+    }
     if (body.action === "sync_playlist" && typeof body.playlist_id === "string") {
       const { data: playlist, error: playlistError } = await admin
         .from("radio_playlists").select("*").eq("id", body.playlist_id).single();
