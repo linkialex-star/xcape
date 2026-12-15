@@ -134,7 +134,7 @@ Deno.serve(async (req) => {
       if (!mediaId) {
         const filesResponse = await api("files");
         const filesData = await filesResponse.json().catch(() => []);
-        const files = Array.isArray(filesData) ? filesData : (filesData.files ?? filesData.records ?? []);
+        const files = Array.isArray(filesData) ? filesData : (filesData?.files ?? filesData?.records ?? []);
         const match = files.find((item: any) => item.path === fileName || item.name === fileName || item.filename === fileName);
         mediaId = match?.id ?? match?.media_id ?? null;
       }
