@@ -42,7 +42,7 @@ export default function App(){
  const [track,setTrack]=useState<Track>(fallbackNowPlaying.track)
  const [listeners,setListeners]=useState<number|null>(null)
  const [live,setLive]=useState(false)
- const [history,setHistory]=useState<any[]>([]);const [songHistory,setSongHistory]=useState<any[]>([])
+ const [songHistory,setSongHistory]=useState<any[]>([])
  const [schedule,setSchedule]=useState<any[]>([])
  const [audio]=useState(()=>typeof Audio!=='undefined'?new Audio():null)
  const shouldKeepPlaying=useRef(false)
@@ -55,7 +55,7 @@ export default function App(){
  useEffect(()=>{if(audio){audio.volume=volume/100;audio.muted=muted}},[audio,volume,muted])
  useEffect(()=>{if(!supabase)return;supabase.from('station_settings').select('stream_url,nowplaying_url').limit(1).maybeSingle().then(({data})=>{if(data?.stream_url)setStreamUrl(data.stream_url);if(data?.nowplaying_url)setNowPlayingUrl(data.nowplaying_url)})},[])
  useEffect(()=>{if(!nowPlayingUrl)return;let active=true;const refresh=async()=>{try{const p=await fetchNowPlaying(nowPlayingUrl);if(active){setTrack(p.track);setListeners(p.listeners);setLive(p.isLive);setSongHistory(p.history)}}catch{if(active){setTrack(fallbackNowPlaying.track);setListeners(null);setLive(false);setSongHistory([])}}};void refresh();const t=window.setInterval(refresh,15000);return()=>{active=false;clearInterval(t)}},[nowPlayingUrl])
- useEffect(()=>{if(!supabase)return;supabase.from('broadcast_events').select('*').order('created_at',{ascending:false}).limit(8).then(({data})=>{if(data)setHistory(data)});supabase.from('program_schedule').select('*').eq('is_enabled',true).order('weekday').order('start_time').limit(12).then(({data})=>{if(data)setSchedule(data)})},[])
+ useEffect(()=>{if(!supabase)return;supabase.from('program_schedule').select('*').eq('is_enabled',true).order('weekday').order('start_time').limit(12).then(({data})=>{if(data)setSchedule(data)})},[])
  async function togglePlayback(){if(!audio||!streamUrl)return;if(playing){shouldKeepPlaying.current=false;audio.pause();setPlaying(false);return}shouldKeepPlaying.current=true;try{await audio.play();setPlaying(true)}catch{setPlaying(false)}}
  async function signIn(e:React.FormEvent){e.preventDefault();if(!supabase){setLoginError('Configure as variáveis públicas do Supabase para habilitar o acesso.');return}setBusy(true);setLoginError('');const {error}=await supabase.auth.signInWithPassword({email:loginEmail,password:loginPassword});if(error)setLoginError(error.message);setBusy(false)}
  async function signOut(){await supabase?.auth.signOut();setUser(null)}
