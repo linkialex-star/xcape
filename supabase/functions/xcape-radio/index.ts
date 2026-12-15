@@ -85,7 +85,7 @@ Deno.serve(async (req) => {
             type: "default",
             order: playlist.is_random ? "shuffle" : "sequential",
             is_enabled: playlist.is_enabled,
-            is_jingle: playlist.playlist_type === "jingle" || playlist.playlist_type === "commercial",
+            is_jingle: playlist.playlist_type === "jingle",
             play_per_songs: 0,
             play_per_minutes: 0,
             play_per_hour_minute: 0,
@@ -93,7 +93,7 @@ Deno.serve(async (req) => {
             include_in_automation: true,
             include_in_requests: false,
             include_in_on_demand: false,
-            avoid_duplicates: true,
+            avoid_duplicates: playlist.avoid_replay_minutes > 0,
             schedule_items: [],
           }),
         });
