@@ -130,10 +130,17 @@ Deno.serve(async (req) => {
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok) return json({ error: "AzuraCast recusou o arquivo.", details: result }, response.status);
-      const mediaId = result.id ?? result.media_id ?? result.unique_id ?? null;
+      let mediaId = result.id ?? result.media_id ?? result.unique_id ?? null;
+      if (!mediaId) {
+        const filesResponse = await api("files");
+        const filesData = await filesResponse.json().catch(() => []);
+        const files = Array.isArray(filesData) ? filesData : (filesData.files ?? filesData.records ?? []);
+        const match = files.find((item: any) => item.path === fileName || item.name === fileName || item.filename === fileName);
+        mediaId = match?.id ?? match?.media_id ?? null;
+      }
       await admin.from("music_library").update({
-        status: "synced",
-        azuracast_media_id: mediaId ? String(mediaId) : JSON.stringify(result),
+        status: mediaId ? "synced" : "uploaded",
+        azuracast_media_id: mediaId ? String(mediaId) : null,
         updated_at: new Date().toISOString(),
       }).eq("id", track.id);
       return json({ ok: true, message: "Arquivo enviado ao AzuraCast.", azuracast: result });
