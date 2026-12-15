@@ -48,8 +48,6 @@ export default function App(){
  const [streamUrl,setStreamUrl]=useState(import.meta.env.VITE_RADIO_STREAM_URL as string|undefined)
  const [nowPlayingUrl,setNowPlayingUrl]=useState(import.meta.env.VITE_AZURACAST_NOWPLAYING_URL as string|undefined)
  const [mobileNav,setMobileNav]=useState(false)
- const goAdmin=()=>{historyReplace('/admin');setAdmin(true)}
- const goPublic=()=>{historyReplace('/');setAdmin(false)}
  useEffect(()=>{const sync=()=>setAdmin(location.pathname.startsWith('/admin')||location.hash==='#admin');window.addEventListener('popstate',sync);return()=>window.removeEventListener('popstate',sync)},[])
  useEffect(()=>{if(!supabase){setAuthLoading(false);return}supabase.auth.getSession().then(({data})=>{setUser(data.session?.user??null);setAuthLoading(false)});const {data}=supabase.auth.onAuthStateChange((_e,s)=>setUser(s?.user??null));return()=>data.subscription.unsubscribe()},[])
  useEffect(()=>{if(!audio)return;audio.src=streamUrl||'';audio.preload='none';audio.volume=volume/100;audio.muted=muted;const ended=()=>setPlaying(false);const error=()=>setPlaying(false);audio.addEventListener('ended',ended);audio.addEventListener('error',error);return()=>{audio.pause();audio.removeEventListener('ended',ended);audio.removeEventListener('error',error);audio.src=''}},[audio,streamUrl])
