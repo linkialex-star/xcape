@@ -8,9 +8,10 @@
       (function () {
         var path = window.location.pathname.replace(/\/+$/, '')
         var base = '/xcape/'
-        var target = base
+        var target = base + window.location.search
         if (/\/admin$/.test(path)) target += '#admin'
-        window.location.replace(target + window.location.search + window.location.hash)
+        else target += window.location.hash
+        window.location.replace(target)
       })()
     </script>
   </head>
