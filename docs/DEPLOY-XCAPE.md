@@ -77,4 +77,4 @@ O ambiente Supabase fornece `SUPABASE_URL`, `SUPABASE_ANON_KEY` e `SUPABASE_SERV
 
 ## Verificação
 
-O GitHub Actions executa `npm ci` e `npm run build` em cada push/PR para validar TypeScript e build do frontend.
+O workflow do GitHub Actions está configurado para executar `npm ci` e `npm run build` em cada push/PR, validando TypeScript e o build do frontend.
