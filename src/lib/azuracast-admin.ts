@@ -9,10 +9,10 @@ export type AzuraCastAdminConfig = {
 
 export function createAzuraCastAdminClient(config: AzuraCastAdminConfig) {
   if (!config.baseUrl || !config.apiKey) throw new Error('AzuraCast server credentials are required')
-  const baseUrl = config.baseUrl.replace(/\\/$/, '')
+  const baseUrl = config.baseUrl.replace(/\/+$/, '')
 
   async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
-    const response = await fetch(`${baseUrl}/api/${path.replace(/^\\//, '')}`, {
+    const response = await fetch(\`${baseUrl}/api/\${path.replace(/^\\/+/, '')}\`, {
       ...init,
       headers: {
         'X-API-Key': config.apiKey,
@@ -23,7 +23,7 @@ export function createAzuraCastAdminClient(config: AzuraCastAdminConfig) {
     })
     if (!response.ok) {
       const detail = await response.text().catch(() => '')
-      throw new Error(`AzuraCast API HTTP ${response.status}: ${detail.slice(0, 300)}`)
+      throw new Error(\`AzuraCast API HTTP \${response.status}: \${detail.slice(0, 300)}\`)
     }
     if (response.status === 204) return undefined as T
     return response.json() as Promise<T>
