@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Activity, AudioLines, Disc3, Headphones, Menu, Mic2, Radio, RadioTower, Signal, Volume2, VolumeX, Waves } from 'lucide-react'
 import { isSupabaseConfigured } from './lib/supabase'
+import { fetchNowPlaying, fallbackNowPlaying } from './lib/nowplaying'
 
 type Track = { title: string; artist: string; artwork?: string }
 
@@ -10,7 +11,10 @@ export default function App() {
   const [playing, setPlaying] = useState(false)
   const [muted, setMuted] = useState(false)
   const [volume, setVolume] = useState(75)
-  const [track] = useState<Track>(fallbackTrack)
+  const [track, setTrack] = useState<Track>(fallbackTrack)
+  const [listenerCount, setListenerCount] = useState<number | null>(null)
+  const [isLive, setIsLive] = useState(false)
+  const nowPlayingUrl = import.meta.env.VITE_AZURACAST_NOWPLAYING_URL as string | undefined
   const [menuOpen, setMenuOpen] = useState(false)
   const streamUrl = import.meta.env.VITE_RADIO_STREAM_URL as string | undefined
   const [audio] = useState(() => typeof Audio !== 'undefined' ? new Audio() : null)
@@ -23,6 +27,30 @@ export default function App() {
     audio.muted = muted
     return () => { audio.pause(); audio.src = '' }
   }, [audio, streamUrl])
+
+  useEffect(() => {
+    if (!nowPlayingUrl) return
+    let active = true
+    const controller = new AbortController()
+    const refresh = async () => {
+      try {
+        const state = await fetchNowPlaying(nowPlayingUrl, controller.signal)
+        if (!active) return
+        setTrack(state.track)
+        setListenerCount(state.listeners)
+        setIsLive(state.isLive)
+      } catch {
+        if (active) {
+          setTrack(fallbackNowPlaying.track)
+          setListenerCount(null)
+          setIsLive(false)
+        }
+      }
+    }
+    void refresh()
+    const timer = window.setInterval(() => { void refresh() }, 15000)
+    return () => { active = false; controller.abort(); window.clearInterval(timer) }
+  }, [nowPlayingUrl])
 
   useEffect(() => { if (audio) audio.volume = volume / 100 }, [audio, volume])
   useEffect(() => { if (audio) audio.muted = muted }, [audio, muted])
@@ -63,10 +91,10 @@ export default function App() {
       <div className="relative mx-auto w-full max-w-[510px]">
         <div className="visual-orbit orbit-a"/><div className="visual-orbit orbit-b"/>
         <div className="player-card relative z-[1]">
-          <div className="flex items-center justify-between"><span className="flex items-center gap-2 text-[10px] font-bold tracking-[.2em] text-white/45"><RadioTower size={14}/> XCAPE RADIO</span><span className="flex items-center gap-2 rounded-full bg-red-400/10 px-3 py-1.5 text-[9px] font-bold tracking-[.18em] text-red-300"><span className="live-dot red"/> LIVE</span></div>
+          <div className="flex items-center justify-between"><span className="flex items-center gap-2 text-[10px] font-bold tracking-[.2em] text-white/45"><RadioTower size={14}/> XCAPE RADIO</span><span className="flex items-center gap-2 rounded-full bg-red-400/10 px-3 py-1.5 text-[9px] font-bold tracking-[.18em] text-red-300"><span className="live-dot red"/> {isLive ? "AO VIVO" : "XCAPE"}</span></div>
           <div className="artwork mt-8"><div className="art-glow"/><div className="art-ring ring-one"/><div className="art-ring ring-two"/><div className="art-center"><AudioLines size={58} strokeWidth={1.2}/></div><span className="art-label">SOUND WITHOUT LIMITS</span></div>
           <div className="mt-7 flex items-center gap-4"><div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-violet-400/10 text-violet-300"><Disc3 size={23}/></div><div className="min-w-0 flex-1"><p className="truncate font-bold">{track.title}</p><p className="mt-1 truncate text-xs text-white/40">{track.artist}</p></div><Signal className="text-violet-300" size={18}/></div>
-          <div className="mt-7 flex items-center gap-3"><div className="equalizer" aria-label="Visualizador de áudio"><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/></div><span className="text-[9px] tracking-[.16em] text-white/30">XCAPE • 24/7</span></div>
+          <div className="mt-7 flex items-center gap-3"><div className="equalizer" aria-label="Visualizador de áudio"><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/></div><span className="text-[9px] tracking-[.16em] text-white/30">XCAPE • {listenerCount === null ? "24/7" : `${listenerCount} OUVINTES`}</span></div>
           <div className="mt-6 flex items-center gap-4 border-t border-white/[.07] pt-5"><button onClick={togglePlayback} disabled={!streamUrl} className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-white text-ink transition hover:scale-105 disabled:opacity-40" aria-label={playing ? 'Pausar' : 'Reproduzir'}>{playing ? 'Ⅱ' : '▶'}</button><div className="flex flex-1 items-center gap-3"><button onClick={() => setMuted(!muted)} aria-label="Alternar mudo" className="text-white/45">{muted ? <VolumeX size={17}/> : <Volume2 size={17}/>}</button><input aria-label="Volume" type="range" min="0" max="100" value={volume} onChange={e => setVolume(Number(e.target.value))} className="volume-range w-full"/><span className="w-8 text-right text-[10px] tabular-nums text-white/40">{volume}%</span></div></div>
           {!streamUrl && <p className="mt-4 text-[10px] leading-5 text-amber-200/70">Configure VITE_RADIO_STREAM_URL para conectar o player ao seu servidor Icecast/AzuraCast.</p>}
         </div>
