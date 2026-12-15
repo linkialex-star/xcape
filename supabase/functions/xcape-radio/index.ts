@@ -40,7 +40,7 @@ Deno.serve(async (req) => {
     return json({ error: "Insufficient permissions" }, 403);
   }
 
-  const api = async (path: string, init: RequestInit = {}) => fetch(`${azuracastBase}/stations/${stationId}/${path}`, {
+  const api = async (path: string, init: RequestInit = {}) => fetch(`${azuracastBase}/station/${stationId}/${path}`, {
     ...init,
     headers: { "X-API-Key": azuracastKey, ...(init.headers ?? {}) },
   });
@@ -64,9 +64,18 @@ Deno.serve(async (req) => {
       const { data: file, error: fileError } = await admin.storage.from("xcape-audio").download(track.storage_path);
       if (fileError || !file) return json({ error: "Não foi possível baixar o arquivo do Storage." }, 502);
 
-      const form = new FormData();
-      form.append("file", file, track.storage_path.split("/").pop() || "xcape-audio.mp3");
-      const response = await api("files", { method: "POST", body: form });
+      const bytes = new Uint8Array(await file.arrayBuffer());
+      let binary = "";
+      const chunkSize = 0x8000;
+      for (let offset = 0; offset < bytes.length; offset += chunkSize) {
+        binary += String.fromCharCode(...bytes.subarray(offset, offset + chunkSize));
+      }
+      const fileName = track.storage_path.split("/").pop() || "xcape-audio.mp3";
+      const response = await api("files", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ path: fileName, file: btoa(binary) }),
+      });
       const result = await response.json().catch(() => ({}));
       if (!response.ok) return json({ error: "AzuraCast recusou o arquivo.", details: result }, response.status);
       const mediaId = result.id ?? result.media_id ?? result.unique_id ?? null;
