@@ -28,9 +28,13 @@ Plataforma web profissional para rádio online 24/7. O site público e o painel 
 
 Sem credenciais, a interface abre, mas não há transmissão real nem dados persistidos.
 
-## Publicação e ativação
+## Publicação pelo próprio GitHub
 
-Leia [docs/DEPLOY-XCAPE.md](docs/DEPLOY-XCAPE.md) para publicar o frontend, aplicar a migração Supabase, promover a primeira conta proprietária, configurar os secrets da Edge Function e conectar o AzuraCast.
+O workflow `.github/workflows/pages.yml` compila o React e publica o site no GitHub Pages a cada push em `main`. O painel administrativo é acessível pelo botão **Área administrativa** e usa rota por hash, compatível com hospedagem estática.
+
+Para ativar a publicação, em **Settings → Pages**, selecione **GitHub Actions** como fonte. Depois acompanhe **Actions → XCAPE — build and deploy GitHub Pages**. O endereço esperado do site de projeto é `https://linkialex-star.github.io/xcape/`.
+
+Leia [docs/DEPLOY-XCAPE.md](docs/DEPLOY-XCAPE.md) para a integração posterior com Supabase e AzuraCast.
 
 Arquitetura: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
