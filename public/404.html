@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>XCAPE</title>
+    <script>
+      (function () {
+        var path = window.location.pathname.replace(/\/+$/, '')
+        var base = '/xcape/'
+        var target = base + window.location.search
+        if (/\/admin$/.test(path)) target += '#admin'
+        else target += window.location.hash
+        window.location.replace(target)
+      })()
+    </script>
+  </head>
+  <body></body>
+</html>

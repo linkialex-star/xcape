@@ -7,15 +7,16 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
+    permissions:
+      contents: read
+      pages: read
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -24,10 +25,17 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
+          cache: npm
       - name: Install dependencies
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
       - name: Build XCAPE
         run: npm run build
+        env:
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
+          VITE_RADIO_STREAM_URL: ${{ vars.VITE_RADIO_STREAM_URL }}
+          VITE_RADIO_STATION_NAME: ${{ vars.VITE_RADIO_STATION_NAME }}
+          VITE_AZURACAST_NOWPLAYING_URL: ${{ vars.VITE_AZURACAST_NOWPLAYING_URL }}
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload site artifact
@@ -35,6 +43,9 @@ jobs:
         with:
           path: dist
   deploy:
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

@@ -32,7 +32,20 @@ Sem credenciais, a interface abre, mas não há transmissão real nem dados pers
 
 O workflow `.github/workflows/pages.yml` compila o React e publica o site no GitHub Pages a cada push em `main`. O painel administrativo é acessível pelo botão **Área administrativa** e usa rota por hash, compatível com hospedagem estática.
 
-Para ativar a publicação, em **Settings → Pages**, selecione **GitHub Actions** como fonte. Depois acompanhe **Actions → XCAPE — build and deploy GitHub Pages**. O endereço esperado do site de projeto é `https://linkialex-star.github.io/xcape/`.
+Para ativar a publicação, em **Settings → Pages**, selecione **GitHub Actions** como fonte. Em **Settings → Secrets and variables → Actions → Variables**, configure os valores públicos necessários para o build:
+
+- `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` para autenticação e dados do painel.
+- `VITE_RADIO_STREAM_URL` com a URL HTTPS pública do mount point Icecast/AzuraCast.
+- `VITE_AZURACAST_NOWPLAYING_URL` com o endpoint público Now Playing da estação.
+- `VITE_RADIO_STATION_NAME` (opcional; padrão `XCAPE`).
+
+Esses valores `VITE_*` são incluídos no JavaScript público. Use somente URLs e chaves públicas; nunca coloque chaves AzuraCast, `service_role`, senhas ou tokens administrativos nessas variáveis. Configure credenciais privadas como secrets no backend/Edge Function.
+
+O workflow de Pages executa `npm ci` e `npm run build` a cada push em `main`, envia `dist/` como artefato e publica via GitHub Actions. Para receber deploy, **Settings → Pages → Build and deployment → Source** deve estar definido como **GitHub Actions**. O workflow de validação roda em pull requests. A URL esperada é `https://linkialex-star.github.io/xcape/`.
+
+Se uma execução aparecer como `action_required` sem jobs, a política de aprovação do GitHub está bloqueando o workflow antes de iniciar; um administrador precisa aprovar a execução em **Actions**. Se `Configure Pages` responder `404`, habilite Pages com **GitHub Actions** em **Settings → Pages**. Essas aprovações/configurações são controladas pelo repositório, não pelo YAML.
+
+Para transmissão real, provisionar uma estação AzuraCast, configurar AutoDJ/Liquidsoap, enviar faixas e criar playlists, habilitar um mount point público HTTPS e usar suas URLs nos valores acima. O frontend não provisiona o servidor nem a biblioteca; sem um stream e endpoint acessíveis, a reprodução e os dados de transmissão não estarão disponíveis.
 
 Leia [docs/DEPLOY-XCAPE.md](docs/DEPLOY-XCAPE.md) para a integração posterior com Supabase e AzuraCast.
 
