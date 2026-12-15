@@ -124,11 +124,11 @@ Deno.serve(async (req) => {
       for (const member of members ?? []) {
         const { data: track } = await admin.from("music_library")
           .select("azuracast_media_id").eq("id", member.track_id).single();
-        if (!track?.azuracast_media_id || !/^\\d+$/.test(track.azuracast_media_id)) continue;
+        if (!track?.azuracast_media_id) continue;
         const updateResponse = await api(`file/${track.azuracast_media_id}`, {
           method: "PUT",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ playlists: [{ id: remotePlaylistId }] }),
+          body: JSON.stringify({ playlists: [remotePlaylistId] }),
         });
         if (updateResponse.ok) attached++;
       }
