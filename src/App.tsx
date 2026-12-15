@@ -45,8 +45,8 @@ export default function App(){
  const [history,setHistory]=useState<any[]>([])
  const [schedule,setSchedule]=useState<any[]>([])
  const [audio]=useState(()=>typeof Audio!=='undefined'?new Audio():null)
- const streamUrl=import.meta.env.VITE_RADIO_STREAM_URL as string|undefined
- const nowPlayingUrl=import.meta.env.VITE_AZURACAST_NOWPLAYING_URL as string|undefined
+ const [streamUrl,setStreamUrl]=useState(import.meta.env.VITE_RADIO_STREAM_URL as string|undefined)
+ const [nowPlayingUrl,setNowPlayingUrl]=useState(import.meta.env.VITE_AZURACAST_NOWPLAYING_URL as string|undefined)
  const [mobileNav,setMobileNav]=useState(false)
  const goAdmin=()=>{historyReplace('/admin');setAdmin(true)}
  const goPublic=()=>{historyReplace('/');setAdmin(false)}
@@ -54,6 +54,7 @@ export default function App(){
  useEffect(()=>{if(!supabase){setAuthLoading(false);return}supabase.auth.getSession().then(({data})=>{setUser(data.session?.user??null);setAuthLoading(false)});const {data}=supabase.auth.onAuthStateChange((_e,s)=>setUser(s?.user??null));return()=>data.subscription.unsubscribe()},[])
  useEffect(()=>{if(!audio)return;audio.src=streamUrl||'';audio.preload='none';audio.volume=volume/100;audio.muted=muted;const ended=()=>setPlaying(false);const error=()=>setPlaying(false);audio.addEventListener('ended',ended);audio.addEventListener('error',error);return()=>{audio.pause();audio.removeEventListener('ended',ended);audio.removeEventListener('error',error);audio.src=''}},[audio,streamUrl])
  useEffect(()=>{if(audio){audio.volume=volume/100;audio.muted=muted}},[audio,volume,muted])
+ useEffect(()=>{if(!supabase)return;supabase.from('station_settings').select('stream_url,nowplaying_url').limit(1).maybeSingle().then(({data})=>{if(data?.stream_url)setStreamUrl(data.stream_url);if(data?.nowplaying_url)setNowPlayingUrl(data.nowplaying_url)})},[])
  useEffect(()=>{if(!nowPlayingUrl)return;let active=true;const refresh=async()=>{try{const p=await fetchNowPlaying(nowPlayingUrl);if(active){setTrack(p.track);setListeners(p.listeners);setLive(p.isLive)}}catch{if(active){setTrack(fallbackNowPlaying.track);setListeners(null);setLive(false)}}};void refresh();const t=window.setInterval(refresh,15000);return()=>{active=false;clearInterval(t)}},[nowPlayingUrl])
  useEffect(()=>{if(!supabase)return;supabase.from('broadcast_events').select('*').order('created_at',{ascending:false}).limit(8).then(({data})=>{if(data)setHistory(data)});supabase.from('program_schedule').select('*').eq('is_enabled',true).order('weekday').order('start_time').limit(12).then(({data})=>{if(data)setSchedule(data)})},[])
  async function togglePlayback(){if(!audio||!streamUrl)return;if(playing){audio.pause();setPlaying(false);return}try{await audio.play();setPlaying(true)}catch{setPlaying(false)}}
