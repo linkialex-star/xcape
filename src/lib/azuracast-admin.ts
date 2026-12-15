@@ -12,7 +12,8 @@ export function createAzuraCastAdminClient(config: AzuraCastAdminConfig) {
   const baseUrl = config.baseUrl.replace(/\/+$/, '')
 
   async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
-    const response = await fetch(\`${baseUrl}/api/\${path.replace(/^\\/+/, '')}\`, {
+    const cleanPath = path.replace(/^\/+/, '')
+    const response = await fetch(baseUrl + '/api/' + cleanPath, {
       ...init,
       headers: {
         'X-API-Key': config.apiKey,
@@ -23,7 +24,7 @@ export function createAzuraCastAdminClient(config: AzuraCastAdminConfig) {
     })
     if (!response.ok) {
       const detail = await response.text().catch(() => '')
-      throw new Error(\`AzuraCast API HTTP \${response.status}: \${detail.slice(0, 300)}\`)
+      throw new Error('AzuraCast API HTTP ' + response.status + ': ' + detail.slice(0, 300))
     }
     if (response.status === 204) return undefined as T
     return response.json() as Promise<T>
