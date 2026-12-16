@@ -42,6 +42,7 @@ jobs:
           done
           grep -q '"playing":false' /tmp/xcape-status.json
           curl -fsS -X POST http://127.0.0.1:8789/api/upload -H 'x-xcape-password: ci-xcape-password-for-tests-2026' -H 'x-file-name: ci-test.mp3' --data-binary 'fake-mp3-test-data' >/tmp/xcape-upload.json
+          curl -fsS -X POST http://127.0.0.1:8789/api/control -H 'x-xcape-password: ci-xcape-password-for-tests-2026' -H 'Content-Type: application/json' -d '{"action":"repeat","value":false}' >/dev/null
           curl -fsS -X POST http://127.0.0.1:8789/api/control -H 'x-xcape-password: ci-xcape-password-for-tests-2026' -H 'Content-Type: application/json' -d '{"action":"play"}' >/tmp/xcape-control.json
           grep -q '"playing":true' /tmp/xcape-control.json
           curl -fsS http://127.0.0.1:8789/ >/dev/null
