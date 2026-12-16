@@ -103,6 +103,10 @@ const server=http.createServer(async(req,res)=>{
     res.on('close',()=>clients.delete(res));
     return;
   }
+  if(req.method==='POST' && url.pathname==='/api/auth') {
+    if(!requireAdmin(req,res)) return;
+    return json(res,200,{ok:true});
+  }
   if(req.method==='POST' && url.pathname==='/api/upload') {
     if(!requireAdmin(req,res)) return;
     try {
