@@ -118,4 +118,14 @@ A primeira versão operacional da XCAPE foi implementada sem provedores externos
 - Implementado AutoDJ local e monitor de reprodução no painel.
 - Removidas dependências de streaming externo da experiência operacional; nenhuma credencial ou segredo foi incluído.
 - A biblioteca persiste no navegador por IndexedDB e é compartilhada entre as páginas públicas/admin no mesmo navegador e origem.
-- Validação pendente: aguardar GitHub Actions concluir o build/deploy e testar reprodução com arquivos reais no navegador. A execução do workflow, por si só, não valida codecs ou reprodução em todos os dispositivos.
+- O build e o deploy do GitHub Actions foram concluídos com sucesso no commit `3205cdfd`; isso confirma a publicação do artefato, mas não substitui o teste de reprodução com arquivos reais em cada navegador.
+
+
+### Correção operacional — 16/12/2026
+
+- Corrigida a inicialização do painel: os controles de reproduzir/pausar, faixa anterior/próxima, volume e progresso agora também são conectados na página administrativa.
+- Removido o acionamento programático duplicado do seletor de arquivos dentro do rótulo de upload, que podia abrir o seletor de forma inconsistente em alguns navegadores.
+- Definido volume inicial de 72% no player público quando ainda não há preferência salva.
+- Sincronizados os arquivos-fonte `radio.js` e `public/radio.js`.
+- O workflow anterior confirmou build e deploy bem-sucedidos; a nova correção aguarda a execução do workflow após este commit.
+- Limitação mantida: o AutoDJ iniciado no painel toca na própria aba/dispositivo. O player público é uma segunda instância local; isso não distribui áudio para ouvintes remotos nem mantém transmissão 24/7.
