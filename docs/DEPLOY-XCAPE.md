@@ -3,7 +3,7 @@
 ## O que está no repositório
 
 - Site público responsivo com player HTML5, volume/mute e metadados Now Playing.
-- Painel administrativo em `/admin`, protegido por Supabase Auth.
+- Painel administrativo em `/#admin`, protegido por Supabase Auth.
 - Biblioteca de áudio no Supabase Storage, metadados no Postgres e ação de sincronização para AzuraCast.
 - Gestão inicial de playlists e tela de operação AutoDJ.
 - Edge Function `xcape-radio` para consultar o AzuraCast e enviar arquivos do Storage para a biblioteca de mídia da estação.
