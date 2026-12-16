@@ -506,3 +506,31 @@ O comando apenas consulta estado, containers, portas e log; não reinicia nem mo
 - Operação 24/7: **não confirmada**.
 
 **Regra de continuidade:** não reinstalar, reiniciar ou abrir novas portas antes de analisar a saída de diagnóstico acima.
+
+
+## Teste de autenticação Google — 16/12/2026
+
+### Verificações realizadas nesta sessão
+
+- Revisado o fluxo de autenticação em `src/App.tsx`: o botão chama `supabase.auth.signInWithOAuth({ provider: 'google' })`, solicita seleção de conta e define o retorno para a URL base publicada com a rota `#admin`.
+- Confirmado que o painel só aceita a conta proprietária `linkialex@gmail.com`; outras contas são encerradas pelo frontend.
+- Confirmado que o workflow de Pages injeta `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` no build a partir das GitHub Actions Variables.
+- Tentada a abertura do site publicado pelo ambiente de verificação desta sessão; a ferramenta não conseguiu acessar a página. Isso não comprova falha do site, mas impediu executar o fluxo interativo no navegador.
+
+### Resultado e limites
+
+**Resultado: teste ponta a ponta não concluído.** A revisão do código confirma a implementação do início do OAuth, mas não comprova que as variáveis públicas estejam preenchidas, que o provedor Google esteja efetivamente habilitado no projeto Supabase correto, que o Client ID/Secret e callback estejam válidos, nem que o usuário retorne autenticado.
+
+Não foi possível clicar no botão, selecionar a conta Google e observar a sessão real nesta sessão. Também não é possível ler valores de GitHub Actions Variables ou credenciais privadas por meio desta verificação. Nenhuma credencial foi solicitada, exposta ou alterada.
+
+### Teste manual de aceite necessário
+
+1. Abrir `https://linkialex-star.github.io/xcape/#admin` em uma janela normal do navegador.
+2. Clicar em **Continuar com Google** e selecionar `linkialex@gmail.com`.
+3. Confirmar retorno para `https://linkialex-star.github.io/xcape/#admin` com o painel administrativo aberto.
+4. Confirmar que a sessão persiste após atualizar a página.
+5. Fazer logout e repetir com outra conta Google; o acesso deve ser recusado.
+
+Se falhar, registrar a mensagem exata exibida pelo Google ou pelo painel. Não compartilhar Client Secret, tokens, cookies ou chaves privadas.
+
+**Status:** código revisado; autenticação Google real ainda **não homologada** até concluir os passos manuais acima.
