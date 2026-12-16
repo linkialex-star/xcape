@@ -1,24 +1,31 @@
-# Arquitetura XCAPE — vigente
+# Arquitetura XCAPE — GitHub + Azure
 
-Consulte o [README.md](../README.md) para o estado operacional completo.
+Consulte o [README.md](../README.md) para o estado operacional e as etapas de ativação.
 
-## Componentes ativos
+## Componentes
 
-1. **GitHub Pages:** entrega o site estático.
-2. **GitHub Actions:** build e deploy de `dist`.
-3. **GitHub Music:** MP3 públicos em `public/music/`; player HTML5 local no navegador.
-4. **Public playlists:** curadoria e embed externo do Spotify.
-5. **Studio:** interface administrativa em `public/adm.html`, liberada após validação de token GitHub com permissão Contents: Read and write.
-6. **Live Broadcast:** espaço de interface reservado, atualmente em manutenção.
+1. **GitHub:** repositório oficial, histórico, CI/CD e documentação.
+2. **GitHub Pages:** hospedagem do frontend estático.
+3. **GitHub Actions:** build, validação e publicação do site; workflow manual de provisionamento Azure.
+4. **Azure Linux VM:** host persistente do motor de rádio.
+5. **AzuraCast + Liquidsoap + Icecast:** biblioteca, playlists, AutoDJ e entrega do stream.
+6. **GitHub OIDC:** autenticação federada dos workflows no Azure, sem senha ou client secret armazenado.
 
-## Não implementado / não presumir ativo
+## Separação de responsabilidades
 
-- Não existe daemon AutoDJ no GitHub Pages.
-- Não existe stream central compartilhado.
-- Não existe sincronização de faixa entre ouvintes.
-- Não há servidor AzuraCast, Icecast, Liquidsoap ou Shoutcast configurado pelo site.
-- Não há credenciais de servidor versionadas.
+- GitHub Pages entrega HTML/CSS/JS; não mantém daemon de áudio.
+- GitHub Actions executa tarefas temporárias; não transmite áudio 24/7.
+- Azure VM mantém Docker/AzuraCast/Liquidsoap/Icecast ativos.
+- O navegador recebe um único stream público HTTPS e metadados publicados pela estação.
 
-## Próxima etapa para Live
+## Segurança
 
-Escolher e provisionar um servidor de streaming com AutoDJ; configurar mount/URL pública e endpoint de metadados; validar transmissão externa e somente então habilitar o player Live. Manter chaves de API e senhas em secrets do provedor, nunca em assets públicos.
+- Não versionar senhas, tokens, client secrets ou chaves privadas.
+- Usar OIDC e permissões mínimas para automação.
+- Restringir SSH por IP e não expor portas administrativas desnecessárias.
+- Não publicar credenciais em variáveis Vite ou no frontend.
+- Confirmar custos e orçamento antes de criar recursos pagos.
+
+## Estado
+
+O frontend e os workflows estão versionados. Azure, VM, estação, AutoDJ e stream só serão marcados como ativos após provisionamento e testes externos documentados.
