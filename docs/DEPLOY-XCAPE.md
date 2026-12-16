@@ -16,7 +16,7 @@ A URL só deve ser divulgada como ativa depois de uma execução Pages concluíd
 
 ## Catálogo de áudio
 
-O catálogo ativo está em `public/music/catalog.json`; os arquivos de áudio versionados devem ficar em `public/music/`. O manifesto tem a forma:
+O catálogo ativo está em `public/music/catalog.json`; os arquivos de áudio versionados devem ficar em `public/music/`. Cada faixa deve ser não vazia e pode ter até 50 MiB. O manifesto tem a forma:
 
 ```json
 {

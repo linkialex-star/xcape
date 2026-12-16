@@ -22,3 +22,21 @@ test('requires every catalog file to exist under the public directory', async t 
     'tracks[2].file resolves outside public/: ../outside.mp3.',
   ])
 })
+
+test('rejects empty and oversized track files', async t => {
+  const publicRoot = await mkdtemp(join(tmpdir(), 'xcape-music-limits-'))
+  t.after(() => rm(publicRoot, { recursive: true, force: true }))
+  await mkdir(join(publicRoot, 'music'))
+  await writeFile(join(publicRoot, 'music', 'empty.mp3'), '')
+  await writeFile(join(publicRoot, 'music', 'large.mp3'), Buffer.alloc(101, 1))
+
+  const errors = await validateMusicFiles([
+    { file: 'music/empty.mp3' },
+    { file: 'music/large.mp3' },
+  ], publicRoot, 100)
+
+  assert.deepEqual(errors, [
+    'tracks[0].file is empty: music/empty.mp3.',
+    'tracks[1].file exceeds 100 bytes: music/large.mp3.',
+  ])
+})

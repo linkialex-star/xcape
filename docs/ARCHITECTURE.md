@@ -38,7 +38,7 @@ Cada navegador carrega e reproduz sua própria sequência. O avanço automático
 - Nunca guardar segredos no frontend, em arquivos versionados ou em variáveis `VITE_*`.
 - Publicar somente músicas próprias, licenciadas ou autorizadas.
 - Não permitir que nomes/URLs de faixas no manifesto executem HTML ou scripts.
-- Validar metadados obrigatórios, extensões permitidas, caminhos relativos e existência dos arquivos no workflow. A primeira versão ainda não define limite máximo de tamanho nem inspeciona o conteúdo MIME.
+- Validar metadados obrigatórios, extensões permitidas, caminhos relativos, existência e tamanho dos arquivos no workflow. Cada faixa pode ter até 50 MiB e não pode estar vazia. A primeira versão não inspeciona o conteúdo MIME por assinatura.
 
 ## Evolução
 

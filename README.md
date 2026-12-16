@@ -73,10 +73,12 @@ Após a prova de áudio: identidade visual final, programação, histórico comp
 - O projeto usa React 18 + TypeScript + Vite. O player público lê `public/music/catalog.json`; cada arquivo de áudio deve estar versionado em `public/music/`.
 - `src/lib/browser-autodj.js` implementa validação de metadados e seleção sequencial/aleatória. `scripts/validate-music-catalog.mjs` valida também a existência dos arquivos locais.
 - `npm test` executa testes Node.js integrados para catálogo e seleção. `npm run validate:music` aceita um catálogo vazio (com aviso) e rejeita caminhos inválidos ou arquivos ausentes.
+- Cada faixa deve ser não vazia e ter no máximo 50 MiB. O catálogo valida extensão permitida, caminho relativo, arquivo regular e limite de tamanho; não inspeciona o conteúdo MIME por assinatura.
 - O painel Supabase/AzuraCast permanece no código como integração legada; não é necessário para o caminho crítico da escuta GitHub-native.
 - O workflow `.github/workflows/pages.yml` publica o frontend em `main`; o Pages precisa estar habilitado em **Settings → Pages → Build and deployment → Source → GitHub Actions**.
 - O catálogo é carregado sob `import.meta.env.BASE_URL`, compatível com o prefixo `/xcape/` do Vite/GitHub Pages.
 - O navegador exige gesto do usuário para iniciar áudio. Erros de carregamento são expostos no player e o ouvinte pode pular a faixa.
+- Após uma falha de reprodução com mais de uma faixa disponível, o player aguarda alguns segundos e tenta a próxima faixa automaticamente. Isso não substitui dados reais nem confirma que o áudio falhou por causa específica.
 - Áudio no repositório/Pages consome armazenamento e tráfego. Não usar Git LFS como se fosse CDN de streaming; observe tamanho e tráfego antes de publicar um catálogo grande.
 - Não colocar senhas, tokens, chaves privadas ou credenciais em arquivos do repositório, no manifesto ou em variáveis `VITE_*`.
 - Nenhuma faixa comercial deve ser publicada sem autorização/licença adequada.
