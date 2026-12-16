@@ -51,6 +51,60 @@ Leia [docs/DEPLOY-XCAPE.md](docs/DEPLOY-XCAPE.md) para a integração posterior 
 
 Arquitetura: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
+
+## Integração alternativa — Listen2MyRadio / Shoutcast
+
+Em 15/12/2026 foi disponibilizado um servidor Shoutcast do Listen2MyRadio para a XCAPE. Esta é uma alternativa de transmissão externa à estação AzuraCast prevista originalmente no projeto.
+
+### Dados não secretos do servidor
+
+- **Protocolo:** Shoutcast
+- **Hostname:** `uk15freenew.listen2myradio.com`
+- **IP:** `37.157.242.101`
+- **Porta:** `8131`
+- **Página de administração Shoutcast:** [abrir painel do servidor](http://uk15freenew.listen2myradio.com:8131/index.html)
+- **Páginas oficiais de audição:**
+  - [xcape.radio12345.com](http://xcape.radio12345.com)
+  - [xcape.radiostream321.com](http://xcape.radiostream321.com)
+  - [xcape.radiostream123.com](http://xcape.radiostream123.com)
+
+**Não versionar senhas:** a senha de transmissão e a senha administrativa não fazem parte deste README, do código-fonte, de variáveis `VITE_*), de commits ou de logs. Como essas credenciais foram compartilhadas em uma conversa, recomenda-se alterá-las no painel do provedor antes de colocar a estação em produção.
+
+### Compatibilidade com o player XCAPE
+
+O frontend já possui um player HTML5 baseado em `Audio()`. Ele aceita uma URL pública de áudio em `VITE_RADIO_STREAM_URL` ou no campo **URL pública do stream** das configurações da estação. Isso, por si só, não garante compatibilidade com qualquer hospedagem.
+
+O material oficial do Listen2MyRadio informa que, no serviço gratuito, a escuta deve ocorrer nas páginas fornecidas pelo provedor; conexões externas por players próprios podem ser bloqueadas e o uso do stream fora da plataforma é restringido pelos termos do serviço. Consulte:
+- [Tutorial oficial de transmissão e audição no serviço gratuito](https://mobile.listen2myradio.com/tutorials/Free%20Service%20-%20Broadcasting%20with%20Shoutcast%20DSP%20plugin.pdf)
+- [Suporte oficial — problemas de escuta e conexões externas](https://www.listen2myradio.com/support.php)
+- [Termos oficiais de uso](https://www.listen2myradio.com/company-terms-of-use.php)
+
+**Decisão técnica para a conta atual:** não configurar o endereço IP/porta como fonte direta do player XCAPE, nem implementar proxy, iframe ou outro mecanismo para contornar a restrição do plano. A integração segura nesta etapa é oferecer, no site XCAPE, um link/botão que abra uma das páginas oficiais de audição do provedor. A reprodução continuará hospedada na página do Listen2MyRadio, não dentro do player nativo XCAPE.
+
+Para habilitar reprodução nativa dentro do WebApp, será necessário confirmar com o provedor um plano/permissão que autorize explicitamente embedding e acesso direto ao stream, ou migrar para um servidor que forneça uma URL pública de áudio compatível com players HTML5. Após essa confirmação, testar a URL real em navegador, HTTPS/mixed content, tipo MIME, redirecionamentos e disponibilidade externa antes de ativar a configuração.
+
+### AutoDJ e biblioteca musical: limites da integração
+
+Os dados de hostname, IP, porta e painel Shoutcast não comprovam que a conta disponibilize AutoDJ, FTP de mídia, API de gerenciamento ou sincronização de playlists. Portanto:
+
+- O servidor Listen2MyRadio pode ser tratado como destino de uma transmissão Shoutcast externa, por exemplo, de um software de transmissão ao vivo compatível.
+- A biblioteca XCAPE no Supabase e as playlists do painel não passam a alimentar automaticamente o Listen2MyRadio.
+- A sincronização de mídia, playlists e AutoDJ implementada atualmente no projeto continua específica para a integração AzuraCast.
+- Não exibir **AutoDJ ativo** apenas porque o servidor Shoutcast está acessível. O estado do motor deve ser confirmado separadamente no provedor.
+- Antes de prometer operação 24/7, confirmar se o plano oferece AutoDJ no servidor ou manter um encoder/automação compatível conectado continuamente.
+
+### Próximas etapas
+
+1. Alterar as duas credenciais expostas e guardá-las apenas no gerenciador seguro do operador.
+2. Confirmar no painel do Listen2MyRadio se há AutoDJ e quais recursos estão incluídos na conta.
+3. Manter os links oficiais de audição disponíveis na experiência pública XCAPE enquanto o plano não autorizar embedding.
+4. Solicitar ao provedor confirmação expressa sobre reprodução em player HTML5 próprio e uso em domínio externo.
+5. Se houver autorização, obter a URL direta oficial do stream e executar teste de reprodução antes de preencher `VITE_RADIO_STREAM_URL` ou `station_settings.stream_url`.
+6. Manter AzuraCast como opção de evolução caso a XCAPE precise controlar biblioteca, playlists, rotação, crossfade e AutoDJ por integração de API.
+
+**Status desta integração:** servidor Shoutcast identificado; páginas oficiais de audição identificadas; player nativo ainda não homologado; AutoDJ e sincronização XCAPE–Listen2MyRadio não comprovados. Não declarar a rádio integrada ou operacional dentro do WebApp até concluir os testes e confirmar as permissões do provedor.
+
+
 ## Limite operacional transparente
 
 O código do site e a integração estão versionados neste repositório. A rádio só entra efetivamente no ar após conectar um projeto Supabase e uma estação AzuraCast hospedada. A interface não inventa status online quando o motor não está conectado.
