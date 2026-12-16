@@ -68,7 +68,7 @@ Em 15/12/2026 foi disponibilizado um servidor Shoutcast do Listen2MyRadio para a
   - [xcape.radiostream321.com](http://xcape.radiostream321.com)
   - [xcape.radiostream123.com](http://xcape.radiostream123.com)
 
-**Não versionar senhas:** a senha de transmissão e a senha administrativa não fazem parte deste README, do código-fonte, de variáveis `VITE_*), de commits ou de logs. Como essas credenciais foram compartilhadas em uma conversa, recomenda-se alterá-las no painel do provedor antes de colocar a estação em produção.
+**Não versionar senhas:** a senha de transmissão e a senha administrativa não fazem parte deste README, do código-fonte, de variáveis `VITE_*`, de commits ou de logs. Como essas credenciais foram compartilhadas em uma conversa, recomenda-se alterá-las no painel do provedor antes de colocar a estação em produção.
 
 ### Compatibilidade com o player XCAPE
 
