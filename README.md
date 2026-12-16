@@ -237,3 +237,14 @@ Foi adicionado o instalador idempotente `scripts/install-azuracast.sh` e o proce
 - O workflow GitHub Pages executa npm ci, npm run build e valida os assets de rádio existentes antes do deploy.
 - Após cada alteração, conferir o resultado em Actions. A conclusão do commit não significa que o site já foi publicado.
 - Critérios de aceite: player público toca o stream Azure em rede externa; música atual e status refletem Now Playing; AutoDJ continua com navegador/painel fechados; Studio monitora o mesmo stream; credenciais não aparecem no bundle.
+
+## Acesso administrativo — Google OAuth
+
+- Conta proprietária autorizada: `linkialex@gmail.com`.
+- O login do Studio usa o botão **Continuar com Google**; autenticação por e-mail/senha foi retirada da interface.
+- O frontend rejeita sessões de qualquer outro endereço. A Edge Function valida novamente o e-mail autorizado e exige perfil de equipe.
+- A migration `supabase/migrations/202612160002_google_owner_auth.sql` promove a conta proprietária para `owner`.
+- Para ativar OAuth, habilitar o provedor Google no Supabase Auth, cadastrar o callback no Google Cloud Console, adicionar a URL do GitHub Pages à allowlist e configurar `VITE_SUPABASE_URL` + `VITE_SUPABASE_ANON_KEY` nas Actions Variables. Instruções detalhadas em [docs/DEPLOY-XCAPE.md](docs/DEPLOY-XCAPE.md).
+- Client Secret Google, Supabase service role e API key AzuraCast nunca devem ser commitados.
+
+**Estado da ativação:** o fluxo de login Google e a restrição por e-mail estão implementados no código. O login real depende de habilitar o provedor no painel Supabase e inserir as credenciais OAuth/variáveis públicas, que não estão disponíveis no repositório.
