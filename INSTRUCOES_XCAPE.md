@@ -152,3 +152,53 @@ Não inventar URLs, chaves, usuários, senhas, IDs de estação ou estado de ser
 ## Primeira ação do agente
 
 Antes de escrever código, produzir um diagnóstico curto do estado atual do deploy, Supabase, Edge Function, AzuraCast, Icecast e AutoDJ. Identificar o próximo bloqueio concreto. Priorizar colocar uma estação de teste tocando continuamente no AzuraCast e só depois validar o player público de ponta a ponta.
+
+
+---
+
+## Registro de continuidade — 16/12/2026
+
+Esta seção registra o estado observado na retomada mais recente. Ela prevalece sobre qualquer status operacional anterior que esteja desatualizado.
+
+### Commits mais recentes na branch main
+
+- `c1604f1a86d1448bb678e8d64abc220066b3dd54` — ajuste do README para explicitar a rota hash do painel.
+- `28a7d1139a365c4855ba03d04be8505630c1501f` — documentação de deploy com rota `/#admin`.
+- `348f32270c1a7c9d1aadcf440b9d4fd491170687` — alinhamento do workflow de CI ao Node.js 22.
+- HEAD observado na consulta: `348f32270c1a7c9d1aadcf440b9d4fd491170687`.
+
+### Último estado do GitHub Actions
+
+- Run [#32](https://github.com/linkialex-star/xcape/actions/runs/49681182099), push do commit `348f322`: instalação e build passaram; `Configure Pages` falhou; upload e deploy foram ignorados.
+- Run [#30](https://github.com/linkialex-star/xcape/actions/runs/49681169957), push do commit `c1604f1`: instalação e build passaram; `Configure Pages` falhou; deploy ignorado.
+- Run #31 foi cancelado por sobreposição de pushes.
+- A API do repositório retornou `has_pages: false`.
+- Diagnóstico atual: o pipeline chega até o build com sucesso. O bloqueio permanece na ativação/configuração administrativa do GitHub Pages. Não criar workaround que simule deploy ou oculte falha.
+
+### Revisão de rotas/documentação
+
+- A implementação de `src/App.tsx` identifica o painel pela hash `#admin` ou pelo sufixo `/admin`; a navegação do site usa `/#admin`.
+- `docs/DEPLOY-XCAPE.md` já descreve `/#admin`.
+- O README ainda contém uma ocorrência antiga de `/admin` na descrição do painel. Corrigir essa inconsistência na próxima edição do README.
+- O endereço `https://linkialex-star.github.io/xcape/` continua sendo apenas o endereço esperado. Não foi validado como publicado.
+
+### Próximas ações — ordem recomendada
+
+1. Corrigir a ocorrência antiga de `/admin` no README para `/#admin`.
+2. Inspecionar o log completo de `Configure Pages` no run #32 e confirmar que o erro continua sendo falta de ativação/permissão Pages.
+3. Aguardar o proprietário habilitar **Settings → Pages → Build and deployment → Source → GitHub Actions**. Não alegar que o agente consegue alterar essa configuração com o token atual.
+4. Após a ativação, disparar/acompanhar um workflow, confirmar build, upload de artifact e deploy concluídos.
+5. Testar HTTP do site e abrir a rota `/#admin`; verificar o comportamento sem Supabase configurado.
+6. Continuar a auditoria Supabase: migrations em ordem, compatibilidade com schema legado, RLS, Storage privado, criação do owner e deploy da Edge Function. Não aplicar migrations sem projeto Supabase identificado e acesso autorizado.
+7. Continuar a integração AzuraCast: confirmar estação, ID, URL base/API, mount Icecast, endpoint Now Playing e secrets do backend. Não inventar valores.
+8. Validar AutoDJ com uma faixa de teste real e reprodução externa contínua. Sem host persistente para AzuraCast/Liquidsoap/Icecast, não existe AutoDJ 24/7; GitHub Pages/Actions não substituem esse host.
+
+### Limites e critérios de relato
+
+- Build aprovado não significa site publicado.
+- Site publicado não significa Supabase operacional.
+- Biblioteca/playlist cadastrada no banco não significa faixa sincronizada no AzuraCast.
+- Tela AutoDJ não significa motor AutoDJ ativo.
+- Somente marcar rádio no ar após stream real acessível e reprodução externa confirmada.
+- Nunca inserir credenciais administrativas, tokens ou service role no repositório, frontend ou variáveis `VITE_*`.
+
