@@ -1,67 +1,7 @@
 <!doctype html>
-<html lang="pt-BR">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#09090d">
-  <meta name="description" content="XCAPE Radio — sua rádio, sua frequência. Pop, música e descobertas.">
-  <title>XCAPE — Radio</title>
-  <link rel="stylesheet" href="./radio.css">
-  <script defer src="./radio.js"></script>
-</head>
-<body data-page="public">
-<header class="wrap">
-  <a class="brand" href="./">XCAPE<i>.</i></a>
-  <nav aria-label="Navegação principal">
-    <a href="#ouvir">OUVIR</a>
-    <a href="./adm.html">ADMINISTRAÇÃO ↗</a>
-  </nav>
-</header>
-<main class="wrap">
-  <section class="hero">
-    <div>
-      <div class="eyebrow">SUA RÁDIO. SUA FREQUÊNCIA.</div>
-      <h1>SINTA A<br><span>FREQUÊNCIA.</span></h1>
-      <p class="lead">Uma seleção de pop para acompanhar seu momento. Descubra sons, revisite favoritos e fique na frequência XCAPE.</p>
-      <div class="toolbar" style="margin-top:26px">
-        <a class="btn primary" href="#ouvir">OUVIR AGORA ↓</a>
-      </div>
-    </div>
-    <aside class="panel playlist-panel">
-      <div class="onair"><span>XCAPE RADIO</span><span><i class="dot active"></i>PLAYLIST EM DESTAQUE</span></div>
-      <div class="disc"></div>
-      <div class="eyebrow">POP · 2026</div>
-      <div class="track-title">TOP POP 2026</div>
-      <div class="track-artist">Uma seleção pública do Spotify</div>
-    </aside>
-  </section>
-
-  <section class="section" id="ouvir">
-    <div class="section-head">
-      <div>
-        <div class="eyebrow">SINTONIZE AGORA</div>
-        <h2>Na frequência</h2>
-        <p class="muted">Dê o play e aproveite a seleção pop.</p>
-      </div>
-    </div>
-    <div class="panel spotify-panel">
-      <iframe
-        id="spotify-embed"
-        title="Playlist TOP POP 2026 do Spotify"
-        src="https://open.spotify.com/embed/playlist/37i9dQZF1DX2vTOtsQ5Isl?utm_source=generator&theme=0"
-        width="100%"
-        height="500"
-        style="border:0;border-radius:12px"
-        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-        loading="lazy">
-      </iframe>
-    </div>
-  </section>
-</main>
-<footer class="wrap">
-  <span>© <span id="year"></span> XCAPE RADIO</span>
-  <span>SUA RÁDIO. SUA FREQUÊNCIA.</span>
-</footer>
-<script>document.getElementById('year').textContent=new Date().getFullYear()</script>
-</body>
-</html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#09090d"><meta name="description" content="XCAPE Radio — sua rádio, sua frequência. Pop, música e descobertas."><title>XCAPE — Radio</title><link rel="stylesheet" href="./radio.css"><script defer src="./radio.js"></script></head>
+<body data-page="public"><header class="wrap"><a class="brand" href="./">XCAPE<i>.</i></a><nav aria-label="Navegação principal"><a href="#ouvir">OUVIR</a><a href="./adm.html">ADMINISTRAÇÃO ↗</a></nav></header>
+<main class="wrap"><section class="hero"><div><div class="eyebrow">SUA RÁDIO. SUA FREQUÊNCIA.</div><h1>SINTA A<br><span>FREQUÊNCIA.</span></h1><p class="lead">Uma seleção de pop para acompanhar seu momento. Descubra sons, revisite favoritos e fique na frequência XCAPE.</p><div class="toolbar" style="margin-top:26px"><a class="btn primary" href="#ouvir">OUVIR AGORA ↓</a></div></div><aside class="panel playlist-panel"><div class="onair"><span>XCAPE RADIO</span><span><i class="dot active"></i>GITHUB MUSIC</span></div><div class="disc"></div><div class="eyebrow">POP · PLAYLIST XCAPE</div><div class="track-title">YOUR FREQUENCY</div><div class="track-artist">Músicas hospedadas no GitHub</div></aside></section>
+<section class="section" id="ouvir"><div class="section-head"><div><div class="eyebrow">SINTONIZE AGORA</div><h2>Na frequência</h2><p class="muted">Escolha uma faixa e deixe o AutoDJ seguir a programação neste navegador.</p></div></div>
+<div class="panel github-player"><div class="github-player-top"><div><div class="eyebrow">XCAPE PLAYER</div><div class="track-title" id="track-title">A frequência é sua</div><div class="track-artist" id="track-artist">Carregando biblioteca musical…</div></div><span class="studio-live"><i class="dot" id="live-dot"></i><span id="deck-state">STOPPED</span></span></div><div class="deck-controls"><button class="control" id="prev" title="Faixa anterior">|◀</button><button class="control main" id="play" title="Reproduzir ou pausar">▶</button><button class="control" id="next" title="Próxima faixa">▶|</button></div><div class="github-player-bottom"><span id="now-playing">Nenhuma faixa em reprodução</span><label>VOLUME <input id="volume" type="range" min="0" max="100" value="75"></label></div><div id="track-list" class="public-track-list"><div class="empty">Carregando músicas do GitHub…</div></div><div id="status" role="status" class="studio-message">Conectando à biblioteca XCAPE.</div></div></section></main>
+<footer class="wrap"><span>© <span id="year"></span> XCAPE RADIO</span><span>SUA RÁDIO. SUA FREQUÊNCIA.</span></footer><script>document.getElementById('year').textContent=new Date().getFullYear()</script></body></html>
