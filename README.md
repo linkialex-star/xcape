@@ -30,7 +30,7 @@ Sem credenciais, a interface abre, mas não há transmissão real nem dados pers
 
 ## Publicação pelo próprio GitHub
 
-O workflow `.github/workflows/pages.yml` compila o React e publica o site no GitHub Pages a cada push em `main`. O painel administrativo é acessível pelo botão **Área administrativa** e usa rota por hash, compatível com hospedagem estática.
+O workflow `.github/workflows/pages.yml` compila o React e publica o site no GitHub Pages a cada push em `main`. O painel administrativo é acessível pelo botão **Área administrativa** e pela rota `/#admin`, compatível com hospedagem estática.
 
 Para ativar a publicação, em **Settings → Pages**, selecione **GitHub Actions** como fonte. Em **Settings → Secrets and variables → Actions → Variables**, configure os valores públicos necessários para o build:
 
