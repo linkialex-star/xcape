@@ -132,12 +132,13 @@
   }
   async function initPublic() {
     bindCommon(); await refresh();
-    const saved=getSettings(); if(saved.volume!==undefined){audio.volume=saved.volume;const v=$('#volume');if(v)v.value=saved.volume*100}
+    const saved=getSettings(); audio.volume=saved.volume!==undefined?saved.volume:0.72; const v=$('#volume'); if(v)v.value=audio.volume*100;
     $('#volume')?.addEventListener('change',e=>{const s=getSettings();s.volume=Number(e.target.value)/100;setSettings(s)});
     if(tracks.length){buildQueue();status('Biblioteca local pronta. Pressione reproduzir.')}
     else status('Aguardando músicas importadas no painel deste navegador.','warn');
   }
   async function initAdmin() {
+    bindCommon();
     await refresh();
     const input=$('#file-input'), drop=$('#dropzone');
     const importFiles=async files=>{
@@ -147,7 +148,6 @@
       if(input)input.value='';
     };
     input?.addEventListener('change',e=>importFiles(e.target.files));
-    drop?.addEventListener('click',()=>input?.click());
     drop?.addEventListener('dragover',e=>{e.preventDefault();drop.classList.add('drag')});
     drop?.addEventListener('dragleave',()=>drop.classList.remove('drag'));
     drop?.addEventListener('drop',e=>{e.preventDefault();drop.classList.remove('drag');importFiles(e.dataTransfer.files)});
