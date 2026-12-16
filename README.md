@@ -78,6 +78,7 @@ npm run preview
 - [ ] Confirmar no painel se o servidor está ON e recebendo áudio.
 - [ ] Testar a escuta pública nos três links oficiais.
 - [ ] Confirmar disponibilidade de AutoDJ no plano contratado.
-- [ ] Verificar a execução do GitHub Actions e a publicação do Pages.
+- [x] Build Vite/TypeScript validado no GitHub Actions (etapa Build XCAPE concluída com sucesso).
+- [ ] Habilitar GitHub Pages em Settings → Pages → Build and deployment → Source: GitHub Actions. A etapa Configure Pages falhou porque o Pages ainda não está habilitado; sem essa configuração, o site não é publicado.
 
 **Nota:** o código e as páginas estão preparados no repositório. A confirmação de transmissão real depende de o servidor estar ligado e um encoder enviar áudio. O deploy também depende de GitHub Pages estar habilitado em Settings → Pages → GitHub Actions.
