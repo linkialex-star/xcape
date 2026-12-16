@@ -401,3 +401,43 @@ As variáveis `VITE_RADIO_STREAM_URL` e `VITE_AZURACAST_NOWPLAYING_URL` continua
 O painel XCAPE continua dependendo de Supabase Auth, tabelas, Storage e da Edge Function `xcape-radio`. Sem `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, migrations aplicadas, OAuth habilitado e secrets privados da função, as áreas de biblioteca, playlists e controle não executam operações reais. O frontend não deve simular sucesso quando esses serviços estiverem ausentes.
 
 **Critério para declarar a correção concluída:** abrir o site por HTTPS, iniciar o player, confirmar áudio contínuo, verificar Now Playing e validar que a faixa muda com o painel administrativo fechado.
+
+
+## Atualização — correção do login Google e publicação — 16/12/2026
+
+### Alterações implementadas no código
+
+- Corrigido o cálculo da URL de retorno OAuth para usar a URL base real do site publicado no GitHub Pages, mantendo o caminho `/xcape/` e o retorno à rota `#admin`.
+- Melhorado o tratamento de erros devolvidos pelo Google/Supabase: a mensagem de falha é exibida na tela de acesso.
+- Tratamento de falha ao recuperar sessão Supabase, evitando que o login fique indefinidamente em carregamento.
+- O estado de autenticação é atualizado ao receber eventos do Supabase; sessões de contas diferentes de `linkialex@gmail.com` continuam sendo encerradas.
+- O workflow GitHub Pages agora injeta no build as variáveis públicas `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY`, além das URLs públicas opcionais do stream e Now Playing.
+- Nenhuma credencial privada foi incluída no repositório.
+
+### Commits desta atualização
+
+- `163ff831` — correção do redirecionamento OAuth e gerenciamento de sessão.
+- `9cb9dcee` — injeção das variáveis públicas do Supabase no build do Pages.
+- `13cfdf02` — documentação de configuração OAuth em `docs/DEPLOY-XCAPE.md`.
+
+### Configuração externa ainda obrigatória
+
+A alteração do código não habilita por si só o provedor Google nem cria credenciais externas. Para o login funcionar na produção, o proprietário precisa confirmar:
+
+1. GitHub → Settings → Secrets and variables → Actions → Variables: definir `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` do projeto correto.
+2. Supabase → Authentication → Providers → Google: habilitar o provedor e cadastrar o OAuth Client ID e Client Secret.
+3. Google Cloud Console → OAuth Client Web: adicionar como URI de redirecionamento autorizada `https://<PROJECT_REF>.supabase.co/auth/v1/callback`.
+4. Supabase → Authentication → URL Configuration: Site URL `https://linkialex-star.github.io/xcape/` e Redirect URLs incluindo `https://linkialex-star.github.io/xcape/**`.
+5. Aplicar as migrations do projeto, incluindo `202612160002_google_owner_auth.sql`.
+
+O Client Secret Google, Supabase service role/secret key e API key AzuraCast nunca devem ser enviados ao GitHub, ao chat ou ao bundle do frontend.
+
+### Estado de validação
+
+- Código do OAuth e tratamento de sessão: **alterados no repositório**.
+- Workflow: **atualizado para ler as variáveis Actions**.
+- Configuração das variáveis no GitHub: **não verificável por este conector**.
+- Provedor Google e callback Supabase/Google Cloud: **dependem de configuração nos painéis externos**.
+- Login de ponta a ponta: **pendente de teste com a conta proprietária após configuração externa e deploy bem-sucedido**.
+
+Guia operacional: [docs/DEPLOY-XCAPE.md](docs/DEPLOY-XCAPE.md).
