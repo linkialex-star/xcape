@@ -4,7 +4,7 @@ import {
   Headphones, History, LayoutDashboard, ListMusic, Loader2, LogOut, Menu, Mic2,
   Music2, Pause, Play, Plus, Radio, RadioTower, RefreshCw, Search, Settings,
   ShieldCheck, Signal, SlidersHorizontal, Trash2, UploadCloud, Users, Volume2,
-  VolumeX, Waves, X, Zap
+  VolumeX, X, Zap
 } from 'lucide-react'
 import { supabase, isSupabaseConfigured } from './lib/supabase'
 import { fetchNowPlaying, fallbackNowPlaying } from './lib/nowplaying'
