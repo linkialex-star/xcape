@@ -8,6 +8,8 @@ Este documento separa o que já existe no repositório do que depende de infraes
 - Permite revisar e publicar o site da XCAPE.
 - Não mantém um processo de rádio 24/7, não recebe a transmissão do SAM Broadcaster e não substitui o armazenamento de mídia do AutoDJ.
 
+Com as restrições atuais (sem VPS, máquina própria ou hospedagem externa), não há um host persistente para executar AzuraCast/Liquidsoap/Icecast. GitHub Pages é estático e os runners do Actions são efêmeros; não podem substituir um servidor de streaming contínuo.
+
 ## Arquitetura de produção
 
 1. **Site XCAPE (frontend):** player público e páginas da estação.
@@ -53,7 +55,7 @@ Essas variáveis são públicas. **Nunca** colocar API key do AzuraCast, senha d
 
 ## Recomendação para o primeiro teste
 
-Usar o computador Windows apenas como ambiente de laboratório com Docker Desktop + WSL2, se a versão do Windows e o hardware forem compatíveis. Para transmissão pública contínua, migrar o AzuraCast para uma VPS ou servidor dedicado que permaneça ligado e tenha conectividade adequada.
+Um computador com Docker Desktop + WSL2 pode servir apenas como laboratório enquanto estiver ligado. Para transmissão pública contínua é necessário permitir um host de rádio persistente (VPS/servidor ou serviço de streaming); sem essa infraestrutura, mantenha o player em estado sem stream e não anuncie transmissão ativa.
 
 A instalação oficial e os requisitos são mantidos pela equipe AzuraCast:
 - https://www.azuracast.com/docs/getting-started/requirements/

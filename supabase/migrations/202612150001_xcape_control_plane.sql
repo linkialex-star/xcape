@@ -92,6 +92,10 @@ create table if not exists public.broadcast_events (
   created_at timestamptz not null default now()
 );
 
+-- Earlier migrations created this table with occurred_at instead of created_at.
+alter table public.broadcast_events
+  add column if not exists created_at timestamptz;
+
 create table if not exists public.station_users (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references auth.users(id) on delete cascade,

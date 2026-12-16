@@ -27,7 +27,7 @@ Não coloque API keys do AzuraCast nem `SUPABASE_SERVICE_ROLE_KEY` em variáveis
 ## Preparar Supabase
 
 1. Crie um projeto Supabase.
-2. Execute `supabase/migrations/202612150001_xcape_control_plane.sql` no SQL Editor ou aplique com Supabase CLI.
+2. Aplique todas as migrations de `supabase/migrations` em ordem (`supabase db push`). No SQL Editor, execute os arquivos em ordem de nome, incluindo `202612160001_reconcile_legacy_schema.sql`.
 3. Configure Auth por e-mail/senha.
 4. Crie a primeira conta de operador pelo Auth.
 5. No SQL Editor, promova essa conta para proprietária:
@@ -44,20 +44,18 @@ where id = '<UUID_DA_CONTA_AUTH>';
 supabase functions deploy xcape-radio
 ```
 
-7. Configure os secrets da função:
+7. Configure em **Supabase → Edge Functions → Secrets**:
 
-```bash
-supabase secrets set AZURACAST_BASE_URL=https://SEU_HOST_AZURACAST/api
-supabase secrets set AZURACAST_API_KEY=CHAVE_DA_API
-supabase secrets set AZURACAST_STATION_ID=ID_DA_ESTACAO
-supabase secrets set XCAPE_ALLOWED_ORIGIN=https://SEU_SITE
-```
+- `AZURACAST_BASE_URL`
+- `AZURACAST_API_KEY`
+- `AZURACAST_STATION_ID`
+- `XCAPE_ALLOWED_ORIGIN`
 
 O ambiente Supabase fornece `SUPABASE_URL`, `SUPABASE_ANON_KEY` e `SUPABASE_SERVICE_ROLE_KEY` à Edge Function.
 
 ## Preparar AzuraCast / AutoDJ
 
-1. Hospede o AzuraCast em VPS ou serviço dedicado com armazenamento persistente.
+1. Hospede o AzuraCast em VPS, servidor dedicado ou serviço de streaming com armazenamento persistente.
 2. Crie a estação XCAPE e habilite AutoDJ.
 3. Configure playlists, rotação, ordem aleatória, regras anti-repetição, crossfade e Liquidsoap no painel AzuraCast.
 4. Copie o ID da estação e crie uma API key com as permissões necessárias para consultar a estação e gerenciar arquivos.
@@ -68,6 +66,8 @@ O ambiente Supabase fornece `SUPABASE_URL`, `SUPABASE_ANON_KEY` e `SUPABASE_SERV
 9. Confirme no AzuraCast que a playlist está habilitada e que o AutoDJ da estação está ativo.
 
 **Importante:** criar uma playlist no painel XCAPE ainda registra a organização no banco da aplicação. A configuração de rotação e agendamento do AutoDJ é executada pelo AzuraCast. A integração sincroniza os arquivos de áudio, cria playlists de rotação geral e vincula as faixas marcadas. Agendamentos avançados por horário, grupos de playlists, blocos comerciais e regras especiais ainda devem ser ajustados no AzuraCast.
+
+Sem permitir uma máquina própria, VPS ou outro serviço que mantenha o processo de rádio ligado, o AutoDJ 24/7 não pode funcionar. GitHub Pages não executa processos de servidor e GitHub Actions não é um host de longa duração; o player deve continuar exibindo status indisponível até existir uma estação acessível.
 
 ## Segurança e limites
 
@@ -81,4 +81,4 @@ O ambiente Supabase fornece `SUPABASE_URL`, `SUPABASE_ANON_KEY` e `SUPABASE_SERV
 
 ## Verificação
 
-O workflow do GitHub Actions está configurado para executar `npm ci` e `npm run build` em cada push/PR, validando TypeScript e o build do frontend.
+O workflow do GitHub Actions executa `npm ci` e `npm run build` em pull requests; o workflow de Pages também faz build e deploy em cada push para `main`. A primeira ativação de Pages exige a configuração **Settings → Pages → Build and deployment → Source: GitHub Actions** por um administrador do repositório.
