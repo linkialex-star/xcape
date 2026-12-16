@@ -220,6 +220,12 @@ Não declarar a rádio no ar antes de:
 
 ### Playlist temporária de pop
 
+**Regra de prioridade do player:** a playlist do Spotify funciona somente como alternativa enquanto o AutoDJ próprio da XCAPE não estiver transmitindo. Assim que o servidor XCAPE confirmar que o AutoDJ foi iniciado e há áudio disponível em `/stream`, o site do ouvinte deve dar prioridade ao stream próprio: interromper/remover o player incorporado do Spotify e apresentar/reproduzir o AutoDJ. Se o AutoDJ parar ou o stream ficar indisponível, a playlist poderá voltar a ser exibida como alternativa.
+
+Essa troca deve depender do estado real do servidor e da disponibilidade do fluxo, não apenas de um clique no painel ou de uma indicação visual. Não misturar as duas fontes de áudio nem tocar Spotify e AutoDJ simultaneamente. O Spotify não é fonte do AutoDJ e não deve ser retransmitido pelo servidor XCAPE.
+
+**Estado da implementação:** esta regra fica registrada como comportamento desejado. A página pública documentada nesta atualização ainda evita consultar o servidor enquanto exibe o Spotify; portanto, a troca automática Spotify → AutoDJ precisa ser implementada e testada no código antes de ser considerada funcional. Não declarar essa alternância como concluída apenas por esta nota.
+
 - Incorporada à página inicial a playlist pública **TOP POP 2026**, do Spotify:
   https://open.spotify.com/playlist/37i9dQZF1DX2vTOtsQ5Isl
 - O visitante reproduz a seleção diretamente no player incorporado do Spotify, dentro da página da XCAPE.
@@ -242,5 +248,16 @@ Não declarar a rádio no ar antes de:
 - `README.md`: registro da alteração, origem da playlist e limites de funcionamento.
 
 ### Estado e distinção operacional
+
+A playlist do Spotify é uma programação temporária incorporada ao site, não uma fonte de áudio do AutoDJ e não uma transmissão própria da XCAPE. O motor Node.js documentado neste README continua sendo uma operação separada, executada no computador que hospeda o servidor. Não declarar transmissão própria ao vivo com base apenas na reprodução do Spotify.
+
+### Regra de alternância Spotify / AutoDJ — 16/12/2026
+
+- Enquanto o AutoDJ próprio não estiver ativo e o endpoint `/stream` não disponibilizar áudio, manter a playlist do Spotify como alternativa.
+- Quando o servidor confirmar AutoDJ ativo e fluxo de áudio disponível, o player público deverá interromper e retirar o embed do Spotify e assumir a reprodução do stream XCAPE.
+- Não reproduzir as duas fontes ao mesmo tempo.
+- Se o AutoDJ parar ou o stream ficar indisponível, permitir o retorno à playlist como alternativa.
+- A troca precisa ser acionada pelo estado real do servidor/stream, não por uma simples alteração visual no painel.
+- **Pendente de implementação e teste:** a página pública ainda está documentada como evitando a consulta ao servidor quando exibe o Spotify. Esta nota especifica a regra funcional, mas não comprova que a alternância automática já esteja codificada.
 
 A playlist do Spotify é uma programação temporária incorporada ao site, não uma fonte de áudio do AutoDJ e não uma transmissão própria da XCAPE. O motor Node.js documentado neste README continua sendo uma operação separada, executada no computador que hospeda o servidor. Não declarar transmissão própria ao vivo com base apenas na reprodução do Spotify.
