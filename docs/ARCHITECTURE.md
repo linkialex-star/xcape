@@ -1,26 +1,23 @@
 # Arquitetura XCAPE
 
-## Separação de responsabilidades
-- **Web (React):** site público, player HTML5, programação e futura área administrativa.
-- **Supabase:** identidade, perfis, metadados de programação e histórico complementar.
-- **AzuraCast:** estação, AutoDJ, biblioteca musical, playlists, agendamento, API e estatísticas.
-- **Liquidsoap:** lógica de emissão, fallback, transições e encadeamento de fontes.
-- **Icecast:** distribuição HTTP do áudio aos ouvintes.
-- **LiveKit/WebRTC (etapa posterior):** contribuição de áudio/vídeo ao vivo. A publicação é feita por cliente dedicado; o navegador do ouvinte não sustenta o AutoDJ.
+## Arquitetura ativa
+- **Site XCAPE:** páginas estáticas de apresentação e acesso do ouvinte.
+- **Listen2MyRadio:** hospedagem do stream e servidor Shoutcast.
+- **Páginas oficiais do provedor:** reprodução dos ouvintes, conforme a modalidade gratuita.
+- **Página administrativa XCAPE:** central de links para o painel oficial Shoutcast e a conta do provedor.
+- **GitHub Pages:** hospedagem estática do site; não transmite áudio nem executa AutoDJ.
 
 ## Fluxo de áudio
-Biblioteca/playlist → AutoDJ (AzuraCast/Liquidsoap) → Icecast → player XCAPE.
-Contribuição ao vivo → gateway de ingestão → Liquidsoap → Icecast.
+SAM Broadcaster / encoder compatível → servidor Shoutcast Listen2MyRadio → páginas oficiais de audição do provedor.
+
+A modalidade gratuita não permite incorporar o áudio em um player próprio no domínio XCAPE. A aplicação direciona o ouvinte às páginas oficiais e não tenta contornar esse bloqueio.
 
 ## Segurança
-- Variáveis `VITE_*` são públicas. Somente URL pública e anon key do Supabase podem estar no frontend.
-- Chaves AzuraCast, service_role do Supabase e segredos LiveKit ficam em backend/secret manager.
-- Operações administrativas devem usar Edge Functions/API server com autenticação e autorização por função.
-- Nunca conceder role admin a partir de metadados editáveis pelo usuário.
+- Senhas e credenciais administrativas não são armazenadas no repositório público.
+- Não colocar senhas, tokens ou chaves privadas em HTML, JavaScript ou variáveis públicas.
+- Operadores acessam o painel do provedor e inserem as credenciais diretamente nele.
 
-## Próximos módulos
-1. Login e controle de acesso por função.
-2. Backend seguro para AzuraCast (estações, mídia, playlists, AutoDJ, agendamento).
-3. Upload para Storage e sincronização real com a biblioteca AzuraCast.
-4. Estado de agora tocando, capa, histórico e estatísticas via endpoint público.
-5. Painel de live e ingestão audiovisual.
+## Limites conhecidos
+- AutoDJ, API, FTP, playlists remotas e sincronização de mídia não foram confirmados para a conta atual.
+- O site não deve exibir estado de transmissão ou AutoDJ ativo sem confirmação no provedor.
+- Player embutido exige autorização expressa/plano compatível do Listen2MyRadio.
