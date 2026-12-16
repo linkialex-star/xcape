@@ -1,22 +1,52 @@
-# Ativação de áudio — estado atual
+# Ativação do AutoDJ XCAPE — Azure
 
-A área Live da XCAPE está **em manutenção**. Não há evidência de um servidor de streaming ativo e nenhum host/porta/senha deve ser presumido operacional.
+## Arquitetura aprovada
 
-## Experiências de áudio existentes
+- GitHub é a fonte do código e da automação.
+- GitHub Pages hospeda o site público.
+- Azure Linux VM hospeda o AzuraCast em Docker.
+- Liquidsoap executa o AutoDJ de forma persistente.
+- Icecast entrega o stream HTTPS aos ouvintes.
 
-- **GitHub Music:** arquivos MP3 em `public/music/`; cada visitante inicia sua própria reprodução. A fila passa automaticamente para a próxima faixa enquanto a página permanece aberta.
-- **Playlists públicas:** links e embed do Spotify. A reprodução é controlada pelo Spotify e pode exigir login.
-- **Live:** interface pronta como espaço de produto, mas sem stream até provisionar infraestrutura.
+## Pré-requisitos antes de provisionar
 
-## Para ativar transmissão compartilhada
+- Assinatura Azure ativa com créditos disponíveis.
+- Região e SKU de VM escolhidas conforme disponibilidade e orçamento.
+- Disco persistente dimensionado para a biblioteca de áudio.
+- Orçamento e alerta de gastos configurados.
+- Identidade de automação Azure com federação OIDC para o repositório GitHub.
 
-1. Contratar ou provisionar servidor de rádio compatível (por exemplo, AzuraCast em VPS com Icecast/Liquidsoap ou provedor Shoutcast com AutoDJ).
-2. Criar estação, importar mídia e configurar rotação, programação e acesso de DJs.
-3. Configurar URL HTTPS pública do stream e endpoint público Now Playing.
-4. Testar em conexão externa, celular e desktop.
-5. Integrar player e metadados na seção Live.
-6. Atualizar este documento e o README com evidências de funcionamento, sem publicar credenciais.
+Não pedir nem versionar senha da conta Azure. Não usar client secret de longa duração se OIDC estiver disponível.
 
-## Segurança
+## Configuração GitHub OIDC
 
-Credenciais do servidor e chaves de API ficam em cofre privado/secrets do serviço. Não registrar senha, token ou API key em README, HTML, JavaScript, issues ou commits.
+Configurar em **Settings → Secrets and variables → Actions → Variables**:
+- `AZURE_CLIENT_ID`
+- `AZURE_TENANT_ID`
+- `AZURE_SUBSCRIPTION_ID`
+
+A identidade federada deve confiar no subject do repositório e branch de produção `repo:linkialex-star/xcape:ref:refs/heads/main`, com permissões mínimas para o grupo de recursos dedicado.
+
+## Provisionamento e instalação
+
+1. Criar um resource group dedicado.
+2. Provisionar VM Linux, IP público estável e disco persistente.
+3. Restringir SSH por IP do operador.
+4. Instalar Docker e AzuraCast conforme documentação oficial vigente.
+5. Criar estação XCAPE, importar arquivos autorizados e configurar playlist/AutoDJ.
+6. Configurar Icecast e URL pública HTTPS.
+7. Configurar Now Playing e integrar o player do site.
+8. Testar reprodução em redes/dispositivos distintos, avanço automático e recuperação após reinício.
+
+## Critérios de aceite
+
+- O áudio continua com navegador/painel fechados.
+- Dois dispositivos recebem a mesma programação.
+- A troca de faixa é automática.
+- O estado Now Playing corresponde à faixa real.
+- Reinício do host/serviços não perde a biblioteca ou playlists.
+- O stream funciona externamente por HTTPS.
+
+## Estado
+
+A conta Azure foi informada pelo operador, mas ainda não está conectada. Não há evidência de VM, AzuraCast, AutoDJ ou stream ativos. O provisionamento aguarda a configuração OIDC e a confirmação de região/SKU/orçamento.
