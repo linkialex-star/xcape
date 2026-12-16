@@ -39,3 +39,19 @@ O painel administrativo existente deve permanecer protegido. O token GitHub usad
 A última execução verificada do Pages build compilou o projeto, mas falhou em uma checagem de texto obsoleta no README. A validação foi ajustada; é necessário confirmar uma nova execução bem-sucedida antes de declarar publicação atualizada.
 
 Azure, VM, AzuraCast, AutoDJ e stream ainda não foram conectados/testados.
+
+
+## Login administrativo Google — proprietário XCAPE
+
+Conta autorizada: `linkialex@gmail.com`. O frontend usa OAuth Google e rejeita qualquer outra conta. A Edge Function também verifica o e-mail autorizado antes de consultar o papel de usuário. A migration `202612160002_google_owner_auth.sql` promove essa conta para `owner` quando ela já existe ou quando fizer o primeiro login.
+
+### Configuração obrigatória no Supabase
+
+1. Aplicar as migrations em ordem, incluindo `202612160002_google_owner_auth.sql`.
+2. Em **Authentication → Providers → Google**, habilitar Google e informar o OAuth Client ID e Client Secret criados no Google Cloud Console.
+3. No Google Cloud Console, configurar a URI de redirecionamento autorizada exatamente como `https://<PROJECT_REF>.supabase.co/auth/v1/callback` (substituir pelo Project URL real do Supabase).
+4. Em **Authentication → URL Configuration**, definir Site URL como `https://linkialex-star.github.io/xcape/` e adicionar a URL de redirecionamento `https://linkialex-star.github.io/xcape/**` (ou a URL exata do site e caminho de retorno permitido pelo projeto).
+5. Em GitHub **Settings → Secrets and variables → Actions → Variables**, configurar `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` com os valores públicos do projeto. Executar novamente o workflow Pages.
+6. Testar login com `linkialex@gmail.com`; uma segunda conta Google deve ser recusada. A conta proprietária deve aparecer em `public.profiles` com role `owner`.
+
+**Limite de segurança:** o repositório não contém nem deve conter Client Secret do Google, service role do Supabase ou API key AzuraCast. Esses segredos precisam ser inseridos diretamente nos painéis protegidos dos respectivos serviços. Não é possível ativar o provedor Google apenas pelo código do GitHub.
