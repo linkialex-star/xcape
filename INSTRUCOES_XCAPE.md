@@ -200,6 +200,7 @@ Esta seção registra o estado observado na retomada mais recente. Ela prevalece
 ### Estado observado
 
 - Branch de trabalho: `continuation-xcape`, baseada no `main` em `c134be0` (`docs: correct static admin route in README`); `origin/main` não avançou durante esta atualização.
+- Correções de sincronização e documentação registradas no commit `cb6dd39` (`fix: report XCAPE radio sync failures`).
 - O build de produção (`npm run build`) e o lint/typecheck (`npm run lint`) passaram localmente.
 - A Edge Function `supabase/functions/xcape-radio/index.ts` passou por parse/transpile TypeScript via esbuild. Não há runtime Deno nem projeto Supabase vinculado, portanto a função não foi executada nem publicada.
 - A lógica de sincronização agora reporta falhas ao validar permissões, persistir IDs e vincular faixas; preserva outras associações de playlist no AzuraCast e avisa que playlists vazias não terão áudio.
