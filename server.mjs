@@ -30,7 +30,8 @@ let generation = 0;
 
 const mime = { '.html':'text/html; charset=utf-8', '.js':'text/javascript; charset=utf-8', '.css':'text/css; charset=utf-8', '.json':'application/json; charset=utf-8', '.svg':'image/svg+xml', '.png':'image/png', '.ico':'image/x-icon' };
 const safeName = s => path.basename(String(s || 'musica.mp3')).replace(/[^\p{L}\p{N}._ -]/gu, '_').slice(0, 120) || 'musica.mp3';
-const titleOf = s => path.basename(s, path.extname(s)).replace(/[_-]+/g, ' ').trim();
+const originalName = s => path.basename(s).replace(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}-/i, '');
+const titleOf = s => path.basename(originalName(s), path.extname(s)).replace(/[_-]+/g, ' ').trim();
 const json = (res, code, data) => { res.writeHead(code, {'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'}); res.end(JSON.stringify(data)); };
 const authorized = req => {
   const got = Buffer.from(String(req.headers['x-xcape-password'] || ''));
@@ -45,9 +46,9 @@ async function refreshTracks() {
   for (const name of files) {
     if (!/\.mp3$/i.test(name)) continue;
     const stat = await fsp.stat(path.join(MUSIC,name));
-    if (stat.isFile()) tracks.push({id:name,name,title:titleOf(name),size:stat.size});
+    if (stat.isFile()) tracks.push({id:name,name:originalName(name),title:titleOf(name),size:stat.size,added:stat.mtimeMs});
   }
-  tracks.sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'));
+  tracks.sort((a,b)=>a.added-b.added || a.name.localeCompare(b.name,'pt-BR'));
   queue = tracks.map(t=>t.id);
   current = keepId ? queue.indexOf(keepId) : -1;
 }
