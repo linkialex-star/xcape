@@ -29,6 +29,12 @@ jobs:
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
       - name: Build XCAPE static site
+        env:
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
+          VITE_RADIO_STREAM_URL: ${{ vars.VITE_RADIO_STREAM_URL }}
+          VITE_AZURACAST_NOWPLAYING_URL: ${{ vars.VITE_AZURACAST_NOWPLAYING_URL }}
+          VITE_RADIO_STATION_NAME: XCAPE
         run: npm run build
       - name: Validate radio assets
         run: |
