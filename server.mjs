@@ -32,7 +32,7 @@ const mime = { '.html':'text/html; charset=utf-8', '.js':'text/javascript; chars
 const safeName = s => path.basename(String(s || 'musica.mp3')).replace(/[^\p{L}\p{N}._ -]/gu, '_').slice(0, 120) || 'musica.mp3';
 const originalName = s => path.basename(s).replace(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}-/i, '');
 const titleOf = s => path.basename(originalName(s), path.extname(s)).replace(/[_-]+/g, ' ').trim();
-const json = (res, code, data) => { res.writeHead(code, {'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'}); res.end(JSON.stringify(data)); };
+const json = (res, code, data) => { res.writeHead(code, {'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','Access-Control-Allow-Origin':'*','Access-Control-Allow-Methods':'GET,POST,DELETE,OPTIONS','Access-Control-Allow-Headers':'Content-Type,X-Xcape-Password,X-File-Name'}); res.end(JSON.stringify(data)); };
 const authorized = req => {
   const got = Buffer.from(String(req.headers['x-xcape-password'] || ''));
   const want = Buffer.from(PASSWORD);
@@ -96,6 +96,7 @@ async function serveFile(req,res,file) {
 }
 const server=http.createServer(async(req,res)=>{
   const url=new URL(req.url,'http://localhost');
+  if(req.method==='OPTIONS') { res.writeHead(204,{'Access-Control-Allow-Origin':'*','Access-Control-Allow-Methods':'GET,POST,DELETE,OPTIONS','Access-Control-Allow-Headers':'Content-Type,X-Xcape-Password,X-File-Name','Access-Control-Max-Age':'86400'}); return res.end(); }
   if(req.method==='GET' && url.pathname==='/api/status') return json(res,200,status());
   if(req.method==='GET' && url.pathname==='/api/tracks') return json(res,200,{tracks});
   if(req.method==='GET' && url.pathname==='/stream') {
