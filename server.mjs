@@ -76,6 +76,7 @@ function advance(step) {
   if (!queue.length) { playing=false; stopSource(); return; }
   let next=current+step;
   if (next>=queue.length) next=repeat?0:-1;
+  if (next<0) next=repeat?queue.length-1:-1;
   if (next<0) { playing=false; stopSource(); return; }
   current=next; startSource();
 }
