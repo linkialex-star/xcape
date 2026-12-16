@@ -477,7 +477,7 @@ hostname
 uptime
 echo "=== DOCKER ==="
 sudo systemctl is-active docker || true
-sudo docker ps -a --format 'table {{.Names}}\\t{{.Status}}\\t{{.Ports}}'
+sudo docker ps -a --format 'table {{.Names}} | {{.Status}} | {{.Ports}}'
 echo "=== AZURACAST COMPOSE ==="
 if [ -d /var/azuracast ]; then
   cd /var/azuracast && sudo docker compose ps
@@ -485,7 +485,7 @@ else
   echo "Diretório /var/azuracast não encontrado"
 fi
 echo "=== PORTAS WEB E STREAM ==="
-sudo ss -lntp | grep -E ':(80|443|8000|8001|8002|8080)\\b' || true
+sudo ss -lntp | grep -E ':(80|443|8000|8001|8002|8080) ' || true
 echo "=== LOG DO INSTALADOR ==="
 if [ -f /var/log/xcape-azuracast-install.log ]; then
   sudo tail -n 60 /var/log/xcape-azuracast-install.log
