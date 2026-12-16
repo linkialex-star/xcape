@@ -1,84 +1,70 @@
 # XCAPE Radio
 
-Site público da XCAPE conectado ao servidor de transmissão **Shoutcast do Listen2MyRadio**. Este projeto não utiliza AzuraCast.
+Projeto da rádio XCAPE, publicado como site estático no GitHub Pages.
 
-## Páginas
+## Acessos
 
-- **Rádio / ouvinte:** [https://linkialex-star.github.io/xcape/](https://linkialex-star.github.io/xcape/)
-- **Administração:** [https://linkialex-star.github.io/xcape/adm.html](https://linkialex-star.github.io/xcape/adm.html)
+- **Site público:** https://linkialex-star.github.io/xcape/
+- **Painel administrativo (rota da aplicação):** https://linkialex-star.github.io/xcape/#admin
 - **Repositório:** https://github.com/linkialex-star/xcape
 
-A página principal apresenta a marca XCAPE e abre uma das páginas oficiais de audição do Listen2MyRadio. A página administrativa oferece acesso ao painel Shoutcast e à conta do provedor.
+## Diretriz atual de arquitetura
 
-## Servidor de transmissão
+A operação não deve depender de Listen2MyRadio, AzuraCast, Azure, Icecast hospedado por terceiros ou qualquer outro provedor externo de rádio.
 
-- **Provedor:** Listen2MyRadio
-- **Protocolo:** Shoutcast
-- **Hostname:** `uk15freenew.listen2myradio.com`
-- **IP:** `37.157.242.101`
-- **Porta:** `8131`
-- **Painel Shoutcast:** http://uk15freenew.listen2myradio.com:8131/index.html
-- **Links oficiais de escuta:**
-  - http://xcape.radio12345.com
-  - http://xcape.radiostream321.com
-  - http://xcape.radiostream123.com
+O GitHub Pages hospeda apenas arquivos estáticos. GitHub Actions executa tarefas temporárias de build/deploy; não é um processo contínuo de áudio. Portanto, nenhum desses serviços, isoladamente, mantém AutoDJ 24 horas, recebe transmissão ao vivo ou distribui áudio continuamente.
 
-## Credenciais e segurança
+**Não anunciar a rádio como AO VIVO nem indicar AutoDJ ATIVO sem reprodução real verificada.** Não criar links externos de escuta como se fossem a transmissão XCAPE.
 
-Este repositório é público. **Senhas de transmissão e de administração não podem ser gravadas no README, HTML, JavaScript, arquivos de configuração versionados, issues ou histórico Git.** Isso exporia o controle da estação a qualquer pessoa na internet.
+### O que está publicado e o que não está
 
-As credenciais devem ficar em um gerenciador de senhas privado do operador e ser digitadas diretamente nos painéis oficiais. Como as senhas foram compartilhadas em uma conversa, altere-as no painel do Listen2MyRadio antes de operar a rádio publicamente. O README registra os endereços e parâmetros não secretos, mas não credenciais.
+- O repositório contém uma página HTML estática na raiz (index.html) e uma página administrativa estática em public/adm.html.
+- Também há uma aplicação React em src/App.tsx, com dependências de Supabase e integração legada com AzuraCast. A página raiz atual não monta essa aplicação React: não contém o ponto de montagem nem importa src/main.tsx.
+- A interface React, as tabelas do banco e as telas de AutoDJ não comprovam que exista uma estação ou motor de áudio funcionando.
+- A configuração de Supabase/AzuraCast e as funções de integração são legado a revisar/remover na migração para uma arquitetura sem provedores externos.
+- Não há, neste momento, evidência de um motor de rádio contínuo executando dentro do GitHub.
 
-## Limite importante do plano gratuito
+## Limite técnico e próximo desenho
 
-A documentação oficial do Listen2MyRadio informa que contas gratuitas só podem ser ouvidas nas páginas fornecidas pelo próprio serviço. Players externos e links diretos de escuta são bloqueados/restritos; a reprodução deve permanecer no site do provedor. Por esse motivo:
+Uma rádio 24/7 exige um processo de áudio persistente e um endpoint público de distribuição. GitHub Pages e GitHub Actions não oferecem esse runtime. Se a restrição for não usar nenhum servidor externo, as alternativas possíveis são:
 
-- A XCAPE não tenta incorporar o áudio diretamente em um elemento HTML5.
-- Os botões de escuta abrem as páginas oficiais do provedor em outra aba.
-- Não há proxy, iframe ou mecanismo para contornar a restrição.
-- Para player embutido no domínio XCAPE, o provedor precisa autorizar expressamente esse recurso em um plano compatível.
+1. **Site estático com player local:** reproduz arquivos escolhidos pelo usuário no navegador; só funciona enquanto a página e o dispositivo estiverem ativos. Não é uma rádio pública 24/7.
+2. **Rádio 24/7:** requer hospedar o motor e a distribuição de áudio em uma máquina/infraestrutura persistente. Não é possível prometer essa função usando somente Pages.
 
-Referências oficiais:
-- [Tutorial Shoutcast — escuta no serviço gratuito](https://mobile.listen2myradio.com/tutorials/Free%20Service%20-%20Broadcasting%20with%20Shoutcast%20DSP%20plugin.pdf)
-- [Suporte Listen2MyRadio](https://www.listen2myradio.com/support.php)
-- [Termos de uso](https://www.listen2myradio.com/company-terms-of-use.php)
-
-## Transmissão e AutoDJ
-
-O servidor Shoutcast recebe o áudio de um encoder/cliente de transmissão compatível, como SAM Broadcaster ou SHOUTcast DSP, conforme as configurações apresentadas pelo provedor. O computador/encoder precisa permanecer conectado para manter uma transmissão ao vivo contínua.
-
-**AutoDJ:** os dados de host, porta e senha de transmissão não comprovam que o plano atual tenha AutoDJ, agendamento, API, FTP ou gestão remota de playlists. Esses recursos precisam ser confirmados no painel/contrato do Listen2MyRadio. O site não anuncia AutoDJ ativo nem sincronização automática de biblioteca enquanto isso não estiver comprovado.
-
-A biblioteca musical, playlists e funções de automação antigas que dependiam de outro motor de rádio não fazem parte da operação atual da XCAPE. O único provedor de streaming adotado nesta configuração é Listen2MyRadio.
+A implementação deve respeitar a escolha de não usar provedores externos e não substituir essa decisão silenciosamente por outro serviço. Até existir um motor compatível com a restrição, manter o estado da transmissão como indisponível/em preparação.
 
 ## Desenvolvimento e publicação
 
-- React/Vite permanece no repositório como base histórica da aplicação.
-- A página pública publicada é o `index.html` na raiz.
-- A página administrativa publicada é `adm.html` em `public/`, copiada para a raiz de `dist/` pelo Vite.
-- GitHub Pages hospeda somente as páginas estáticas; não transmite nem executa AutoDJ.
-- O workflow `.github/workflows/pages.yml` faz build e deploy em pushes para `main`.
-
-Para testar localmente:
+Requisitos: Node.js 22 e npm.
 
 ```bash
 npm ci
+npm run lint
 npm run build
 npm run preview
 ```
 
-## Estado da entrega
+O workflow .github/workflows/pages.yml constrói o projeto e publica o conteúdo de dist/ no GitHub Pages em pushes para main ou execução manual. O workflow .github/workflows/ci.yml valida pull requests.
 
-- [x] Página pública XCAPE em `index.html`.
-- [x] Página administrativa em `public/adm.html`.
-- [x] Links oficiais de audição Listen2MyRadio.
-- [x] Acesso ao painel Shoutcast.
-- [x] Remoção das variáveis de build AzuraCast do workflow.
-- [x] Documentação operacional e de segurança.
-- [ ] Confirmar no painel se o servidor está ON e recebendo áudio.
-- [ ] Testar a escuta pública nos três links oficiais.
-- [ ] Confirmar disponibilidade de AutoDJ no plano contratado.
-- [x] Build Vite/TypeScript validado no GitHub Actions (etapa Build XCAPE concluída com sucesso).
-- [ ] Habilitar GitHub Pages em Settings → Pages → Build and deployment → Source: GitHub Actions. A etapa Configure Pages falhou porque o Pages ainda não está habilitado; sem essa configuração, o site não é publicado.
+## Segurança
 
-**Nota:** o código e as páginas estão preparados no repositório. A confirmação de transmissão real depende de o servidor estar ligado e um encoder enviar áudio. O deploy também depende de GitHub Pages estar habilitado em Settings → Pages → GitHub Actions.
+- Nunca versionar senhas, tokens, chaves de API, service-role keys ou credenciais de transmissão.
+- Não inserir segredos em HTML, JavaScript cliente, arquivos .env.example ou variáveis VITE_*.
+- Como o repositório é público, qualquer segredo commitado deve ser considerado exposto e rotacionado.
+
+## Registro de atualizações
+
+### 16/12/2026 — publicação e revisão de arquitetura
+
+- Confirmado o commit publicado na branch main: 98b1eb39e438e5d7fe8ba4d326fe816140597b7a.
+- O workflow de publicação do GitHub Pages concluiu com sucesso: build, deploy e relatório de estado.
+- Confirmado que a raiz ainda publica HTML estático e não inicializa a aplicação React em src/App.tsx.
+- Identificada dependência legada do Listen2MyRadio no site e do AzuraCast/Supabase no código da aplicação.
+- Nova diretriz: não usar nem introduzir servidores externos de rádio.
+- Registrado o limite técnico: GitHub Pages/Actions não executam AutoDJ contínuo nem distribuem stream 24/7.
+- Nenhum estado de transmissão ou AutoDJ foi declarado ativo sem prova de áudio real.
+- Próxima etapa: integrar a experiência pública e administrativa ao mesmo app, remover referências e integrações externas legadas e implementar o modo de reprodução compatível com a restrição escolhida, sem simular rádio 24/7.
+
+### Histórico anterior
+
+As integrações com Listen2MyRadio e AzuraCast descritas em versões anteriores foram descontinuadas como diretriz de arquitetura. Não devem ser tratadas como configuração atual nem como dependência obrigatória.
