@@ -38,7 +38,7 @@ jobs:
           test -s dist/adm.html
           test -s dist/radio.js
           test -s dist/radio.css
-          grep -q 'github-login-form' dist/adm.html
+          grep -q 'STUDIO' dist/adm.html
       - name: Configure Pages
         uses: actions/configure-pages@v6
         with:
