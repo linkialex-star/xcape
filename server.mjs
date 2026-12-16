@@ -158,6 +158,7 @@ const server=http.createServer(async(req,res)=>{
   return json(res,404,{error:'Rota não encontrada.'});
 });
 const certPath=process.env.TLS_CERT, keyPath=process.env.TLS_KEY;
+if (Boolean(certPath) !== Boolean(keyPath)) throw new Error('TLS_CERT e TLS_KEY devem ser configurados juntos.');
 const listener=certPath&&keyPath ? https.createServer({cert:await fsp.readFile(certPath),key:await fsp.readFile(keyPath)},(req,res)=>server.emit('request',req,res)) : server;
 await refreshTracks();
 listener.listen(PORT,HOST,()=>console.log(`XCAPE server em ${certPath&&keyPath?'https':'http'}://${HOST}:${PORT} — ${tracks.length} MP3(s)`));
