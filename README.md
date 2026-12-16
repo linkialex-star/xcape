@@ -1,104 +1,82 @@
 # XCAPE Radio
 
-Plataforma web profissional para rádio online 24/7. O site público e o painel administrativo são construídos em React/TypeScript; a transmissão contínua é executada fora do navegador por AzuraCast, Liquidsoap e Icecast.
+Projeto de rádio online com site público, player, biblioteca musical, playlists, painel administrativo e automação de programação. A prioridade atual é provar uma primeira experiência de escuta usando somente recursos do GitHub, antes de investir no layout completo.
 
-## Aplicação
+## 1. Conceito de produto
 
-- **Site do ouvinte:** player de rádio, controle de volume/mute, status, música atual, histórico de eventos e programação semanal.
-- **Painel administrativo:** acesso por Supabase Auth em `/#admin`, com navegação para dashboard, biblioteca, playlists, AutoDJ, programação, transmissão, webcam, conexões, estatísticas, usuários e configurações. Dashboard, biblioteca, playlists, AutoDJ e configurações têm implementação funcional inicial; os demais módulos estão estruturados para a próxima etapa.
-- **Biblioteca:** upload múltiplo para Supabase Storage privado, metadados no Postgres e sincronização de arquivos para a estação AzuraCast pela Edge Function.
-- **AutoDJ:** execução 24 horas no AzuraCast/Liquidsoap. Fechar o painel ou desligar o computador do operador não interrompe a automação no servidor.
-- **Segurança:** API key do AzuraCast e Supabase service role ficam nos secrets da Edge Function, nunca no frontend.
+A XCAPE deve permitir que o operador publique músicas e organize a programação sem depender de um painel de terceiros para a operação cotidiana.
 
-## Stack
+### Primeira versão: rádio GitHub-native
 
-- React 18 + TypeScript + Vite
-- Tailwind CSS + lucide-react
-- Supabase Auth, Postgres, Storage e Edge Functions
-- AzuraCast + Liquidsoap + Icecast
-- LiveKit/WebRTC previsto para a camada de vídeo ao vivo
+- **GitHub Repository:** código-fonte, catálogo musical versionado, playlists e histórico de alterações.
+- **GitHub Pages:** hospedagem do site e dos arquivos públicos de áudio que forem publicados no diretório estático.
+- **GitHub Actions:** validação do catálogo, build e publicação automática do site.
+- **Player XCAPE:** reprodução das faixas publicadas, com avanço automático, controles e identificação da faixa.
+- **AutoDJ inicial no navegador:** cada ouvinte recebe a playlist e seu navegador toca as faixas em sequência enquanto a página estiver aberta.
 
-## Desenvolvimento
+Essa primeira versão é uma experiência de rádio baseada em playlist, não uma emissora com um único sinal de áudio compartilhado. Cada navegador executa sua própria sequência. Não há sincronização de faixa entre ouvintes, contagem central confiável, transmissão contínua sem ouvintes ou operação quando a página está fechada.
 
-1. Node.js 20+
-2. `cp .env.example .env.local`
-3. Preencha as variáveis públicas do Supabase e do stream.
-4. `npm ci`
-5. `npm run dev`
+### O que significa “rádio 24/7”
 
-Sem credenciais, a interface abre, mas não há transmissão real nem dados persistidos.
+Uma transmissão linear real precisa de um processo de áudio que permaneça ligado, gere um único stream e distribua esse stream aos ouvintes. GitHub Pages é hospedagem estática e GitHub Actions executa tarefas temporárias; não são um daemon de streaming 24/7. Não vamos apresentar o AutoDJ do navegador como se fosse uma transmissão contínua.
 
-## Publicação pelo próprio GitHub
+## 2. Etapas de execução
 
-O workflow `.github/workflows/pages.yml` compila o React e publica o site no GitHub Pages a cada push em `main`. O painel administrativo é acessível pelo botão **Área administrativa** e pela rota `/#admin`, compatível com hospedagem estática.
+### Etapa 1 — Fundamento GitHub (agora)
 
-Para ativar a publicação, em **Settings → Pages**, selecione **GitHub Actions** como fonte. Em **Settings → Secrets and variables → Actions → Variables**, configure os valores públicos necessários para o build:
+1. Organizar a experiência pública e o repositório.
+2. Definir um catálogo público de faixas e playlists versionadas.
+3. Implementar o player para ler o catálogo publicado no GitHub Pages.
+4. Implementar avanço automático, tratamento de erro, pausa, volume e estado de reprodução.
+5. Validar com arquivos de áudio de teste autorizados.
+6. Publicar pelo GitHub Actions e testar em celular e computador.
 
-- `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` para autenticação e dados do painel.
-- `VITE_RADIO_STREAM_URL` com a URL HTTPS pública do mount point Icecast/AzuraCast.
-- `VITE_AZURACAST_NOWPLAYING_URL` com o endpoint público Now Playing da estação.
-- `VITE_RADIO_STATION_NAME` (opcional; padrão `XCAPE`).
+### Etapa 2 — Operação musical
 
-Esses valores `VITE_*` são incluídos no JavaScript público. Use somente URLs e chaves públicas; nunca coloque chaves AzuraCast, `service_role`, senhas ou tokens administrativos nessas variáveis. Configure credenciais privadas como secrets no backend/Edge Function.
+1. Criar fluxo simples para adicionar/remover músicas pelo próprio GitHub.
+2. Validar formatos, tamanho, metadados e direitos de uso.
+3. Permitir playlists, ordem aleatória e prevenção básica de repetição.
+4. Criar uma rotina Actions para validar o catálogo a cada alteração.
+5. Só então ampliar o painel administrativo.
 
-O workflow de Pages executa `npm ci` e `npm run build` a cada push em `main`, envia `dist/` como artefato e publica via GitHub Actions. Para receber deploy, **Settings → Pages → Build and deployment → Source** deve estar definido como **GitHub Actions**; o `GITHUB_TOKEN` do workflow não tem permissão administrativa para criar essa configuração. O workflow de validação roda em pull requests. A URL esperada é `https://linkialex-star.github.io/xcape/`.
+### Etapa 3 — Rádio linear
 
-Se uma execução aparecer como `action_required` sem jobs, revise a política de Actions e as regras do repositório; esse bloqueio ocorre antes do YAML e não pode ser contornado pelo workflow. Se `Configure Pages` responder `404`, habilite Pages com **GitHub Actions** em **Settings → Pages**. Essas configurações são controladas pelo repositório, não pelo YAML.
+Avaliar uma arquitetura de transmissão contínua somente se a exigência de um stream único 24/7 permanecer. Antes de implementar, comparar alternativas realmente compatíveis com a restrição de custo. Não prometer que Pages, Actions, Releases ou Git LFS sejam servidores de streaming.
 
-Para transmissão real, provisionar uma estação AzuraCast, configurar AutoDJ/Liquidsoap, enviar faixas e criar playlists, habilitar um mount point público HTTPS e usar suas URLs nos valores acima. GitHub Pages só hospeda arquivos estáticos e GitHub Actions executa tarefas temporárias; nenhum deles mantém um AutoDJ ou stream 24/7. Sem um host de rádio persistente e endpoint acessível, o player e os dados de transmissão permanecem indisponíveis. Sob a restrição de não usar VPS, máquina própria ou outro serviço de hospedagem, o AutoDJ contínuo não é tecnicamente realizável.
+### Etapa 4 — Produto completo
 
-Leia [docs/DEPLOY-XCAPE.md](docs/DEPLOY-XCAPE.md) para a integração posterior com Supabase e AzuraCast.
+Após a prova de áudio: identidade visual final, programação, histórico compartilhado, estatísticas reais, autenticação, permissões, painel administrativo e recursos ao vivo.
 
-Arquitetura: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+## 3. Notas técnicas — análise desta continuidade
 
-## Relatório técnico da continuidade — 16/12/2026
+- O projeto atual é React 18 + TypeScript + Vite. O player público em `src/App.tsx` foi construído em torno de uma URL de stream única (`VITE_RADIO_STREAM_URL`) e consulta Now Playing de um endpoint externo.
+- O painel atual depende de Supabase Auth, Postgres, Storage e Edge Function. Isso não é necessário para provar o primeiro player com catálogo estático e adiciona dependências antes da validação principal.
+- O workflow `.github/workflows/pages.yml` publica o frontend em `main`; o Pages precisa estar habilitado em **Settings → Pages → Build and deployment → Source → GitHub Actions**.
+- A proposta GitHub-native muda o papel do player: ele deverá carregar um manifesto JSON de músicas e tocar arquivos públicos do próprio Pages. Cada navegador será um cliente AutoDJ independente.
+- Áudio no repositório/Pages consome armazenamento, tráfego e tempo de download. Não usar Git LFS como se fosse CDN de streaming. Manter faixas de teste pequenas e medir a experiência antes de publicar um catálogo grande.
+- O autoplay com som pode ser bloqueado pelo navegador; a primeira reprodução deve ser iniciada pelo usuário.
+- Não colocar senhas, tokens, chaves privadas ou credenciais em arquivos do repositório, no manifesto ou em variáveis `VITE_*`.
+- Nenhuma faixa comercial deve ser publicada sem autorização/licença adequada.
 
-Esta seção registra o trabalho realizado e observado nesta rodada de continuidade. Ela não substitui a evidência de HTTP ou dos serviços externos.
+## 4. Notas do GitHub — estado observado
 
-### Alterações da integração
+- Repositório público: https://github.com/linkialex-star/xcape
+- Branch de trabalho: `continuation-xcape`.
+- PR de continuidade: https://github.com/linkialex-star/xcape/pull/3
+- A PR #3 está aberta, não integrada, e seu head observado é `6f5b4ad`.
+- O workflow Pages já existe, mas a execução registrada no relatório anterior falhou ao configurar Pages porque a API de Pages retornou `404`. O proprietário precisa habilitar Pages nas configurações do repositório.
+- A execução anterior confirmou build e lint, mas não confirmou deploy público, backend Supabase ou transmissão real.
+- Actions pode automatizar validação e publicação de arquivos estáticos; não mantém um processo de rádio permanentemente ativo.
+- Alterações desta rodada devem entrar na PR #3. Não fazer merge nem declarar site publicado sem confirmação de execução e teste HTTP.
 
-- A Edge Function `supabase/functions/xcape-radio/index.ts` passou a exigir um papel válido antes das operações administrativas e a tratar erros de consulta de perfil como falha explícita.
-- Persistência de IDs de playlist e mídia no banco do XCAPE agora é verificada; falhas são retornadas ao operador em vez de serem omitidas.
-- A sincronização de playlists verifica cada faixa, falha explicitamente quando a mídia não foi sincronizada e informa faixas parcialmente rejeitadas ou não vinculadas.
-- Ao associar uma mídia no AzuraCast, a função consulta suas associações atuais e preserva playlists e pesos existentes antes de adicionar a playlist XCAPE.
-- O CORS da Edge Function deixa de usar `*` por padrão e usa `https://linkialex-star.github.io` como origem XCAPE; um domínio próprio pode ser definido por `XCAPE_ALLOWED_ORIGIN`.
-- `docs/AZURACAST.md` e `INSTRUCOES_XCAPE.md` foram atualizados com os critérios honestos de sucesso, limitações e pendências.
+## 5. Quando pedir a próxima execução ao GitHub
 
-### Commits e revisão
+Peça ao agente do GitHub para implementar a Etapa 1 somente depois de revisar este plano. A tarefa deve ser objetiva: criar o catálogo/manifests, adaptar o player existente para reprodução sequencial de arquivos estáticos, adicionar músicas de demonstração livres de direitos ou placeholders válidos, criar validação automatizada e testar build/lint. Não redesenhar o site inteiro nesta etapa.
 
-- Branch: `continuation-xcape`.
-- Commits desta rodada:
-  - `cb6dd39` — `fix: report XCAPE radio sync failures`.
-  - `08dea67` — `docs: record XCAPE sync verification`.
-- Pull request aberta: [#3](https://github.com/linkialex-star/xcape/pull/3), baseada em `main`.
-- O PR não foi integrado à `main` nesta rodada.
+**Critério de aceite:** uma pessoa abre o site publicado, toca em “Ouvir agora”, escuta uma faixa real autorizada, a faixa seguinte começa automaticamente e o player informa corretamente o estado. Se o catálogo estiver vazio ou a faixa falhar, a interface informa isso sem simular transmissão ao vivo.
 
-### Verificações realizadas
+---
 
-- `npm run build`: aprovado; Vite produziu `dist/` e os assets de produção.
-- `npm run lint`: aprovado (`tsc -b --pretty`).
-- Parse/transpilação da Edge Function com esbuild: aprovado.
-- Parse YAML de `.github/workflows/ci.yml` e `.github/workflows/pages.yml`: aprovado.
-- `git diff --check`: aprovado.
-- Varredura local de padrões comuns de credenciais nos arquivos alterados: sem correspondências.
-- A API de secret scanning foi chamada, mas o GitHub recusou o acesso da integração com `403`.
+## Histórico técnico anterior
 
-### Estado real do GitHub Pages
-
-- O workflow `.github/workflows/pages.yml` executa build corretamente em `main`.
-- A última execução revalidada foi a run `49681449916`; checkout, instalação e build passaram, mas `Configure Pages` falhou.
-- O log confirmou `Get Pages site failed` / `Not Found`, e `GET /repos/linkialex-star/xcape/pages` também retornou `404`.
-- Isso indica que Pages não está habilitado ou configurado com GitHub Actions. O workflow não pode criar essa configuração administrativa com o token disponível.
-- A URL esperada é `https://linkialex-star.github.io/xcape/`; o painel seria `https://linkialex-star.github.io/xcape/#admin`.
-- Nenhuma das duas URLs foi confirmada por HTTP nesta rodada. A tentativa pública falhou na resolução DNS neste ambiente.
-
-### Estado real do backend e da rádio
-
-- Não foi localizado um projeto Supabase ativo para esta execução. Portanto, migrations não foram aplicadas, a Edge Function não foi publicada e o login real não foi testado.
-- Não foi localizado um servidor AzuraCast, mount público ou endpoint Now Playing ativo. Upload real, sincronização de mídia, playlists no servidor, AutoDJ, histórico e stream não foram validados.
-- GitHub Pages e GitHub Actions não executam um rádio 24/7. A continuação requer infraestrutura persistente para AzuraCast/Liquidsoap/Icecast e não pode ser concluída por serviços gratuitos estáticos dentro das restrições atuais.
-- Nenhuma credencial de administração foi adicionada ao código, ao frontend ou a variáveis `VITE_*`.
-
-## Limite operacional transparente
-
-O código do site e a integração estão versionados neste repositório. A rádio só entra efetivamente no ar após conectar um projeto Supabase e uma estação AzuraCast hospedada. A interface não inventa status online quando o motor não está conectado.
+A PR #3 também contém correções na integração legada com Supabase/AzuraCast: validação de permissões, persistência de IDs, reporte de falhas de sincronização e CORS restrito. Essas alterações foram verificadas por build/typecheck e análise estática, mas não comprovam funcionamento de backend ou rádio ao vivo. A integração AzuraCast deixa de ser o caminho principal desta fase, conforme a nova decisão de produto.
