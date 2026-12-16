@@ -1,29 +1,22 @@
-# Ativação operacional da XCAPE
+# Ativação de áudio — estado atual
 
-## Provedor ativo
-Listen2MyRadio — protocolo Shoutcast.
+A área Live da XCAPE está **em manutenção**. Não há evidência de um servidor de streaming ativo e nenhum host/porta/senha deve ser presumido operacional.
 
-- Hostname: `uk15freenew.listen2myradio.com`
-- IP: `37.157.242.101`
-- Porta: `8131`
-- Painel Shoutcast: http://uk15freenew.listen2myradio.com:8131/index.html
+## Experiências de áudio existentes
 
-Páginas oficiais de audição:
-- http://xcape.radio12345.com
-- http://xcape.radiostream321.com
-- http://xcape.radiostream123.com
+- **GitHub Music:** arquivos MP3 em `public/music/`; cada visitante inicia sua própria reprodução. A fila passa automaticamente para a próxima faixa enquanto a página permanece aberta.
+- **Playlists públicas:** links e embed do Spotify. A reprodução é controlada pelo Spotify e pode exigir login.
+- **Live:** interface pronta como espaço de produto, mas sem stream até provisionar infraestrutura.
 
-## Operação
-1. Confirmar que o servidor está ON no painel Listen2MyRadio.
-2. Configurar um encoder compatível (por exemplo, SAM Broadcaster ou SHOUTcast DSP) com host, porta e senha de transmissão fornecidos pelo provedor.
-3. Iniciar a transmissão no encoder e confirmar envio de dados/bytes.
-4. Abrir as páginas oficiais de audição em uma conexão externa para validar a recepção.
-5. Usar a página XCAPE `/adm.html` para chegar ao painel administrativo do provedor.
+## Para ativar transmissão compartilhada
 
-## Limites da conta gratuita
-A documentação do provedor informa que a escuta gratuita deve acontecer nas páginas oficiais fornecidas por ele. O site XCAPE, portanto, abre essas páginas em nova aba; não incorpora o stream no próprio domínio.
-
-AutoDJ, agendamento, FTP, API e sincronização de playlists não estão confirmados para a conta atual. Não prometer automação 24/7 até confirmar esses recursos no painel/contrato. Se não houver AutoDJ, a transmissão depende de um encoder conectado e em funcionamento.
+1. Contratar ou provisionar servidor de rádio compatível (por exemplo, AzuraCast em VPS com Icecast/Liquidsoap ou provedor Shoutcast com AutoDJ).
+2. Criar estação, importar mídia e configurar rotação, programação e acesso de DJs.
+3. Configurar URL HTTPS pública do stream e endpoint público Now Playing.
+4. Testar em conexão externa, celular e desktop.
+5. Integrar player e metadados na seção Live.
+6. Atualizar este documento e o README com evidências de funcionamento, sem publicar credenciais.
 
 ## Segurança
-As credenciais não devem ser registradas neste documento ou no repositório público. Guarde-as em gerenciador privado e altere senhas que tenham sido compartilhadas publicamente.
+
+Credenciais do servidor e chaves de API ficam em cofre privado/secrets do serviço. Não registrar senha, token ou API key em README, HTML, JavaScript, issues ou commits.
