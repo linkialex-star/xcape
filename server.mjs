@@ -1,4 +1,5 @@
 import http from 'node:http';
+import https from 'node:https';
 import path from 'node:path';
 import fs from 'node:fs';
 import { promises as fsp } from 'node:fs';
@@ -38,6 +39,7 @@ const authorized = req => {
 };
 function requireAdmin(req,res) { if (!authorized(req)) { json(res,401,{error:'Senha administrativa inválida.'}); return false; } return true; }
 async function refreshTracks() {
+  const keepId = queue[current] || null;
   const files = await fsp.readdir(MUSIC);
   tracks = [];
   for (const name of files) {
@@ -47,7 +49,7 @@ async function refreshTracks() {
   }
   tracks.sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'));
   queue = tracks.map(t=>t.id);
-  if (current >= queue.length) current = queue.length - 1;
+  current = keepId ? queue.indexOf(keepId) : -1;
 }
 function currentTrack() { return tracks.find(t=>t.id===queue[current]) || null; }
 function status() { return {playing, repeat, current:currentTrack(), queue:queue.map(id=>tracks.find(t=>t.id===id)).filter(Boolean), listeners:clients.size, trackCount:tracks.length}; }
@@ -97,7 +99,7 @@ const server=http.createServer(async(req,res)=>{
   if(req.method==='GET' && url.pathname==='/stream') {
     res.writeHead(200,{'Content-Type':'audio/mpeg','Cache-Control':'no-store, no-cache, must-revalidate','Connection':'keep-alive','Access-Control-Allow-Origin':'*'});
     res.flushHeaders?.(); clients.add(res);
-    req.on('close',()=>clients.delete(res));
+    res.on('close',()=>clients.delete(res));
     return;
   }
   if(req.method==='POST' && url.pathname==='/api/upload') {
@@ -150,5 +152,7 @@ const server=http.createServer(async(req,res)=>{
   }
   return json(res,404,{error:'Rota não encontrada.'});
 });
-server.listen(PORT,HOST,()=>console.log(`XCAPE server em http://${HOST}:${PORT} — ${tracks.length} MP3(s)`));
+const certPath=process.env.TLS_CERT, keyPath=process.env.TLS_KEY;
+const listener=certPath&&keyPath ? https.createServer({cert:await fsp.readFile(certPath),key:await fsp.readFile(keyPath)},(req,res)=>server.emit('request',req,res)) : server;
+listener.listen(PORT,HOST,()=>console.log(`XCAPE server em ${certPath&&keyPath?'https':'http'}://${HOST}:${PORT} — ${tracks.length} MP3(s)`));
 await refreshTracks();
