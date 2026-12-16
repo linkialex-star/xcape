@@ -147,8 +147,7 @@ const server=http.createServer(async(req,res)=>{
     if(url.pathname==='/' || url.pathname==='/index.html') file=path.join(ROOT,'index.html');
     else if(url.pathname==='/adm.html') file=path.join(ROOT,'public','adm.html');
     else if(['/radio.js','/radio.css'].includes(url.pathname)) file=path.join(ROOT,'public',path.basename(url.pathname));
-    else if(url.pathname.startsWith('/data/')) return json(res,404,{error:'Não encontrado.'});
-    else file=path.join(ROOT,url.pathname.replace(/^\/+/, ''));
+    else return json(res,404,{error:'Rota não encontrada.'});
     return serveFile(req,res,file);
   }
   return json(res,404,{error:'Rota não encontrada.'});
