@@ -349,3 +349,39 @@ Enable succeeded:
 4. Se o conteúdo foi enviado, mas a saída permaneceu vazia, verificar o log de instalação em `/var/log/xcape-azuracast-install.log` por meio do Run Command antes de repetir qualquer instalação.
 
 **Status registrado:** Run Command habilitado pelo Azure; execução bem-sucedida do instalador e instalação do AzuraCast **não confirmadas**. Não registrar IP público, senhas, tokens ou chaves privadas no repositório.
+
+
+## Auditoria técnica e evolução — 16/12/2026
+
+Foi criado o relatório detalhado [docs/DIAGNOSTICO-TECNICO-2026-12-16.md](docs/DIAGNOSTICO-TECNICO-2026-12-16.md), com inventário do código, diagnóstico por camada, riscos, plano de testes e critérios de aceite.
+
+### Atualização operacional recebida do operador
+
+- O painel AzuraCast foi acessado por HTTPS no IP público da VM e a conta inicial foi criada.
+- A estação **XCAPE** foi criada no painel AzuraCast.
+- A saída do Azure Run Command mostrou listeners `docker-proxy` nas portas TCP 80, 443, 8000 e em várias portas adicionais entre 8005 e 8096.
+- A partição raiz mostrou 29 GB totais, 5,8 GB usados e 23 GB livres (aprox. 21% de ocupação).
+
+### Diagnóstico e ressalvas
+
+- Painel acessível e estação criada: **confirmados pelo relato do operador**.
+- Docker com encaminhamento de portas publicado: **observado na saída de `ss`**.
+- Saúde individual dos containers: **não confirmada**, pois a saída compartilhada não incluiu os resultados completos de `docker ps -a` e `docker compose ps`.
+- AutoDJ/Liquidsoap em execução, faixa tocando, stream público e Now Playing: **ainda não confirmados**.
+- Integração do site React com o stream: **pendente das URLs reais e do deploy de produção**.
+- Integração administrativa Supabase–AzuraCast: código da Edge Function presente; migrations, deploy e secrets ainda precisam de validação externa.
+
+### Comentário sobre portas
+
+A listagem de listeners não é uma lista de portas que devem ser abertas individualmente na Azure. A documentação AzuraCast descreve HTTP/HTTPS em 80/443 e faixa de portas de estação normalmente entre 8000 e 8499, além de proxy de rádio por HTTP/HTTPS. Confirmar o mount point e a URL de reprodução da estação antes de alterar o NSG. Não abrir toda a faixa 8000–8096 por tentativa.
+
+### Próxima evolução
+
+1. Validar AutoDJ e status da estação XCAPE no painel.
+2. Enviar músicas autorizadas e criar/ativar uma playlist POP.
+3. Testar o stream em dispositivo externo e obter o endpoint Now Playing.
+4. Configurar as URLs públicas no GitHub Actions e os secrets privados no Supabase Edge Function.
+5. Validar upload/sincronização de mídia e playlists.
+6. Confirmar publicação Pages e os critérios de operação 24/7.
+
+**Regra de status:** não marcar a XCAPE como “no ar 24/7” até o AutoDJ avançar faixas, o áudio tocar externamente e o stream continuar com o painel fechado. O IP público, senhas, tokens e chaves privadas não foram incluídos neste registro.
