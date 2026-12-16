@@ -1,23 +1,24 @@
-# Arquitetura XCAPE
+# Arquitetura XCAPE — vigente
 
-## Arquitetura ativa
-- **Site XCAPE:** páginas estáticas de apresentação e acesso do ouvinte.
-- **Listen2MyRadio:** hospedagem do stream e servidor Shoutcast.
-- **Páginas oficiais do provedor:** reprodução dos ouvintes, conforme a modalidade gratuita.
-- **Página administrativa XCAPE:** central de links para o painel oficial Shoutcast e a conta do provedor.
-- **GitHub Pages:** hospedagem estática do site; não transmite áudio nem executa AutoDJ.
+Consulte o [README.md](../README.md) para o estado operacional completo.
 
-## Fluxo de áudio
-SAM Broadcaster / encoder compatível → servidor Shoutcast Listen2MyRadio → páginas oficiais de audição do provedor.
+## Componentes ativos
 
-A modalidade gratuita não permite incorporar o áudio em um player próprio no domínio XCAPE. A aplicação direciona o ouvinte às páginas oficiais e não tenta contornar esse bloqueio.
+1. **GitHub Pages:** entrega o site estático.
+2. **GitHub Actions:** build e deploy de `dist`.
+3. **GitHub Music:** MP3 públicos em `public/music/`; player HTML5 local no navegador.
+4. **Public playlists:** curadoria e embed externo do Spotify.
+5. **Studio:** interface administrativa em `public/adm.html`, liberada após validação de token GitHub com permissão Contents: Read and write.
+6. **Live Broadcast:** espaço de interface reservado, atualmente em manutenção.
 
-## Segurança
-- Senhas e credenciais administrativas não são armazenadas no repositório público.
-- Não colocar senhas, tokens ou chaves privadas em HTML, JavaScript ou variáveis públicas.
-- Operadores acessam o painel do provedor e inserem as credenciais diretamente nele.
+## Não implementado / não presumir ativo
 
-## Limites conhecidos
-- AutoDJ, API, FTP, playlists remotas e sincronização de mídia não foram confirmados para a conta atual.
-- O site não deve exibir estado de transmissão ou AutoDJ ativo sem confirmação no provedor.
-- Player embutido exige autorização expressa/plano compatível do Listen2MyRadio.
+- Não existe daemon AutoDJ no GitHub Pages.
+- Não existe stream central compartilhado.
+- Não existe sincronização de faixa entre ouvintes.
+- Não há servidor AzuraCast, Icecast, Liquidsoap ou Shoutcast configurado pelo site.
+- Não há credenciais de servidor versionadas.
+
+## Próxima etapa para Live
+
+Escolher e provisionar um servidor de streaming com AutoDJ; configurar mount/URL pública e endpoint de metadados; validar transmissão externa e somente então habilitar o player Live. Manter chaves de API e senhas em secrets do provedor, nunca em assets públicos.
