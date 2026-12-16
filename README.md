@@ -184,3 +184,18 @@ O workflow usará `azure/login` com OIDC e permissões mínimas. Não criar nem 
 - Identidade OIDC, assinatura, VM, AzuraCast e AutoDJ: **pendentes**.
 - Stream XCAPE 24/7: **não confirmado ativo**.
 
+## Atualização Azure — 16/12/2026
+
+O operador iniciou no portal Azure a implantação da VM para o AutoDJ. A tela de implantação informou:
+- Assinatura: `Azure subscription 1`
+- Grupo de recursos: `Xperia`
+- VM: `xcape`
+- Imagem selecionada anteriormente: Ubuntu Server 24.04 LTS
+- Região selecionada: Brazil South
+- Recursos de rede exibidos como criados: rede virtual, interface de rede, IP público e grupo de segurança de rede.
+
+**Atenção:** a tela recebida indicava implantação em andamento. Portanto, ainda não há confirmação de que a VM esteja em execução, de qual tamanho foi efetivamente provisionado, qual IP público foi atribuído ou de que o AzuraCast esteja instalado. O AutoDJ ainda não está ativo.
+
+Foi adicionado o instalador idempotente `scripts/install-azuracast.sh` e o procedimento passo a passo em [docs/GUIA-AZURE-AZURACAST.md](docs/GUIA-AZURE-AZURACAST.md). A primeira instalação pode ser executada pelo portal Azure em **VM → Operações → Executar comando → RunShellScript**, sem SSH e sem compartilhar credenciais. A abertura das portas web e de streaming deve ser feita somente após a confirmação do estado da VM e seguindo o guia.
+
+**Próxima validação necessária:** confirmar VM em execução, tamanho, IPv4 público e resultado do Run Command. Não registrar senhas, chaves SSH privadas ou tokens no repositório.
