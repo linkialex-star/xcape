@@ -5,7 +5,7 @@ Projeto da rádio XCAPE, publicado como site estático no GitHub Pages.
 ## Acessos
 
 - **Site público:** https://linkialex-star.github.io/xcape/
-- **Painel administrativo (rota da aplicação):** https://linkialex-star.github.io/xcape/#admin
+- **Administração:** https://linkialex-star.github.io/xcape/adm.html
 - **Repositório:** https://github.com/linkialex-star/xcape
 
 ## Diretriz atual de arquitetura
@@ -214,3 +214,33 @@ Não declarar a rádio no ar antes de:
 - Segurança: rotas estáticas em lista permitida; comandos e upload exigem senha de pelo menos 16 caracteres; tamanho máximo de upload 100 MB.
 - Não foram adicionadas credenciais, senhas ou serviços externos ao repositório.
 - Pendente: teste real do servidor, reprodução em segundo dispositivo, HTTPS, encaminhamento de porta e disponibilidade pública. Não afirmar transmissão ao vivo até concluir esses testes.
+
+
+## Atualização da experiência pública — 16/12/2026
+
+### Playlist temporária de pop
+
+- Incorporada à página inicial a playlist pública **TOP POP 2026**, do Spotify:
+  https://open.spotify.com/playlist/37i9dQZF1DX2vTOtsQ5Isl
+- O visitante reproduz a seleção diretamente no player incorporado do Spotify, dentro da página da XCAPE.
+- A seleção é mantida pelo Spotify e pode mudar conforme a curadoria da plataforma.
+- A incorporação não baixa, armazena, retransmite nem injeta as músicas no motor próprio da XCAPE. A reprodução no site é independente do endpoint `/stream` e não deve ser anunciada como transmissão AutoDJ própria.
+- A reprodução depende das condições, disponibilidade regional, conta e limitações definidas pelo Spotify. O visitante precisa iniciar o áudio no player incorporado.
+
+### Limpeza do site público
+
+- A navegação pública mantém o acesso ao conteúdo e um único link de Administração na barra superior.
+- Removidos da página inicial os atalhos de gerenciamento, os links administrativos duplicados, a seção de recursos operacionais e os avisos técnicos/de desenvolvimento.
+- A página pública agora apresenta a marca XCAPE e a playlist em destaque, sem expor instruções internas de operação.
+- O JavaScript público não consulta repetidamente a API do servidor quando a página está usando o player incorporado do Spotify.
+- A página administrativa permanece separada em `/adm.html`; suas funções não são exibidas na página do ouvinte.
+
+### Arquivos alterados nesta atualização
+
+- `index.html`: nova apresentação pública e player incorporado da playlist.
+- `radio.js`: evita inicializar a consulta ao servidor de áudio na página que usa a playlist externa.
+- `README.md`: registro da alteração, origem da playlist e limites de funcionamento.
+
+### Estado e distinção operacional
+
+A playlist do Spotify é uma programação temporária incorporada ao site, não uma fonte de áudio do AutoDJ e não uma transmissão própria da XCAPE. O motor Node.js documentado neste README continua sendo uma operação separada, executada no computador que hospeda o servidor. Não declarar transmissão própria ao vivo com base apenas na reprodução do Spotify.
