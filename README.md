@@ -7,7 +7,7 @@
 
 ## Estado real do projeto
 
-A XCAPE é uma rádio-modelo digital com três experiências de áudio independentes:
+A página inicial começa com um seletor compacto de três experiências: playlist pronta, músicas salvas e Live. O Studio também apresenta o seletor operacional da fonte. A escolha direciona o ouvinte para a experiência escolhida; não transforma Spotify ou arquivos GitHub em transmissão simultânea.\n\nA XCAPE é uma rádio-modelo digital com três experiências de áudio independentes:
 
 | Área | Implementação | Estado |
 |---|---|---|
@@ -107,3 +107,12 @@ O workflow `.github/workflows/pages.yml` executa instalação, verificação Typ
 - O player público foi separado do Studio e não expõe controles administrativos.
 - As três áreas de áudio permanecem explícitas: biblioteca GitHub, playlists públicas e Live em manutenção.
 - O nome do estado da reprodução local é **preview/player local**, nunca “transmissão ao vivo”.
+
+
+## Seletor de fonte de áudio
+
+- **Playlist pronta:** abre as playlists públicas do Spotify para reprodução direta no serviço.
+- **Músicas salvas:** usa o player da biblioteca MP3 pública do repositório; a reprodução é local no navegador.
+- **Live:** mostra o estado de manutenção até existir servidor de streaming.
+
+O seletor do Studio orienta para a experiência escolhida. Não há retransmissão do Spotify nem AutoDJ central enquanto a XCAPE estiver hospedada apenas no GitHub Pages.
