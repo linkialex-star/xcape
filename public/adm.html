@@ -1,50 +1,15 @@
 <!doctype html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#09090d">
-<title>XCAPE — Studio</title><link rel="stylesheet" href="./radio.css"><script defer src="./radio.js"></script>
-</head>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#09090d"><title>XCAPE — Studio</title><link rel="stylesheet" href="./radio.css"><script defer src="./radio.js"></script></head>
 <body data-page="admin" class="studio-page">
-<header class="wrap studio-header"><a class="brand" href="./">XCAPE<i>.</i></a><div class="studio-header-label"><span class="studio-led"></span> BROADCAST CONTROL</div><nav><a href="./">SITE PÚBLICO ↗</a></nav></header>
-<main class="studio-shell">
-<aside class="studio-sidebar">
-  <div class="studio-side-brand">XCAPE <span>STUDIO</span></div>
-  <div class="studio-side-section">ESTAÇÃO</div>
-  <a class="studio-nav active" href="#dashboard">▦ <span>Visão geral</span></a>
-  <a class="studio-nav" href="#library">♫ <span>Biblioteca</span></a>
-  <a class="studio-nav" href="#autodj">◉ <span>AutoDJ</span></a>
-  <div class="studio-side-bottom"><div class="studio-side-section">CONEXÃO DO MOTOR</div><label for="server-url">Endereço do servidor</label><input id="server-url" class="search server-url" type="url" placeholder="http://localhost:8787"><button class="btn primary full" id="save-server">CONECTAR SERVIDOR</button><div class="server-help">No computador da rádio, inicie <code>npm start</code>. GitHub Pages não executa o motor de áudio.</div></div>
-</aside>
+<header class="wrap studio-header"><a class="brand" href="./">XCAPE<i>.</i></a><div class="studio-header-label"><span class="studio-led"></span> GITHUB RADIO STUDIO</div><nav><a href="./">SITE PÚBLICO ↗</a></nav></header>
+<main class="studio-shell"><aside class="studio-sidebar"><div class="studio-side-brand">XCAPE <span>STUDIO</span></div><div class="studio-side-section">ESTAÇÃO</div><a class="studio-nav active" href="#dashboard">▦ <span>Visão geral</span></a><a class="studio-nav" href="#library">♫ <span>Biblioteca</span></a><a class="studio-nav" href="#autodj">◉ <span>AutoDJ</span></a>
+<div class="studio-side-bottom"><div class="studio-side-section">GITHUB ACCESS</div><label for="github-token">Token fine-grained</label><input id="github-token" class="search server-url" type="password" autocomplete="off" placeholder="github_pat_…"><button class="btn primary full" id="github-connect">CONECTAR AO GITHUB</button><button class="btn full" id="github-disconnect">DESCONECTAR</button><div class="server-help">Token limitado ao repositório XCAPE, permissão Contents: Read and write. Fica somente na memória desta aba.</div></div></aside>
 <div class="studio-main">
-  <section class="studio-topline" id="dashboard"><div><div class="eyebrow">XCAPE RADIO / CONTROL ROOM</div><h1 class="studio-title">Studio <span>Control</span></h1></div><div class="studio-auth"><input id="admin-password" class="search" type="password" autocomplete="current-password" placeholder="Senha do servidor"><button class="btn primary" id="admin-login">ENTRAR</button></div></section>
-  <section class="studio-metrics">
-    <div class="studio-metric"><span>STATUS DA ESTAÇÃO</span><b id="broadcast-state">DESCONECTADO</b></div>
-    <div class="studio-metric"><span>FAIXAS NA BIBLIOTECA</span><b id="library-count">0</b></div>
-    <div class="studio-metric"><span>ESPAÇO EM DISCO</span><b id="library-size">0 MB</b></div>
-    <div class="studio-metric"><span>OUVINTES CONECTADOS</span><b id="listener-count">0</b></div>
-  </section>
-  <section class="studio-console">
-    <div class="studio-console-head"><div><div class="eyebrow">ON AIR MONITOR</div><h2>Deck principal</h2></div><div class="studio-live"><i id="live-dot" class="dot"></i><span id="deck-state">OFF AIR</span></div></div>
-    <div class="studio-deck">
-      <div class="deck-art"><div class="deck-vinyl">XCAPE</div></div>
-      <div class="deck-info"><div class="eyebrow">NOW PLAYING</div><div class="track-title" id="track-title">A frequência é sua</div><div class="track-artist" id="track-artist">Aguardando conexão com o servidor</div><div class="deck-controls"><button class="control" id="prev" title="Faixa anterior">|◀</button><button class="control main" id="play" title="Pausar ou retomar">▶</button><button class="control" id="next" title="Próxima faixa">▶|</button></div><div class="deck-foot"><span id="now-playing">Nenhuma faixa no ar</span><span>MP3 STREAM</span></div></div>
-    </div>
-  </section>
-  <section class="studio-columns">
-    <div class="studio-card" id="library">
-      <div class="studio-card-head"><div><div class="eyebrow">MUSIC LIBRARY</div><h2>Biblioteca musical</h2></div><span id="track-count" class="studio-count">0 faixas</span></div>
-      <label class="studio-upload" id="dropzone"><input id="file-input" type="file" accept=".mp3,audio/mpeg" multiple><span class="upload-plus">＋</span><b>Adicionar músicas</b><small>Arraste arquivos MP3 ou clique para selecionar</small><em>Upload direto para o computador servidor · máximo 100 MB por faixa</em></label>
-      <div class="studio-list-tools"><input id="search" class="search" type="search" placeholder="Buscar faixa…"></div>
-      <div id="admin-track-list"><div class="empty">Conecte o servidor para carregar a biblioteca.</div></div>
-    </div>
-    <div class="studio-right-column">
-      <div class="studio-card" id="autodj"><div class="eyebrow">AUTOMATION</div><h2>AutoDJ</h2><p class="muted">Controle a programação contínua da estação.</p><div class="autodj-status"><span class="studio-led"></span><div><b id="autodj-state">Aguardando servidor</b><small>Motor XCAPE</small></div></div><label class="studio-check"><input id="admin-repeat" type="checkbox" checked> Repetir programação</label><button class="btn primary full autodj-start" id="start-autodj">▶ INICIAR AUTODJ</button><button class="btn full" id="stop-autodj">Ⅱ PARAR TRANSMISSÃO</button><a class="btn full" href="./#ouvir">ABRIR PLAYER PÚBLICO ↗</a></div>
-      <div class="studio-card studio-queue"><div class="eyebrow">PLAYOUT</div><h2>Fila de reprodução</h2><p class="muted">A sequência é controlada pelo servidor e compartilhada com todos os ouvintes.</p><div class="queue-indicator">♫ <span id="queue-summary">Nenhuma faixa na fila</span></div></div>
-    </div>
-  </section>
-  <div id="status" role="status" class="studio-message">Informe o endereço do servidor e conecte o painel.</div>
-  <div class="studio-notice"><b>Nota técnica:</b> o painel publicado no GitHub Pages é apenas a interface. Para upload e AutoDJ, o computador que executa o servidor Node.js deve permanecer ligado e acessível. Não exponha o painel pela internet sem HTTPS.</div>
-</div>
-</main>
-<footer class="wrap studio-footer"><span>XCAPE STUDIO · BROADCAST CONTROL</span><span>YOUR RADIO. YOUR FREQUENCY.</span></footer>
-</body></html>
+<section class="studio-topline" id="dashboard"><div><div class="eyebrow">XCAPE RADIO / CONTROL ROOM</div><h1 class="studio-title">Studio <span>Control</span></h1></div><div class="studio-auth"><span id="github-auth-state" class="github-auth-state">GITHUB DESCONECTADO</span></div></section>
+<section class="studio-metrics"><div class="studio-metric"><span>STATUS DO PLAYER</span><b id="broadcast-state">PARADO</b></div><div class="studio-metric"><span>FAIXAS NA BIBLIOTECA</span><b id="library-count">0</b></div><div class="studio-metric"><span>ARQUIVOS NO GITHUB</span><b id="library-size">0 MB</b></div><div class="studio-metric"><span>HOSPEDAGEM</span><b>GITHUB PAGES</b></div></section>
+<section class="studio-console"><div class="studio-console-head"><div><div class="eyebrow">LOCAL PLAYOUT MONITOR</div><h2>Deck principal</h2></div><div class="studio-live"><i id="live-dot" class="dot"></i><span id="deck-state">STOPPED</span></div></div><div class="studio-deck"><div class="deck-art"><div class="deck-vinyl">XCAPE</div></div><div class="deck-info"><div class="eyebrow">NOW PLAYING · NESTE NAVEGADOR</div><div class="track-title" id="track-title">A frequência é sua</div><div class="track-artist" id="track-artist">Conecte ao GitHub para carregar a biblioteca</div><div class="deck-controls"><button class="control" id="prev" title="Faixa anterior">|◀</button><button class="control main" id="play" title="Reproduzir ou pausar">▶</button><button class="control" id="next" title="Próxima faixa">▶|</button></div><div class="deck-foot"><span id="now-playing">Nenhuma faixa em reprodução</span><span>GITHUB AUDIO</span></div></div></div></section>
+<section class="studio-columns"><div class="studio-card" id="library"><div class="studio-card-head"><div><div class="eyebrow">GITHUB MUSIC REPOSITORY</div><h2>Biblioteca musical</h2></div><span id="track-count" class="studio-count">0 faixas</span></div>
+<label class="studio-upload" id="dropzone"><input id="file-input" type="file" accept=".mp3,audio/mpeg" multiple><span class="upload-plus">＋</span><b>Adicionar músicas ao GitHub</b><small>Arraste arquivos MP3 ou clique para selecionar</small><em>Até 20 MB por faixa · arquivos públicos no repositório XCAPE</em></label><div class="studio-list-tools"><input id="search" class="search" type="search" placeholder="Buscar faixa…"></div><div id="admin-track-list"><div class="empty">Conecte ao GitHub para carregar a biblioteca.</div></div></div>
+<div class="studio-right-column"><div class="studio-card" id="autodj"><div class="eyebrow">BROWSER AUTOMATION</div><h2>AutoDJ</h2><p class="muted">Reprodução automática da biblioteca neste navegador.</p><div class="autodj-status"><span class="studio-led"></span><div><b id="autodj-state">Aguardando biblioteca</b><small>AutoDJ local · GitHub Pages</small></div></div><label class="studio-check"><input id="admin-repeat" type="checkbox" checked> Repetir programação</label><button class="btn primary full autodj-start" id="start-autodj">▶ INICIAR AUTODJ</button><button class="btn full" id="stop-autodj">Ⅱ PARAR REPRODUÇÃO</button><a class="btn full" href="./#ouvir">ABRIR PLAYER PÚBLICO ↗</a></div><div class="studio-card studio-queue"><div class="eyebrow">PLAYOUT</div><h2>Fila de reprodução</h2><p class="muted">Ordem dos arquivos disponíveis no repositório público.</p><div class="queue-indicator">♫ <span id="queue-summary">Nenhuma faixa na fila</span></div></div></div></section>
+<div id="status" role="status" class="studio-message">Informe um token fine-grained do GitHub para gerenciar a biblioteca.</div><div class="studio-notice"><b>Arquitetura GitHub:</b> as músicas ficam em <code>public/music/</code>. Cada visitante reproduz os arquivos no próprio navegador. Não existe transmissão ao vivo compartilhada, servidor de áudio ou reprodução 24/7 em segundo plano.</div>
+</div></main><footer class="wrap studio-footer"><span>XCAPE STUDIO · GITHUB EDITION</span><span>YOUR RADIO. YOUR FREQUENCY.</span></footer></body></html>
