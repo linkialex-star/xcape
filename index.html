@@ -1,15 +1,50 @@
 <!doctype html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#09090d" />
-    <meta name="description" content="XCAPE — rádio online, música e transmissão ao vivo." />
-    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
-    <title>XCAPE — Radio</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090d">
+  <meta name="description" content="XCAPE Radio — música, cultura e frequência sem limites.">
+  <title>XCAPE — Radio</title>
+  <style>
+    :root{color-scheme:dark;--bg:#09090d;--panel:#12121b;--line:#ffffff18;--muted:#a3a3b5;--violet:#b7a0ff;--pink:#ff5fc8}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 78% 18%,#562a7133,transparent 36%),radial-gradient(ellipse at 12% 78%,#352a7330,transparent 34%),var(--bg);color:#fff;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+    header{height:86px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+    .brand{font-weight:950;letter-spacing:.24em;font-size:23px}.brand i{color:var(--pink);font-style:normal}
+    nav{display:flex;gap:26px;color:#b7b5c6;font-size:13px}nav a:hover{color:#fff}
+    .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:54px;align-items:center;padding:90px 0 80px;min-height:610px}
+    .eyebrow{font-size:10px;font-weight:800;letter-spacing:.25em;color:var(--violet)}h1{font-size:clamp(54px,8vw,94px);line-height:.92;letter-spacing:-.075em;margin:22px 0}
+    h1 span{background:linear-gradient(100deg,#c6b5ff,#ff72cb);background-clip:text;color:transparent}
+    .lead{max-width:470px;color:#aaa8b9;line-height:1.8;font-size:16px}
+    .buttons{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}.btn{padding:15px 21px;border-radius:999px;font-size:12px;font-weight:850;letter-spacing:.06em;border:1px solid var(--line);transition:.2s}
+    .btn.primary{background:linear-gradient(100deg,#8b5cf6,#d946ef);border:0;color:white}.btn:hover{transform:translateY(-2px);filter:brightness(1.12)}
+    .visual{border:1px solid var(--line);border-radius:30px;background:linear-gradient(145deg,#ffffff0c,#ffffff03);padding:30px;box-shadow:0 30px 100px #0008;position:relative;overflow:hidden}
+    .disc{width:min(280px,75vw);aspect-ratio:1;border-radius:50%;margin:12px auto 28px;background:repeating-radial-gradient(circle,#15151d 0 3px,#242331 4px 5px);border:1px solid #ffffff20;display:grid;place-items:center;box-shadow:0 0 80px #a855f744}
+    .disc:after{content:"XCAPE";display:grid;place-items:center;width:35%;aspect-ratio:1;border-radius:50%;background:linear-gradient(135deg,#8b5cf6,#ec4899);font-weight:950;letter-spacing:.12em;font-size:13px}
+    .onair{display:flex;justify-content:space-between;align-items:center;color:#aaa8b9;font-size:10px;letter-spacing:.17em}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#ff5b82;box-shadow:0 0 12px #ff5b82;margin-right:8px}
+    .listenlist{display:grid;grid-template-columns:1fr;gap:10px;margin-top:22px}.listenlist a{padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:#ffffff08;display:flex;justify-content:space-between;align-items:center;font-size:13px}.listenlist a:hover{border-color:#b7a0ff88;background:#b7a0ff12}
+    .note{font-size:11px;color:#8e8b9e;line-height:1.7;margin-top:16px}.features{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:25px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .features strong{display:block;font-size:13px;margin-bottom:6px}.features span{font-size:11px;color:#9290a1}
+    footer{display:flex;justify-content:space-between;gap:16px;padding:30px 0;color:#777586;font-size:11px}
+    @media(max-width:760px){nav{gap:12px;font-size:11px}.hero{grid-template-columns:1fr;padding:60px 0}.visual{max-width:520px;width:100%;margin:auto}.features{grid-template-columns:1fr}footer{flex-direction:column}}
+  </style>
+</head>
+<body>
+  <header class="wrap"><a class="brand" href="./">XCAPE<i>.</i></a><nav><a href="#ouvir">OUVIR</a><a href="#sobre">SOBRE</a><a href="./adm.html">ADMINISTRAÇÃO</a></nav></header>
+  <main class="wrap">
+    <section class="hero">
+      <div><div class="eyebrow">SUA RÁDIO. SUA FREQUÊNCIA.</div><h1>SINTA A<br><span>FREQUÊNCIA.</span></h1><p class="lead">Música, vozes e descobertas conectadas em uma estação feita para acompanhar você. Entre na frequência XCAPE.</p><div class="buttons"><a class="btn primary" href="#ouvir">OUVIR A XCAPE ↗</a><a class="btn" href="./adm.html">ÁREA ADMINISTRATIVA</a></div></div>
+      <aside class="visual"><div class="onair"><span>XCAPE RADIO</span><span><i class="dot"></i>TRANSMISSÃO EXTERNA</span></div><div class="disc"></div><div class="eyebrow">SOUND WITHOUT LIMITS</div><h2 style="font-size:23px;margin:8px 0">A frequência é sua.</h2><p class="note">A escuta é aberta pela página oficial do provedor de streaming.</p></aside>
+    </section>
+    <section id="ouvir" style="padding:12px 0 70px"><div class="eyebrow">SINTONIZE AGORA</div><h2 style="font-size:32px;letter-spacing:-.04em">Escolha seu acesso.</h2><div class="listenlist">
+      <a href="http://xcape.radio12345.com" target="_blank" rel="noopener noreferrer"><span>XCAPE — Rádio oficial</span><b>ABRIR ↗</b></a>
+      <a href="http://xcape.radiostream321.com" target="_blank" rel="noopener noreferrer"><span>XCAPE — Radiostream</span><b>ABRIR ↗</b></a>
+      <a href="http://xcape.radiostream123.com" target="_blank" rel="noopener noreferrer"><span>XCAPE — Stream alternativo</span><b>ABRIR ↗</b></a>
+    </div><p class="note">A conta atual do Listen2MyRadio exige que a reprodução aconteça em uma das páginas oficiais. Por isso, estes acessos abrem o player do provedor em outra aba; a XCAPE não tenta reproduzir o stream diretamente nem contornar essa restrição.</p></section>
+    <section id="sobre" class="features"><div><strong>POP & URBAN</strong><span>Identidade visual contemporânea.</span></div><div><strong>STREAM SHOUTCAST</strong><span>Transmissão hospedada no Listen2MyRadio.</span></div><div><strong>XCAPE CONTROL</strong><span>Acesso separado para administração.</span></div></section>
+  </main>
+  <footer class="wrap"><span>© <span id="year"></span> XCAPE RADIO</span><a href="./adm.html">ACESSO ADMINISTRATIVO ↗</a></footer>
+  <script>document.getElementById('year').textContent=new Date().getFullYear()</script>
+</body>
 </html>
