@@ -248,3 +248,49 @@ Foi adicionado o instalador idempotente `scripts/install-azuracast.sh` e o proce
 - Client Secret Google, Supabase service role e API key AzuraCast nunca devem ser commitados.
 
 **Estado da ativação:** o fluxo de login Google e a restrição por e-mail estão implementados no código. O login real depende de habilitar o provedor no painel Supabase e inserir as credenciais OAuth/variáveis públicas, que não estão disponíveis no repositório.
+
+## Registro de continuidade — acesso Google e próxima fase Azure — 16/12/2026
+
+### Fase concluída no código: identidade e acesso administrativo
+
+- A conta proprietária autorizada do XCAPE Studio é **linkialex@gmail.com**.
+- O formulário de acesso por senha foi substituído pelo fluxo **Continuar com Google** (Supabase Auth OAuth).
+- O frontend verifica o e-mail da sessão e encerra sessões de outras contas.
+- A Edge Function `supabase/functions/xcape-radio` também verifica o e-mail autorizado antes de executar operações administrativas.
+- Foi criada a migration `supabase/migrations/202612160002_google_owner_auth.sql` para promover o perfil da conta autorizada a `owner`.
+- O endereço autorizado é uma regra de autorização, não uma credencial. Não registrar senha Google, Client Secret OAuth, chave service-role ou token no GitHub.
+
+### Ativação externa ainda necessária
+
+A implementação no repositório não configura automaticamente os serviços externos. Para o login Google funcionar em produção:
+1. Aplicar a migration `202612160002_google_owner_auth.sql` no projeto Supabase.
+2. Habilitar Google em Supabase Authentication → Providers.
+3. Configurar Client ID e Client Secret no painel Supabase e o callback Supabase no Google Cloud Console.
+4. Configurar a URL do GitHub Pages na allowlist de redirecionamentos do Supabase.
+5. Definir `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` nas variáveis de build do GitHub Actions e publicar novamente.
+6. Testar a conta proprietária e confirmar que uma conta Google diferente é recusada.
+
+### Próxima fase: provisionar e validar o servidor de rádio Azure
+
+Objetivo: deixar o AutoDJ XCAPE executando 24 horas no servidor, independente do navegador, painel administrativo ou computador do operador.
+
+Ordem de execução:
+1. No portal Azure, verificar o estado real da VM `xcape` no grupo de recursos `Xperia`, região Brazil South.
+2. Confirmar tamanho da VM, estado de energia e IPv4 público atribuído.
+3. Se estiver parada ou a implantação tiver falhado, corrigir o provisionamento antes de instalar serviços.
+4. Executar o instalador versionado `scripts/install-azuracast.sh` pelo Run Command, conforme `docs/GUIA-AZURE-AZURACAST.md`.
+5. Confirmar Docker e AzuraCast operacionais; abrir somente as portas necessárias, com regras de rede restritas e documentadas.
+6. Criar a estação XCAPE e configurar biblioteca, playlists Pop/Urban e AutoDJ.
+7. Obter a URL pública HTTPS do stream e o endpoint Now Playing.
+8. Configurar as URLs no Supabase e no build do site; não publicar chaves privadas.
+9. Testar o stream externamente, em dois dispositivos, e confirmar continuidade do AutoDJ após fechar o Studio e reiniciar os serviços.
+
+### Estado honesto no fechamento deste registro
+
+- Login Google restrito a `linkialex@gmail.com`: **implementado no código; ativação Supabase/OAuth pendente**.
+- Migration de proprietário: **criada no repositório; aplicação no Supabase pendente**.
+- VM Azure: **criada/iniciada conforme registro anterior; estado atual e IP público ainda precisam ser verificados no portal**.
+- AzuraCast, estação XCAPE, AutoDJ 24/7 e stream HTTPS: **não confirmados operacionais**.
+- Player público e monitor administrativo: **interface implementada; dependem das URLs reais e do servidor de áudio ativo**.
+
+**Próxima ação do operador:** abrir Azure → Virtual Machines → `xcape` → Overview e compartilhar uma captura mostrando apenas o estado (Running/Stopped) e o IPv4 público. Ocultar IDs de assinatura, credenciais e outros dados sensíveis. A partir dessa evidência, seguir com a instalação e validação do AzuraCast.
