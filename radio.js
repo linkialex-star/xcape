@@ -229,6 +229,21 @@
     $('#login-status').textContent = 'Sessão encerrada. O token foi descartado da memória desta página.';
     $('#github-token').value = '';
   });
+  const sourceDescriptions = {
+    playlist: 'Fonte selecionada: playlist pronta. O Spotify reproduz diretamente para cada ouvinte; não é possível retransmitir seu áudio pelo GitHub Pages.',
+    files: 'Fonte selecionada: músicas salvas. A reprodução atual é local nesta página e não é transmitida aos ouvintes.',
+    live: 'Fonte selecionada: Live. Canal indisponível até configurar um servidor de streaming.'
+  };
+  document.querySelectorAll('[data-source]').forEach((button) => {
+    button.addEventListener('click', () => {
+      document.querySelectorAll('[data-source]').forEach((item) => item.classList.toggle('active', item === button));
+      const description = $('#source-description');
+      if (description) description.textContent = sourceDescriptions[button.dataset.source];
+      if (button.dataset.source === 'playlist') window.location.href = '/xcape/#playlists';
+      if (button.dataset.source === 'live') window.location.href = '/xcape/#live';
+      if (button.dataset.source === 'files') window.location.href = '#deck';
+    });
+  });
   $('#admin-search')?.addEventListener('input', renderAdmin);
   function updateAdminDeck() {
     if (!adminAudio) return;
