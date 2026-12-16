@@ -230,9 +230,9 @@
     $('#github-token').value = '';
   });
   const sourceDescriptions = {
-    playlist: 'Fonte selecionada: playlist pronta. O Spotify reproduz diretamente para cada ouvinte; não é possível retransmitir seu áudio pelo GitHub Pages.',
-    files: 'Fonte selecionada: músicas salvas. A reprodução atual é local nesta página e não é transmitida aos ouvintes.',
-    live: 'Fonte selecionada: Live. Canal indisponível até configurar um servidor de streaming.'
+    playlist: 'Fonte selecionada: playlist pronta. O AutoDJ do AzuraCast transmite a playlist da estação para todos os ouvintes.',
+    files: 'Fonte selecionada: biblioteca musical sincronizada com o AzuraCast para reprodução pelo AutoDJ.',
+    live: 'Fonte selecionada: transmissão ao vivo. A entrada ao vivo depende da configuração de encoder no AzuraCast.'
   };
   document.querySelectorAll('[data-source]').forEach((button) => {
     button.addEventListener('click', () => {
