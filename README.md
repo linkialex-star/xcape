@@ -117,9 +117,9 @@ O código do site e a integração estão versionados neste repositório. A rád
 ## Diretriz visual e funcional
 
 - O site público deve permanecer uma página de rádio online, com player em destaque e navegação mínima.
-- Playlist pop selecionada: Spotify **Today's Top Hits** (`37i9dQZF1DXcBWIGoYBM5M`). A reprodução é iniciada pelo ouvinte no player incorporado; navegadores e Spotify não permitem garantir autoplay sem interação.
+- Spotify não participa da reprodução da rádio; ver a seção atualizada de rankings Top 10.
 - A transmissão Listen2MyRadio deve ser acessada pelos links oficiais listados neste documento, respeitando as limitações do plano gratuito.
-- Painel administrativo: **stand-by**. Não exibir link de acesso no site público nem aceitar operações enquanto estiver desativado.
+- Painel administrativo: área protegida em `/#admin`, com monitor da saída AutoDJ; a integração real depende da conexão Supabase/AzuraCast.
 - Não adicionar notícias, curiosidades musicais, portal de entretenimento, blog ou seções editoriais.
 
 
