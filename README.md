@@ -2,7 +2,7 @@
 
 **Direção do produto:** uma rádio online. O site público é deliberadamente enxuto: identidade XCAPE, player da programação e acesso à transmissão. Não incluir portal de notícias, curiosidades, artigos ou seções editoriais.
 
-**Estado desta publicação:** a página pública apresenta a playlist pop *Today's Top Hits* incorporada pelo Spotify. A reprodução começa quando o ouvinte aciona Play no player do Spotify. Os links Listen2MyRadio abaixo abrem as páginas oficiais de audição da estação. O Studio está temporariamente em stand-by.
+**Diretriz atual:** o site público usa o player nativo XCAPE conectado ao stream HTTPS do AzuraCast/Azure. Spotify não fornece o áudio da rádio e não aparece como player principal; fica restrito a referências externas de rankings Top 10.
 
 Plataforma web profissional para rádio online 24/7. O site público e o painel administrativo são construídos em React/TypeScript; a transmissão contínua é executada fora do navegador por AzuraCast, Liquidsoap e Icecast.
 
@@ -199,3 +199,41 @@ O operador iniciou no portal Azure a implantação da VM para o AutoDJ. A tela d
 Foi adicionado o instalador idempotente `scripts/install-azuracast.sh` e o procedimento passo a passo em [docs/GUIA-AZURE-AZURACAST.md](docs/GUIA-AZURE-AZURACAST.md). A primeira instalação pode ser executada pelo portal Azure em **VM → Operações → Executar comando → RunShellScript**, sem SSH e sem compartilhar credenciais. A abertura das portas web e de streaming deve ser feita somente após a confirmação do estado da VM e seguindo o guia.
 
 **Próxima validação necessária:** confirmar VM em execução, tamanho, IPv4 público e resultado do Run Command. Não registrar senhas, chaves SSH privadas ou tokens no repositório.
+## Atualização de produto, branding e operação — 16/12/2026
+
+### Identidade XCAPE
+
+- Marca: **XCAPE RADIO**.
+- Assinatura: **POP / URBAN · 24H**.
+- Posicionamento: rádio digital independente, com curadoria Pop e Urban, linguagem visual premium e foco na experiência musical.
+- Sistema visual: base grafite/preto, acentos violeta e azul elétrico, tipografia Space Grotesk, monograma X e assinatura compacta RADIO / MUSIC CULTURE.
+- Favicon atualizado para o monograma X. Evitar portal de notícias, curiosidades, blog e excesso de seções editoriais.
+
+### Player público e Studio
+
+- A raiz index.html agora monta a aplicação React/Vite (src/main.tsx); a versão estática antiga com iframe Spotify foi substituída.
+- O player público consome VITE_RADIO_STREAM_URL ou station_settings.stream_url e consulta VITE_AZURACAST_NOWPLAYING_URL / station_settings.nowplaying_url para música atual, estado e ouvintes.
+- A entrada public/adm.html redireciona para o painel protegido /#admin.
+- Na seção AutoDJ, o Studio apresenta um deck de monitoramento da saída pública do AzuraCast, com Play/Pause, Stop e volume, em linguagem visual inspirada no SAM Broadcaster. Esse deck apenas monitora o stream para o operador; não interrompe nem altera o motor AutoDJ no servidor.
+- A biblioteca e as playlists usam Supabase e a Edge Function xcape-radio para sincronizar faixas e playlists com AzuraCast. A integração depende das credenciais privadas configuradas no backend.
+
+### Spotify e rankings
+
+- Não usar Spotify como fonte de áudio da rádio, fallback do AutoDJ ou player de transmissão.
+- Spotify permanece somente em dois atalhos de consulta editorial: Top 10 Pop / Rock / Eletrônica Brasil e Top 10 Mais Tocadas no Brasil.
+- Os atalhos apontam para consultas do Spotify; não são uma API de chart nem uma lista de posições sincronizada. Não publicar posições, reproduções ou nomes de faixas como ranking verificado sem fonte atual e data de referência.
+- A programação musical contínua da XCAPE deve vir das playlists próprias carregadas no AzuraCast e executadas pelo AutoDJ.
+
+### Azure — estado real e próximo vínculo
+
+- Arquitetura confirmada: GitHub Pages entrega o site; VM Linux Azure executa Docker/AzuraCast, Liquidsoap e Icecast 24/7.
+- O player do site e o monitor do Studio só funcionarão quando stream_url apontar para uma URL pública HTTPS real e nowplaying_url para o endpoint Now Playing da estação.
+- A documentação anterior registra a VM xcape, Ubuntu 24.04 LTS, Brazil South e grupo de recursos Xperia, mas a implantação estava em andamento no último estado informado. Não declarar VM, AzuraCast, AutoDJ ou stream como ativos até confirmar execução e realizar teste externo.
+- Não inserir IP, senha, token, chave SSH ou chave API privada no código público ou neste README. Segredos AzuraCast permanecem no Supabase Edge Function Secrets.
+- O monitor administrativo é um ouvinte técnico da saída Icecast; controles reais de playlist, biblioteca e AutoDJ são enviados à integração backend/AzuraCast, não ao elemento de áudio do navegador.
+
+### Validação de publicação
+
+- O workflow GitHub Pages executa npm ci, npm run build e valida os assets de rádio existentes antes do deploy.
+- Após cada alteração, conferir o resultado em Actions. A conclusão do commit não significa que o site já foi publicado.
+- Critérios de aceite: player público toca o stream Azure em rede externa; música atual e status refletem Now Playing; AutoDJ continua com navegador/painel fechados; Studio monitora o mesmo stream; credenciais não aparecem no bundle.
