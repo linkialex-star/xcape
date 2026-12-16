@@ -30,6 +30,16 @@ jobs:
         run: npm ci --no-audit --no-fund
       - name: Build XCAPE static site
         run: npm run build
+      - name: Validate radio assets
+        run: |
+          node --check public/radio.js
+          node --check radio.js
+          test -s dist/index.html
+          test -s dist/adm.html
+          test -s dist/radio.js
+          test -s dist/radio.css
+          grep -q 'github-login-form' dist/adm.html
+          grep -q 'Live Broadcast' README.md || grep -q 'Live:' README.md
       - name: Configure Pages
         uses: actions/configure-pages@v6
         with:
