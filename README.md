@@ -322,3 +322,30 @@ O operador chegou à tela **VM xcape → Operações → Executar comando → Ru
 - Painel AzuraCast, estação XCAPE, AutoDJ e stream: **não declarar ativos até validação**.
 
 Próximo passo: executar uma vez o script versionado pelo Run Command e registrar a saída para diagnóstico. Não incluir no README IP público, senhas, tokens, chaves privadas ou segredos do servidor.
+
+
+## Retorno do Azure Run Command — 16/12/2026
+
+O operador executou a ação pelo portal Azure em **VM xcape → Operações → Executar comando → RunShellScript** e recebeu exatamente:
+
+```text
+Enable succeeded:
+[stdout]
+
+[stderr]
+```
+
+### Interpretação e estado
+
+- A mensagem **Enable succeeded** confirma que a operação/extensão de execução foi habilitada pelo Azure.
+- As seções `stdout` e `stderr` vieram vazias. Portanto, não há saída que comprove que o conteúdo de `scripts/install-azuracast.sh` foi executado até o fim, nem que Docker ou AzuraCast foram instalados.
+- Não declarar a instalação concluída, painel disponível, estação XCAPE criada ou AutoDJ ativo com base somente nesse retorno.
+
+### Próxima verificação
+
+1. Na página da VM, abrir **Executar comando → RunShellScript** e conferir o histórico/resultado da execução, se disponível.
+2. Confirmar que o conteúdo completo do arquivo `scripts/install-azuracast.sh` foi efetivamente colado no campo de script antes de executar.
+3. Se o comando foi enviado sem o conteúdo do instalador, executar o script correto uma única vez.
+4. Se o conteúdo foi enviado, mas a saída permaneceu vazia, verificar o log de instalação em `/var/log/xcape-azuracast-install.log` por meio do Run Command antes de repetir qualquer instalação.
+
+**Status registrado:** Run Command habilitado pelo Azure; execução bem-sucedida do instalador e instalação do AzuraCast **não confirmadas**. Não registrar IP público, senhas, tokens ou chaves privadas no repositório.
