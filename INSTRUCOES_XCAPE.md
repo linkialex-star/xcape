@@ -193,6 +193,30 @@ Esta seção registra o estado observado na retomada mais recente. Ela prevalece
 7. Continuar a integração AzuraCast: confirmar estação, ID, URL base/API, mount Icecast, endpoint Now Playing e secrets do backend. Não inventar valores.
 8. Validar AutoDJ com uma faixa de teste real e reprodução externa contínua. Sem host persistente para AzuraCast/Liquidsoap/Icecast, não existe AutoDJ 24/7; GitHub Pages/Actions não substituem esse host.
 
+---
+
+## Atualização de continuidade — 16/12/2026
+
+### Estado observado
+
+- Branch de trabalho: `continuation-xcape`, baseada no `main` em `c134be0` (`docs: correct static admin route in README`); `origin/main` não avançou durante esta atualização.
+- O build de produção (`npm run build`) e o lint/typecheck (`npm run lint`) passaram localmente.
+- A Edge Function `supabase/functions/xcape-radio/index.ts` passou por parse/transpile TypeScript via esbuild. Não há runtime Deno nem projeto Supabase vinculado, portanto a função não foi executada nem publicada.
+- A lógica de sincronização agora reporta falhas ao validar permissões, persistir IDs e vincular faixas; preserva outras associações de playlist no AzuraCast e avisa que playlists vazias não terão áudio.
+
+### Deploy revalidado
+
+- A execução mais recente consultada foi a run `49681449916`, referente ao commit `c134be0`; build passou, mas `Configure Pages` falhou.
+- `GET /repos/linkialex-star/xcape/pages` retornou `404`, confirmando que Pages continua desativado/não configurado.
+- A tentativa HTTP para `https://linkialex-star.github.io/xcape/` não chegou ao site porque a resolução DNS falhou neste ambiente. O endereço permanece não verificado; não afirmar publicação.
+- A próxima ação externa é o proprietário configurar **Settings → Pages → Build and deployment → Source → GitHub Actions**, depois acompanhar um deploy concluído e testar a URL.
+
+### Backend e rádio
+
+- A função de integração existe no repositório, mas depende de migrations aplicadas, Supabase Auth/Storage ativos, deploy da Edge Function e secrets server-side configurados.
+- Nenhum projeto Supabase, estação AzuraCast, stream público ou endpoint Now Playing foi confirmado. Upload, sincronização de mídia, AutoDJ e reprodução real continuam sem validação de ponta a ponta.
+- AutoDJ contínuo requer AzuraCast/Liquidsoap/Icecast em infraestrutura persistente. GitHub Pages e Actions não substituem esse servidor.
+
 ### Limites e critérios de relato
 
 - Build aprovado não significa site publicado.

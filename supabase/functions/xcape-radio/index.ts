@@ -2,7 +2,7 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const corsHeaders = {
-  "Access-Control-Allow-Origin": Deno.env.get("XCAPE_ALLOWED_ORIGIN") ?? "*",
+  "Access-Control-Allow-Origin": Deno.env.get("XCAPE_ALLOWED_ORIGIN") ?? "https://linkialex-star.github.io",
   "Access-Control-Allow-Headers": "authorization, apikey, content-type, x-client-info",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
   "Vary": "Origin",
@@ -35,7 +35,9 @@ Deno.serve(async (req) => {
   if (userError || !userData.user) return json({ error: "Invalid session" }, 401);
 
   const admin = createClient(supabaseUrl, serviceKey, { auth: { persistSession: false } });
-  const { data: profile } = await admin.from("profiles").select("role").eq("id", userData.user.id).maybeSingle();
+  const { data: profile, error: profileError } = await admin
+    .from("profiles").select("role").eq("id", userData.user.id).maybeSingle();
+  if (profileError) return json({ error: "Unable to verify operator permissions." }, 500);
   if (!profile || !["owner", "admin", "operator", "producer"].includes(profile.role)) {
     return json({ error: "Insufficient permissions" }, 403);
   }
@@ -100,7 +102,14 @@ Deno.serve(async (req) => {
         const created = await createResponse.json().catch(() => ({}));
         if (!createResponse.ok || !created.id) return json({ error: "AzuraCast não conseguiu criar a playlist.", details: created }, createResponse.status || 502);
         remotePlaylistId = created.id;
-        await admin.from("radio_playlists").update({ azuracast_playlist_id: remotePlaylistId }).eq("id", playlist.id);
+        const { error: savePlaylistError } = await admin.from("radio_playlists")
+          .update({ azuracast_playlist_id: remotePlaylistId }).eq("id", playlist.id);
+        if (savePlaylistError) {
+          return json({
+            error: "A playlist foi criada no AzuraCast, mas não foi possível salvar o vínculo no XCAPE.",
+            details: savePlaylistError.message,
+          }, 500);
+        }
       } else {
         const updateResponse = await api(`playlist/${remotePlaylistId}`, {
           method: "PUT",
@@ -118,22 +127,78 @@ Deno.serve(async (req) => {
       }
 
       const { data: members, error: membersError } = await admin
-        .from("playlist_tracks").select("track_id").eq("playlist_id", playlist.id);
+        .from("playlist_tracks").select("track_id").eq("playlist_id", playlist.id)
+        .order("position", { ascending: true });
       if (membersError) return json({ error: membersError.message }, 500);
       let attached = 0;
+      const failedTracks: { track_id: string; reason: string }[] = [];
       for (const member of members ?? []) {
-        const { data: track } = await admin.from("music_library")
+        const { data: track, error: trackError } = await admin.from("music_library")
           .select("azuracast_media_id").eq("id", member.track_id).single();
-        if (!track?.azuracast_media_id) continue;
+        if (trackError) {
+          failedTracks.push({ track_id: member.track_id, reason: "metadata_lookup_failed" });
+          continue;
+        }
+        if (!track?.azuracast_media_id) {
+          failedTracks.push({ track_id: member.track_id, reason: "media_not_synced" });
+          continue;
+        }
+        const mediaResponse = await api(`file/${track.azuracast_media_id}`);
+        if (!mediaResponse.ok) {
+          failedTracks.push({ track_id: member.track_id, reason: `azuracast_lookup_http_${mediaResponse.status}` });
+          continue;
+        }
+        const media = await mediaResponse.json().catch(() => null);
+        if (!Array.isArray(media?.playlists)) {
+          failedTracks.push({ track_id: member.track_id, reason: "playlist_memberships_unavailable" });
+          continue;
+        }
+        const targetPlaylistId = Number(remotePlaylistId);
+        if (!Number.isSafeInteger(targetPlaylistId) || targetPlaylistId <= 0) {
+          failedTracks.push({ track_id: member.track_id, reason: "invalid_azuracast_playlist_id" });
+          continue;
+        }
+        const playlistAssignments = new Map<number, number>();
+        let membershipsValid = true;
+        for (const item of media.playlists as unknown[]) {
+          const playlist: { id?: unknown; weight?: unknown } = typeof item === "object" && item !== null
+            ? item as { id?: unknown; weight?: unknown }
+            : { id: item };
+          const id = Number(playlist.id);
+          const weight = Number(playlist.weight ?? 0);
+          if (!Number.isSafeInteger(id) || id <= 0 || !Number.isFinite(weight)) {
+            membershipsValid = false;
+            break;
+          }
+          playlistAssignments.set(id, weight);
+        }
+        if (!membershipsValid) {
+          failedTracks.push({ track_id: member.track_id, reason: "invalid_playlist_membership_data" });
+          continue;
+        }
+        if (!playlistAssignments.has(targetPlaylistId)) playlistAssignments.set(targetPlaylistId, 0);
+        const playlists = [...playlistAssignments].map(([id, weight]) => ({ id, weight }));
         const updateResponse = await api(`file/${track.azuracast_media_id}`, {
           method: "PUT",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ playlists: [remotePlaylistId] }),
+          body: JSON.stringify({ playlists }),
         });
         if (updateResponse.ok) attached++;
+        else failedTracks.push({ track_id: member.track_id, reason: `azuracast_http_${updateResponse.status}` });
+      }
+      if (failedTracks.length) {
+        return json({
+          error: "A playlist foi sincronizada, mas nem todas as faixas puderam ser vinculadas.",
+          playlist_id: remotePlaylistId,
+          attached,
+          total: members?.length ?? 0,
+          failed_tracks: failedTracks,
+        }, 502);
       }
       return json({ ok: true, playlist_id: remotePlaylistId, attached, total: members?.length ?? 0,
-        message: `Playlist sincronizada; ${attached} faixa(s) vinculada(s) no AzuraCast.` });
+        message: members?.length
+          ? `Playlist sincronizada; ${attached} faixa(s) vinculada(s) no AzuraCast.`
+          : "Playlist sincronizada, mas ainda sem faixas; não reproduzirá áudio até que sejam associadas." });
     }
     if (body.action === "sync_media" && typeof body.track_id === "string") {
       const { data: track, error: trackError } = await admin
@@ -164,11 +229,17 @@ Deno.serve(async (req) => {
         const match = files.find((item: any) => item.path === fileName || item.name === fileName || item.filename === fileName);
         mediaId = match?.id ?? match?.media_id ?? null;
       }
-      await admin.from("music_library").update({
+      const { error: saveMediaError } = await admin.from("music_library").update({
         status: mediaId ? "synced" : "uploaded",
         azuracast_media_id: mediaId ? String(mediaId) : null,
         updated_at: new Date().toISOString(),
       }).eq("id", track.id);
+      if (saveMediaError) {
+        return json({
+          error: "O arquivo foi enviado ao AzuraCast, mas não foi possível salvar o vínculo no XCAPE.",
+          details: saveMediaError.message,
+        }, 500);
+      }
       return json({ ok: true, media_id: mediaId, message: mediaId ? "Arquivo enviado e identificado no AzuraCast." : "Arquivo enviado, mas não foi possível identificar o ID da mídia. Confira a biblioteca do AzuraCast antes de associar à playlist.", azuracast: result });
     }
     return json({ error: "Unknown action" }, 400);
