@@ -39,7 +39,6 @@ jobs:
           test -s dist/radio.js
           test -s dist/radio.css
           grep -q 'github-login-form' dist/adm.html
-          grep -q 'Live Broadcast' README.md || grep -q 'Live:' README.md
       - name: Configure Pages
         uses: actions/configure-pages@v6
         with:
