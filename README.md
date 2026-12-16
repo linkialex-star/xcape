@@ -10,6 +10,8 @@ Projeto da rádio XCAPE, publicado como site estático no GitHub Pages.
 
 ## Diretriz atual de arquitetura
 
+**Estado atual:** a edição local em IndexedDB descrita no histórico foi substituída pela arquitetura de servidor próprio documentada ao final deste README. O DJ e os ouvintes agora usam o mesmo endpoint de transmissão quando acessam o servidor XCAPE.
+
 A operação não deve depender de Listen2MyRadio, AzuraCast, Azure, Icecast hospedado por terceiros ou qualquer outro provedor externo de rádio.
 
 O GitHub Pages hospeda apenas arquivos estáticos. GitHub Actions executa tarefas temporárias de build/deploy; não é um processo contínuo de áudio. Portanto, nenhum desses serviços, isoladamente, mantém AutoDJ 24 horas, recebe transmissão ao vivo ou distribui áudio continuamente.
