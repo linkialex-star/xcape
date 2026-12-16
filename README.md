@@ -76,3 +76,46 @@ As integrações com Listen2MyRadio e AzuraCast descritas em versões anteriores
 - Commit da página pública: 135ec3073273483c078104b5f6341a73c490c3d0.
 - Commit da página administrativa: 10b2bafea80e2b32607a2526175e23be81d3e22b.
 - O deploy e o build desses commits ainda estavam em execução no momento deste registro; verificar o resultado do GitHub Actions antes de declarar a publicação das alterações concluída.
+
+## Plataforma funcional — modo local (16/12/2026)
+
+A primeira versão operacional da XCAPE foi implementada sem provedores externos:
+
+- Site público com player HTML5: reproduzir, pausar, faixa anterior/próxima, volume, progresso, seleção de faixa, aleatório e repetição.
+- Administração em /adm.html, com importação por seletor de arquivos ou arrastar-e-soltar, busca e exclusão de faixas.
+- Biblioteca persistida no IndexedDB do navegador; arquivos de áudio não são enviados ao GitHub.
+- AutoDJ local: sequência automática e repetição/aleatório enquanto a página administrativa ou pública que iniciou a reprodução permanecer aberta.
+- Monitor de áudio no painel administrativo.
+- Interface compartilhada entre a página pública e o painel no mesmo navegador/dispositivo, pois ambas leem o mesmo IndexedDB da origem GitHub Pages.
+
+### Como usar
+
+1. Abra https://linkialex-star.github.io/xcape/adm.html no navegador/dispositivo onde fará a operação.
+2. Importe arquivos de áudio. A biblioteca fica salva no armazenamento local desse navegador.
+3. Abra https://linkialex-star.github.io/xcape/ no mesmo navegador e dispositivo para reproduzir a biblioteca.
+4. Use os controles do player ou inicie o AutoDJ no painel.
+
+### Limites operacionais explícitos
+
+- Esta edição é um player/AutoDJ local, não uma rádio de internet pública. Outro ouvinte em outro aparelho não recebe os arquivos armazenados no navegador do administrador.
+- O AutoDJ não continua após fechar o navegador, desligar o dispositivo ou suspender a página.
+- O painel estático não possui autenticação real nem sincronização multiusuário. Não é um sistema de administração seguro para dados sensíveis.
+- O armazenamento IndexedDB tem limites variáveis por navegador/dispositivo e pode ser apagado pelo usuário ou pelo sistema.
+- O GitHub Pages serve apenas os arquivos estáticos do app; não executa um processo de áudio persistente. Para rádio pública 24/7, será indispensável um motor de transmissão e distribuição persistente. Nenhum serviço externo foi adicionado nesta implementação.
+
+### Arquivos adicionados/alterados
+
+- radio.js e public/radio.js: motor local, IndexedDB, fila e controles de reprodução.
+- radio.css e public/radio.css: identidade visual responsiva.
+- index.html: player público funcional.
+- public/adm.html: painel administrativo publicado no artefato do Pages.
+- adm.html: cópia de acesso direto no repositório.
+
+### Registro técnico — 16/12/2026
+
+- Implementado player de áudio local com fila, controles, aleatório, repetição e estado de reprodução.
+- Implementada biblioteca local com upload múltiplo, arrastar-e-soltar, busca e exclusão.
+- Implementado AutoDJ local e monitor de reprodução no painel.
+- Removidas dependências de streaming externo da experiência operacional; nenhuma credencial ou segredo foi incluído.
+- A biblioteca persiste no navegador por IndexedDB e é compartilhada entre as páginas públicas/admin no mesmo navegador e origem.
+- Validação pendente: aguardar GitHub Actions concluir o build/deploy e testar reprodução com arquivos reais no navegador. A execução do workflow, por si só, não valida codecs ou reprodução em todos os dispositivos.
