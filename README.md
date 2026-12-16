@@ -88,7 +88,7 @@ Após a prova de áudio: identidade visual final, programação, histórico comp
 - Repositório público: https://github.com/linkialex-star/xcape
 - Branch de trabalho: `continuation-xcape`.
 - PR de continuidade: https://github.com/linkialex-star/xcape/pull/3
-- Nesta atualização, o head da PR #3 é `cd2d41f`; a PR está aberta e não integrada.
+- Nesta atualização, o head da PR #3 é `aeba64f`; a PR está aberta e não integrada.
 - O último run de qualidade consultado para esse head foi `49690177703`, com `action_required` e sem jobs. Não há resultado de CI no GitHub para esse commit.
 - Uma execução Pages anterior falhou em `Configure Pages` com `404`; o proprietário precisa habilitar Pages em **Settings → Pages → Build and deployment → Source → GitHub Actions**.
 - Build, lint, cinco testes, validação do catálogo e prévia HTTP local passaram. Isso não confirma deploy público nem reprodução de áudio real sem faixas autorizadas.
@@ -101,7 +101,7 @@ Uma pessoa abre o site publicado, toca em “Ouvir agora”, escuta uma faixa re
 
 ### Registro para continuidade
 
-O player e a validação GitHub-native estão implementados no commit `cd2d41f`. O catálogo `public/music/catalog.json` continua vazio, então a interface mostra “Catálogo vazio” e desabilita a reprodução. Ao retomar o trabalho:
+O player, a recuperação de erro e a validação GitHub-native estão implementados no commit `aeba64f`. O catálogo `public/music/catalog.json` continua vazio, então a interface mostra “Catálogo vazio” e desabilita a reprodução. Ao retomar o trabalho:
 
 1. Confirmar/obter uma faixa que possa ser redistribuída e adicioná-la a `public/music/` junto da entrada no catálogo.
 2. Rodar `npm run validate:music`, `npm test`, `npm run build` e `npm run lint`.
