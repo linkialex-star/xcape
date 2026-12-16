@@ -1,84 +1,73 @@
-# XCAPE — publicação e operação
+# XCAPE — publicação e operação GitHub-native
 
-## O que está no repositório
+## Objetivo atual
 
-- Site público responsivo com player HTML5, volume/mute e metadados Now Playing.
-- Painel administrativo em `/#admin`, protegido por Supabase Auth.
-- Biblioteca de áudio no Supabase Storage, metadados no Postgres e ação de sincronização para AzuraCast.
-- Gestão inicial de playlists e tela de operação AutoDJ.
-- Edge Function `xcape-radio` para consultar o AzuraCast e enviar arquivos do Storage para a biblioteca de mídia da estação.
-- O motor de áudio é externo: AzuraCast + Liquidsoap + Icecast. O painel não mantém streaming no navegador.
+Publicar uma primeira versão de escuta usando GitHub Pages para entregar site e arquivos estáticos. O player deverá tocar uma lista de faixas sequencialmente no navegador do ouvinte.
 
-## Publicação pelo GitHub Pages
+**Isso não equivale a um stream de rádio 24/7.** Cada ouvinte toca sua própria sequência; não existe um sinal central compartilhado nem reprodução quando o navegador está fechado.
 
-O workflow `.github/workflows/pages.yml` faz build e deploy do frontend a cada push em `main`. Na primeira ativação, configure **Settings → Pages → Build and deployment → Source: GitHub Actions**. Acompanhe o resultado na aba **Actions**. A rota administrativa usa hash (`/#admin`) para funcionar em hospedagem estática.
+## GitHub Pages
 
-O site publicado pelo GitHub Pages é uma camada frontend. Sem Supabase, login, biblioteca persistente, upload e dados administrativos reais permanecem indisponíveis. Sem AzuraCast, não existe AutoDJ nem transmissão contínua. GitHub Actions executa builds/deploys curtos; não é um servidor de rádio 24 horas.
+O workflow `.github/workflows/pages.yml` compila o frontend e publica em `main`. Na primeira ativação, o proprietário do repositório deve abrir **Settings → Pages → Build and deployment → Source → GitHub Actions**. Depois, acompanhar o workflow na aba **Actions**.
 
-Para outros hosts compatíveis com Vite, configure as variáveis públicas:
+URL esperada: https://linkialex-star.github.io/xcape/
 
-- `VITE_SUPABASE_URL`
-- `VITE_SUPABASE_ANON_KEY`
-- `VITE_RADIO_STREAM_URL` (fallback público; pode ser configurado também no painel)
-- `VITE_AZURACAST_NOWPLAYING_URL` (fallback público; pode ser configurado também no painel)
+A URL só deve ser divulgada como ativa depois de uma execução Pages concluída e teste real no navegador.
 
-Não coloque API keys do AzuraCast nem `SUPABASE_SERVICE_ROLE_KEY` em variáveis `VITE_*`.
+## Catálogo de áudio
 
-## Preparar Supabase
+O catálogo ativo está em `public/music/catalog.json`; os arquivos de áudio versionados devem ficar em `public/music/`. O manifesto tem a forma:
 
-1. Crie um projeto Supabase.
-2. Aplique todas as migrations de `supabase/migrations` em ordem (`supabase db push`). No SQL Editor, execute os arquivos em ordem de nome, incluindo `202612160001_reconcile_legacy_schema.sql`.
-3. Configure Auth por e-mail/senha.
-4. Crie a primeira conta de operador pelo Auth.
-5. No SQL Editor, promova essa conta para proprietária:
-
-```sql
-update public.profiles
-set role = 'owner'
-where id = '<UUID_DA_CONTA_AUTH>';
+```json
+{
+  "tracks": [
+    {
+      "id": "identificador-unico",
+      "title": "Título da faixa",
+      "artist": "Artista",
+      "file": "music/nome-do-arquivo.mp3",
+      "duration_seconds": 180
+    }
+  ]
+}
 ```
 
-6. Faça deploy da Edge Function `xcape-radio`:
+`duration_seconds` é opcional. `file` é um caminho relativo à base do site e precisa apontar para um arquivo real em `public/`. O workflow verifica metadados, extensões, caminhos e existência dos arquivos. Para validar localmente, rode `npm run validate:music`, `npm test` e `npm run build`.
 
-```bash
-supabase functions deploy xcape-radio
-```
+O catálogo inicial está vazio, pois ainda não há faixas autorizadas no repositório. Um catálogo vazio é válido, mas o player fica indisponível e informa como adicionar áudio; não há música de demonstração fictícia.
 
-7. Configure em **Supabase → Edge Functions → Secrets**:
+Publique apenas músicas próprias ou com licença/autorização para redistribuição pública. Prefira MP3 para compatibilidade ampla e mantenha os arquivos pequenos: GitHub Pages serve arquivos estáticos e não é uma CDN especializada para áudio. Cada navegador baixa e reproduz os arquivos por conta própria.
 
-- `AZURACAST_BASE_URL`
-- `AZURACAST_API_KEY`
-- `AZURACAST_STATION_ID`
-- `XCAPE_ALLOWED_ORIGIN`
+## GitHub Actions
 
-O ambiente Supabase fornece `SUPABASE_URL`, `SUPABASE_ANON_KEY` e `SUPABASE_SERVICE_ROLE_KEY` à Edge Function.
+Actions deve ser usado para:
+- instalar dependências e executar build/typecheck;
+- executar testes de lógica do player;
+- validar formato e referências do catálogo;
+- impedir publicação de manifesto quebrado;
+- publicar o site via Pages.
 
-## Preparar AzuraCast / AutoDJ
+Actions não deve manter Icecast/Liquidsoap nem qualquer processo de áudio em execução permanente.
 
-1. Hospede o AzuraCast em VPS, servidor dedicado ou serviço de streaming com armazenamento persistente.
-2. Crie a estação XCAPE e habilite AutoDJ.
-3. Configure playlists, rotação, ordem aleatória, regras anti-repetição, crossfade e Liquidsoap no painel AzuraCast.
-4. Copie o ID da estação e crie uma API key com as permissões necessárias para consultar a estação e gerenciar arquivos.
-5. No painel XCAPE, configure a URL pública do mount de áudio e o endpoint Now Playing.
-6. Envie músicas na Biblioteca XCAPE. Use o botão de sincronização da faixa para transferir o arquivo do Supabase Storage para a biblioteca de mídia do AzuraCast.
-7. Na Biblioteca XCAPE, escolha uma playlist no seletor da faixa para associá-la.
-8. Em Playlists, use **Sincronizar com AutoDJ**. A função cria a playlist correspondente no AzuraCast (se ainda não existir) e associa as faixas sincronizadas.
-9. Confirme no AzuraCast que a playlist está habilitada e que o AutoDJ da estação está ativo.
+## Painel e backend legado
 
-**Importante:** criar uma playlist no painel XCAPE ainda registra a organização no banco da aplicação. A configuração de rotação e agendamento do AutoDJ é executada pelo AzuraCast. A integração sincroniza os arquivos de áudio, cria playlists de rotação geral e vincula as faixas marcadas. Agendamentos avançados por horário, grupos de playlists, blocos comerciais e regras especiais ainda devem ser ajustados no AzuraCast.
+O painel atual foi construído com Supabase Auth, Postgres, Storage e Edge Function para integração AzuraCast. Essas dependências não são necessárias para a prova inicial do player estático. Não configurar ou solicitar credenciais Supabase/AzuraCast para a Etapa 1.
 
-Sem permitir uma máquina própria, VPS ou outro serviço que mantenha o processo de rádio ligado, o AutoDJ 24/7 não pode funcionar. GitHub Pages não executa processos de servidor e GitHub Actions não é um host de longa duração; o player deve continuar exibindo status indisponível até existir uma estação acessível.
+A integração existente deve ser preservada sem ser tratada como operacional até que um projeto Supabase e uma estação de rádio reais sejam configurados e testados. Nunca expor service role, API keys ou tokens em variáveis `VITE_*`.
 
-## Segurança e limites
+## AutoDJ do navegador
 
-- O frontend usa somente a chave pública anon do Supabase.
-- A Edge Function valida a sessão e o papel do usuário antes de usar a API do AzuraCast.
-- A chave administrativa do AzuraCast e a service role do Supabase ficam exclusivamente no servidor.
-- O upload no bucket privado tem limite padrão de 50 MB por arquivo; ajuste a política se precisar de arquivos maiores.
-- Configure CORS para o domínio real do site em produção.
-- Use HTTPS no site, stream e endpoint Now Playing.
-- O painel fechado não interrompe a rádio: quem mantém a programação contínua é o AutoDJ no servidor AzuraCast.
+O player sequencial/aleatório funciona individualmente em cada navegador, somente após gesto explícito do ouvinte e enquanto a página está aberta. Ele não cria uma transmissão linear compartilhada, não sincroniza os ouvintes e não continua quando a página é fechada. Com catálogo vazio, não há áudio para reproduzir.
 
-## Verificação
+## Teste de aceite da primeira versão
 
-O workflow do GitHub Actions executa `npm ci` e `npm run build` em pull requests; o workflow de Pages também faz build e deploy em cada push para `main`. A primeira ativação de Pages exige a configuração **Settings → Pages → Build and deployment → Source: GitHub Actions** por um administrador do repositório.
+1. A validação do catálogo, os testes e o build passam no GitHub Actions.
+2. O site abre por HTTPS.
+3. Com pelo menos uma faixa autorizada cadastrada, o usuário inicia a reprodução manualmente.
+4. A faixa toca até o fim, a próxima começa automaticamente e o título/artista acompanham a reprodução.
+5. Próxima faixa, play/pause, volume, mute e modo aleatório funcionam; erros de arquivo e catálogo vazio são reportados.
+6. O teste é repetido em Android e desktop.
+
+## Requisito de rádio linear 24/7
+
+Se o requisito for um stream único, compartilhado e contínuo, será necessária uma infraestrutura de áudio persistente. GitHub Pages e Actions não oferecem essa função. Não declarar a rádio 24/7 no ar com base apenas no player local.
