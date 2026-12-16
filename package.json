@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "lint": "tsc -b --pretty"
+    "lint": "tsc -b --pretty",
+    "test": "node --test tests/*.test.mjs",
+    "validate:music": "node scripts/validate-music-catalog.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.49.1",

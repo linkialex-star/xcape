@@ -16,14 +16,33 @@ A URL só deve ser divulgada como ativa depois de uma execução Pages concluíd
 
 ## Catálogo de áudio
 
-A implementação GitHub-native deverá usar um manifesto JSON versionado e arquivos de áudio públicos no diretório publicado. Cada item do manifesto deve ter identificador, título, artista e caminho relativo do arquivo. O player deve validar o manifesto, carregar as faixas e avançar automaticamente quando uma terminar.
+O catálogo ativo está em `public/music/catalog.json`; os arquivos de áudio versionados devem ficar em `public/music/`. O manifesto tem a forma:
 
-Não publicar músicas sem licença/autorização. Não colocar arquivos grandes em massa no Git antes de avaliar armazenamento e tráfego. GitHub Pages é hospedagem estática, não uma CDN especializada para áudio.
+```json
+{
+  "tracks": [
+    {
+      "id": "identificador-unico",
+      "title": "Título da faixa",
+      "artist": "Artista",
+      "file": "music/nome-do-arquivo.mp3",
+      "duration_seconds": 180
+    }
+  ]
+}
+```
+
+`duration_seconds` é opcional. `file` é um caminho relativo à base do site e precisa apontar para um arquivo real em `public/`. O workflow verifica metadados, extensões, caminhos e existência dos arquivos. Para validar localmente, rode `npm run validate:music`, `npm test` e `npm run build`.
+
+O catálogo inicial está vazio, pois ainda não há faixas autorizadas no repositório. Um catálogo vazio é válido, mas o player fica indisponível e informa como adicionar áudio; não há música de demonstração fictícia.
+
+Publique apenas músicas próprias ou com licença/autorização para redistribuição pública. Prefira MP3 para compatibilidade ampla e mantenha os arquivos pequenos: GitHub Pages serve arquivos estáticos e não é uma CDN especializada para áudio. Cada navegador baixa e reproduz os arquivos por conta própria.
 
 ## GitHub Actions
 
 Actions deve ser usado para:
 - instalar dependências e executar build/typecheck;
+- executar testes de lógica do player;
 - validar formato e referências do catálogo;
 - impedir publicação de manifesto quebrado;
 - publicar o site via Pages.
@@ -36,16 +55,18 @@ O painel atual foi construído com Supabase Auth, Postgres, Storage e Edge Funct
 
 A integração existente deve ser preservada sem ser tratada como operacional até que um projeto Supabase e uma estação de rádio reais sejam configurados e testados. Nunca expor service role, API keys ou tokens em variáveis `VITE_*`.
 
+## AutoDJ do navegador
+
+O player sequencial/aleatório funciona individualmente em cada navegador, somente após gesto explícito do ouvinte e enquanto a página está aberta. Ele não cria uma transmissão linear compartilhada, não sincroniza os ouvintes e não continua quando a página é fechada. Com catálogo vazio, não há áudio para reproduzir.
+
 ## Teste de aceite da primeira versão
 
-1. O workflow Pages conclui sem erro.
+1. A validação do catálogo, os testes e o build passam no GitHub Actions.
 2. O site abre por HTTPS.
-3. O usuário inicia a reprodução manualmente.
-4. Uma faixa autorizada toca até o fim.
-5. A próxima faixa começa automaticamente.
-6. Título/artista acompanham a faixa atual.
-7. Falhas de carregamento e catálogo vazio são informados claramente.
-8. O teste é repetido em Android e desktop.
+3. Com pelo menos uma faixa autorizada cadastrada, o usuário inicia a reprodução manualmente.
+4. A faixa toca até o fim, a próxima começa automaticamente e o título/artista acompanham a reprodução.
+5. Próxima faixa, play/pause, volume, mute e modo aleatório funcionam; erros de arquivo e catálogo vazio são reportados.
+6. O teste é repetido em Android e desktop.
 
 ## Requisito de rádio linear 24/7
 

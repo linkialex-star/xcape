@@ -22,39 +22,55 @@ Uma transmissão linear real precisa de um processo de áudio que permaneça lig
 
 ## 2. Etapas de execução
 
-### Etapa 1 — Fundamento GitHub (agora)
+### Etapa 1 — Fundamento GitHub
 
-1. Organizar a experiência pública e o repositório.
-2. Definir um catálogo público de faixas e playlists versionadas.
-3. Implementar o player para ler o catálogo publicado no GitHub Pages.
-4. Implementar avanço automático, tratamento de erro, pausa, volume e estado de reprodução.
-5. Validar com arquivos de áudio de teste autorizados.
-6. Publicar pelo GitHub Actions e testar em celular e computador.
+1. Catálogo público versionado em `public/music/catalog.json`, servido junto ao site.
+2. Player HTML5 que carrega faixas do catálogo, avança automaticamente e exibe título/artista.
+3. Controles de play/pause, próxima faixa, volume, mute e modo aleatório com prevenção básica de repetição.
+4. Validação de metadados, caminhos e existência de cada arquivo; testes do catálogo e da seleção de faixas.
+5. Catálogo inicial vazio: nenhuma música foi adicionada sem evidência de licença/autorização.
 
-### Etapa 2 — Operação musical
+### Como adicionar músicas autorizadas
 
-1. Criar fluxo simples para adicionar/remover músicas pelo próprio GitHub.
-2. Validar formatos, tamanho, metadados e direitos de uso.
-3. Permitir playlists, ordem aleatória e prevenção básica de repetição.
-4. Criar uma rotina Actions para validar o catálogo a cada alteração.
-5. Só então ampliar o painel administrativo.
+1. Adicione um arquivo de áudio próprio/licenciado em `public/music/` (MP3 é o formato de maior compatibilidade; observe tamanho e tráfego do repositório).
+2. Inclua uma entrada em `public/music/catalog.json`:
+
+   ```json
+   {
+     "tracks": [
+       {
+         "id": "identificador-unico",
+         "title": "Título da faixa",
+         "artist": "Artista",
+         "file": "music/nome-do-arquivo.mp3",
+         "duration_seconds": 180
+       }
+     ]
+   }
+   ```
+
+3. `duration_seconds` é opcional. O caminho `file` é relativo à base do site e deve apontar para um arquivo real em `public/music/`.
+4. Execute `npm run validate:music`, `npm test` e `npm run build`; o GitHub Actions faz as mesmas verificações.
+5. Envie a alteração pela PR. O deploy do Pages só ocorre após merge em `main` e configuração administrativa do Pages.
 
 ### Etapa 3 — Rádio linear
 
 Avaliar uma arquitetura de transmissão contínua somente se a exigência de um stream único 24/7 permanecer. Antes de implementar, comparar alternativas realmente compatíveis com a restrição de custo. Não prometer que Pages, Actions, Releases ou Git LFS sejam servidores de streaming.
 
-### Etapa 4 — Produto completo
+### Etapa 3 — Produto completo
 
 Após a prova de áudio: identidade visual final, programação, histórico compartilhado, estatísticas reais, autenticação, permissões, painel administrativo e recursos ao vivo.
 
-## 3. Notas técnicas — análise desta continuidade
+## 3. Notas técnicas — implementação GitHub-native
 
-- O projeto atual é React 18 + TypeScript + Vite. O player público em `src/App.tsx` foi construído em torno de uma URL de stream única (`VITE_RADIO_STREAM_URL`) e consulta Now Playing de um endpoint externo.
-- O painel atual depende de Supabase Auth, Postgres, Storage e Edge Function. Isso não é necessário para provar o primeiro player com catálogo estático e adiciona dependências antes da validação principal.
+- O projeto usa React 18 + TypeScript + Vite. O player público lê `public/music/catalog.json`; cada arquivo de áudio deve estar versionado em `public/music/`.
+- `src/lib/browser-autodj.js` implementa validação de metadados e seleção sequencial/aleatória. `scripts/validate-music-catalog.mjs` valida também a existência dos arquivos locais.
+- `npm test` executa testes Node.js integrados para catálogo e seleção. `npm run validate:music` aceita um catálogo vazio (com aviso) e rejeita caminhos inválidos ou arquivos ausentes.
+- O painel Supabase/AzuraCast permanece no código como integração legada; não é necessário para o caminho crítico da escuta GitHub-native.
 - O workflow `.github/workflows/pages.yml` publica o frontend em `main`; o Pages precisa estar habilitado em **Settings → Pages → Build and deployment → Source → GitHub Actions**.
-- A proposta GitHub-native muda o papel do player: ele deverá carregar um manifesto JSON de músicas e tocar arquivos públicos do próprio Pages. Cada navegador será um cliente AutoDJ independente.
-- Áudio no repositório/Pages consome armazenamento, tráfego e tempo de download. Não usar Git LFS como se fosse CDN de streaming. Manter faixas de teste pequenas e medir a experiência antes de publicar um catálogo grande.
-- O autoplay com som pode ser bloqueado pelo navegador; a primeira reprodução deve ser iniciada pelo usuário.
+- O catálogo é carregado sob `import.meta.env.BASE_URL`, compatível com o prefixo `/xcape/` do Vite/GitHub Pages.
+- O navegador exige gesto do usuário para iniciar áudio. Erros de carregamento são expostos no player e o ouvinte pode pular a faixa.
+- Áudio no repositório/Pages consome armazenamento e tráfego. Não usar Git LFS como se fosse CDN de streaming; observe tamanho e tráfego antes de publicar um catálogo grande.
 - Não colocar senhas, tokens, chaves privadas ou credenciais em arquivos do repositório, no manifesto ou em variáveis `VITE_*`.
 - Nenhuma faixa comercial deve ser publicada sem autorização/licença adequada.
 
@@ -63,17 +79,15 @@ Após a prova de áudio: identidade visual final, programação, histórico comp
 - Repositório público: https://github.com/linkialex-star/xcape
 - Branch de trabalho: `continuation-xcape`.
 - PR de continuidade: https://github.com/linkialex-star/xcape/pull/3
-- A PR #3 está aberta, não integrada, e seu head observado é `6f5b4ad`.
+- A PR #3 está aberta, não integrada; confira o head atual diretamente no GitHub antes de continuar.
 - O workflow Pages já existe, mas a execução registrada no relatório anterior falhou ao configurar Pages porque a API de Pages retornou `404`. O proprietário precisa habilitar Pages nas configurações do repositório.
-- A execução anterior confirmou build e lint, mas não confirmou deploy público, backend Supabase ou transmissão real.
+- Build, lint, testes e validação local do catálogo não confirmam deploy público nem reprodução de áudio sem faixas autorizadas.
 - Actions pode automatizar validação e publicação de arquivos estáticos; não mantém um processo de rádio permanentemente ativo.
 - Alterações desta rodada devem entrar na PR #3. Não fazer merge nem declarar site publicado sem confirmação de execução e teste HTTP.
 
-## 5. Quando pedir a próxima execução ao GitHub
+## 5. Critério de aceite
 
-Peça ao agente do GitHub para implementar a Etapa 1 somente depois de revisar este plano. A tarefa deve ser objetiva: criar o catálogo/manifests, adaptar o player existente para reprodução sequencial de arquivos estáticos, adicionar músicas de demonstração livres de direitos ou placeholders válidos, criar validação automatizada e testar build/lint. Não redesenhar o site inteiro nesta etapa.
-
-**Critério de aceite:** uma pessoa abre o site publicado, toca em “Ouvir agora”, escuta uma faixa real autorizada, a faixa seguinte começa automaticamente e o player informa corretamente o estado. Se o catálogo estiver vazio ou a faixa falhar, a interface informa isso sem simular transmissão ao vivo.
+Uma pessoa abre o site publicado, toca em “Ouvir agora”, escuta uma faixa real autorizada, a faixa seguinte começa automaticamente e o player informa título/artista. Se o catálogo estiver vazio ou a faixa falhar, a interface informa isso sem simular transmissão ao vivo.
 
 ---
 
