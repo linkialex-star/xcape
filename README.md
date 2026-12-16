@@ -261,3 +261,15 @@ A playlist do Spotify é uma programação temporária incorporada ao site, não
 - **Pendente de implementação e teste:** a página pública ainda está documentada como evitando a consulta ao servidor quando exibe o Spotify. Esta nota especifica a regra funcional, mas não comprova que a alternância automática já esteja codificada.
 
 A playlist do Spotify é uma programação temporária incorporada ao site, não uma fonte de áudio do AutoDJ e não uma transmissão própria da XCAPE. O motor Node.js documentado neste README continua sendo uma operação separada, executada no computador que hospeda o servidor. Não declarar transmissão própria ao vivo com base apenas na reprodução do Spotify.
+
+
+### Correção do upload e redesign do painel — 16/12/2026
+
+- Redesenhada a página `public/adm.html` como uma central de playout inspirada na organização de softwares de rádio como SAM Broadcaster: visão geral da estação, métricas, deck principal, biblioteca, upload, AutoDJ e fila.
+- O painel agora permite configurar o endereço do servidor de rádio. No GitHub Pages, o endereço inicial sugerido é `http://localhost:8787`, para operação no mesmo computador em que o servidor Node.js está rodando. O endereço pode ser alterado para outro host que execute o `server.mjs`.
+- Corrigido o fluxo de upload no cliente: exige autenticação antes do envio, valida extensão MP3 e limite de 100 MB, informa progresso por arquivo em mensagens e separa quantidade enviada de falhas. O painel atualiza a biblioteca após o envio e apresenta erros de conexão/HTTP com mais clareza.
+- O servidor passou a responder a requisições CORS e preflight `OPTIONS`, permitindo que a interface estática no domínio GitHub Pages se conecte ao servidor configurado em outro endereço.
+- Os arquivos de interface publicados são `public/adm.html`, `public/radio.js` e `public/radio.css`; o motor e as regras de upload ficam em `server.mjs`.
+- **Como operar:** iniciar o servidor no computador da rádio com `npm start`, abrir a página Administração, confirmar o endereço do servidor, autenticar com a senha definida em `ADMIN_PASSWORD` e então enviar arquivos MP3. O computador servidor deve permanecer ligado.
+- **Limite importante:** GitHub Pages não recebe nem armazena as músicas e não executa o AutoDJ. O upload é enviado diretamente ao computador/servidor configurado no painel. Para conectar pela internet, o servidor precisa de endereço alcançável e HTTPS; não expor o painel em HTTP público.
+- Esta atualização altera a interface e a comunicação com o servidor, mas ainda exige teste operacional com um arquivo MP3 real e conferência do recebimento no diretório `data/music/`. Não considerar o upload validado apenas pelo commit ou pelo build.
