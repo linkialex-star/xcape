@@ -1,17 +1,18 @@
-# Publicação e infraestrutura
+# Publicação XCAPE
 
-## Frontend
-Pode ser publicado em Vercel, Netlify ou hospedagem estática:
+## GitHub Pages
 - Build command: `npm run build`
 - Output directory: `dist`
-- Node: 20+
+- Node: 22
+- Página pública: `index.html`
+- Página administrativa: `adm.html` (origem em `public/adm.html`)
 
-Configure `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `VITE_RADIO_STREAM_URL` e opcionalmente `VITE_AZURACAST_NOWPLAYING_URL`.
+O workflow `.github/workflows/pages.yml` publica automaticamente em pushes para `main`. Em Settings → Pages, a fonte deve estar configurada como **GitHub Actions**.
 
-## Serviços necessários
-1. Projeto Supabase com a migration em `supabase/migrations` aplicada.
-2. Instância AzuraCast provisionada e estação criada.
-3. HTTPS e URL de stream pública Icecast/AzuraCast.
-4. Backend/Edge Functions para chamadas administrativas autenticadas.
+## Streaming
+A transmissão é hospedada exclusivamente no Listen2MyRadio, usando Shoutcast. O site contém links para as páginas oficiais de escuta e para o painel administrativo.
 
-O frontend sozinho não instala nem mantém uma transmissão 24/7. Não coloque tokens administrativos em variáveis `VITE_*`.
+A conta gratuita exige que os ouvintes escutem pelas páginas oficiais do provedor; não configurar um player HTML5 externo nem proxy. O GitHub Pages não recebe áudio, não executa encoder e não mantém AutoDJ.
+
+## Segurança
+Não versionar senhas ou credenciais. Guarde-as em um gerenciador privado e digite-as diretamente no painel oficial.
