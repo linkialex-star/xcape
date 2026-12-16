@@ -385,3 +385,19 @@ A listagem de listeners não é uma lista de portas que devem ser abertas indivi
 6. Confirmar publicação Pages e os critérios de operação 24/7.
 
 **Regra de status:** não marcar a XCAPE como “no ar 24/7” até o AutoDJ avançar faixas, o áudio tocar externamente e o stream continuar com o painel fechado. O IP público, senhas, tokens e chaves privadas não foram incluídos neste registro.
+
+
+## Correção do player e endpoints padrão — 16/12/2026
+
+O frontend agora inicializa o player público e o monitor do Studio com os endpoints padrão da estação AzuraCast informada pelo operador:
+
+- Stream: `https://191.233.0.170/listen/xcape/radio.mp3`
+- Now Playing: `https://191.233.0.170/api/nowplaying/1`
+
+As variáveis `VITE_RADIO_STREAM_URL` e `VITE_AZURACAST_NOWPLAYING_URL` continuam podendo substituir esses padrões no build. As configurações persistidas em `station_settings` também podem sobrescrevê-los.
+
+**Importante — validação pendente:** o ambiente de execução desta sessão não conseguiu alcançar o IP da VM; portanto, não foi possível confirmar o shortcode `xcape`, o ID `1`, o certificado HTTPS, a existência de áudio na playlist ou o estado do AutoDJ. Os endpoints seguem o padrão público do AzuraCast e precisam ser testados no navegador/rede do operador.
+
+O painel XCAPE continua dependendo de Supabase Auth, tabelas, Storage e da Edge Function `xcape-radio`. Sem `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, migrations aplicadas, OAuth habilitado e secrets privados da função, as áreas de biblioteca, playlists e controle não executam operações reais. O frontend não deve simular sucesso quando esses serviços estiverem ausentes.
+
+**Critério para declarar a correção concluída:** abrir o site por HTTPS, iniciar o player, confirmar áudio contínuo, verificar Now Playing e validar que a faixa muda com o painel administrativo fechado.
