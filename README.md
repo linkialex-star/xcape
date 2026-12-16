@@ -53,11 +53,18 @@ Uma transmissão linear real precisa de um processo de áudio que permaneça lig
 4. Execute `npm run validate:music`, `npm test` e `npm run build`; o GitHub Actions faz as mesmas verificações.
 5. Envie a alteração pela PR. O deploy do Pages só ocorre após merge em `main` e configuração administrativa do Pages.
 
+### Etapa 2 — Próxima evolução
+
+1. Adicionar pelo menos uma faixa própria/licenciada ao catálogo; sem áudio autorizado, não é possível comprovar reprodução real ou avanço automático.
+2. Depois do deploy, testar play/pause, próxima faixa, volume, aleatório, erros e transição automática em desktop e celular.
+3. Medir tamanho dos arquivos, tráfego e tempos de carregamento antes de ampliar a biblioteca; manter a validação do catálogo obrigatória em CI.
+4. Evoluir playlists versionadas e o fluxo de contribuição pelo GitHub sem expor credenciais nem aceitar áudio sem direitos confirmados.
+
 ### Etapa 3 — Rádio linear
 
 Avaliar uma arquitetura de transmissão contínua somente se a exigência de um stream único 24/7 permanecer. Antes de implementar, comparar alternativas realmente compatíveis com a restrição de custo. Não prometer que Pages, Actions, Releases ou Git LFS sejam servidores de streaming.
 
-### Etapa 3 — Produto completo
+### Etapa 4 — Produto completo
 
 Após a prova de áudio: identidade visual final, programação, histórico compartilhado, estatísticas reais, autenticação, permissões, painel administrativo e recursos ao vivo.
 
@@ -79,15 +86,27 @@ Após a prova de áudio: identidade visual final, programação, histórico comp
 - Repositório público: https://github.com/linkialex-star/xcape
 - Branch de trabalho: `continuation-xcape`.
 - PR de continuidade: https://github.com/linkialex-star/xcape/pull/3
-- A PR #3 está aberta, não integrada; confira o head atual diretamente no GitHub antes de continuar.
-- O workflow Pages já existe, mas a execução registrada no relatório anterior falhou ao configurar Pages porque a API de Pages retornou `404`. O proprietário precisa habilitar Pages nas configurações do repositório.
-- Build, lint, testes e validação local do catálogo não confirmam deploy público nem reprodução de áudio sem faixas autorizadas.
+- Nesta atualização, o head da PR #3 é `cd2d41f`; a PR está aberta e não integrada.
+- O último run de qualidade consultado para esse head foi `49690177703`, com `action_required` e sem jobs. Não há resultado de CI no GitHub para esse commit.
+- Uma execução Pages anterior falhou em `Configure Pages` com `404`; o proprietário precisa habilitar Pages em **Settings → Pages → Build and deployment → Source → GitHub Actions**.
+- Build, lint, cinco testes, validação do catálogo e prévia HTTP local passaram. Isso não confirma deploy público nem reprodução de áudio real sem faixas autorizadas.
 - Actions pode automatizar validação e publicação de arquivos estáticos; não mantém um processo de rádio permanentemente ativo.
 - Alterações desta rodada devem entrar na PR #3. Não fazer merge nem declarar site publicado sem confirmação de execução e teste HTTP.
 
 ## 5. Critério de aceite
 
 Uma pessoa abre o site publicado, toca em “Ouvir agora”, escuta uma faixa real autorizada, a faixa seguinte começa automaticamente e o player informa título/artista. Se o catálogo estiver vazio ou a faixa falhar, a interface informa isso sem simular transmissão ao vivo.
+
+### Registro para continuidade
+
+O player e a validação GitHub-native estão implementados no commit `cd2d41f`. O catálogo `public/music/catalog.json` continua vazio, então a interface mostra “Catálogo vazio” e desabilita a reprodução. Ao retomar o trabalho:
+
+1. Confirmar/obter uma faixa que possa ser redistribuída e adicioná-la a `public/music/` junto da entrada no catálogo.
+2. Rodar `npm run validate:music`, `npm test`, `npm run build` e `npm run lint`.
+3. Resolver a aprovação de Actions e a configuração Pages com o proprietário; não contornar bloqueios de permissão.
+4. Após deploy, testar HTTP e escuta real no browser. Só então marcar a primeira experiência de áudio como concluída.
+
+O AutoDJ atual é individual por navegador. Não anunciar stream compartilhado nem transmissão contínua 24/7; isso permanece uma etapa separada que exige infraestrutura de áudio persistente.
 
 ---
 
