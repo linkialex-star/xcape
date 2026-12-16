@@ -94,7 +94,6 @@
     if ($('#duration')) $('#duration').textContent = fmt(audio?.duration || 0);
     const fill = $('#progress-fill');
     if (fill) fill.style.width = audio?.duration ? ((audio.currentTime / audio.duration) * 100) + '%' : '0%';
-    renderPublic();
   }
   async function playPublic(index) {
     if (!audio || !publicTracks.length) return;
@@ -102,6 +101,7 @@
     const track = publicTracks[current];
     audio.src = track.url;
     audio.volume = Number($('#volume')?.value ?? 75) / 100;
+    renderPublic();
     updatePublicTrack();
     try {
       await audio.play();
