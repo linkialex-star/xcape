@@ -60,3 +60,32 @@ Após a instalação e a confirmação do IP:
 - manter o painel administrativo XCAPE em stand-by até autenticação e integração serem testadas.
 
 GitHub Actions/OIDC pode automatizar atualizações futuras. Não é necessário armazenar senha Azure ou chave privada SSH no repositório para a instalação inicial via **Executar comando**.
+
+
+## Registro de validação operacional — 16/12/2026
+
+O operador informou que:
+- acessou o painel AzuraCast por HTTPS no IP público da VM;
+- criou a conta inicial;
+- criou a estação XCAPE.
+
+A saída compartilhada do Azure Run Command mostrou listeners `docker-proxy` em 80, 443, 8000 e várias portas adicionais entre 8005 e 8096. O disco raiz apresentou 29 GB totais, 5,8 GB usados e 23 GB livres.
+
+**Interpretação:** a interface web está acessível e há encaminhamento de portas Docker no host. Isso não comprova, isoladamente, a saúde de todos os containers nem a execução do AutoDJ ou a disponibilidade do stream.
+
+### Próxima verificação
+
+No painel, abrir a página da estação XCAPE e conferir o estado do AutoDJ e do software de transmissão. Carregar faixas autorizadas, criar uma playlist POP e verificar se a automação inicia e avança as músicas.
+
+Para confirmar os containers via Azure Run Command, executar:
+
+```bash
+sudo docker ps -a --format 'table {{.Names}}\t{{.Status}}\t{{.Ports}}'
+cd /var/azuracast && sudo docker compose ps
+```
+
+Se `/var/azuracast` não existir, não reinstalar; primeiro localizar a instalação.
+
+### Nota de rede
+
+Não abrir individualmente todas as portas 80xx exibidas por `ss`. Confirmar o mount point/porta efetiva da estação. Preferir o proxy HTTPS do AzuraCast quando aplicável; abrir a porta direta da estação somente se a URL escolhida exigir isso. A documentação oficial informa HTTP/HTTPS em 80/443 e faixa padrão de portas de estação de 8000 a 8499. Consulte a seção de portas do [guia Docker oficial](https://azuracast.com/docs/administration/docker/) e as [configurações oficiais do AzuraCast](https://azuracast.com/docs/getting-started/settings/).
