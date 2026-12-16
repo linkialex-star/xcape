@@ -1,110 +1,83 @@
 # XCAPE Radio
 
-Plataforma web profissional para rádio online 24/7. O site público e o painel administrativo são construídos em React/TypeScript; a transmissão contínua é executada fora do navegador por AzuraCast, Liquidsoap e Icecast.
+Site público da XCAPE conectado ao servidor de transmissão **Shoutcast do Listen2MyRadio**. Este projeto não utiliza AzuraCast.
 
-## Aplicação
+## Páginas
 
-- **Site do ouvinte:** player de rádio, controle de volume/mute, status, música atual, histórico de eventos e programação semanal.
-- **Painel administrativo:** acesso por Supabase Auth em `/#admin`, com navegação para dashboard, biblioteca, playlists, AutoDJ, programação, transmissão, webcam, conexões, estatísticas, usuários e configurações. Dashboard, biblioteca, playlists, AutoDJ e configurações têm implementação funcional inicial; os demais módulos estão estruturados para a próxima etapa.
-- **Biblioteca:** upload múltiplo para Supabase Storage privado, metadados no Postgres e sincronização de arquivos para a estação AzuraCast pela Edge Function.
-- **AutoDJ:** execução 24 horas no AzuraCast/Liquidsoap. Fechar o painel ou desligar o computador do operador não interrompe a automação no servidor.
-- **Segurança:** API key do AzuraCast e Supabase service role ficam nos secrets da Edge Function, nunca no frontend.
+- **Rádio / ouvinte:** [https://linkialex-star.github.io/xcape/](https://linkialex-star.github.io/xcape/)
+- **Administração:** [https://linkialex-star.github.io/xcape/adm.html](https://linkialex-star.github.io/xcape/adm.html)
+- **Repositório:** https://github.com/linkialex-star/xcape
 
-## Stack
+A página principal apresenta a marca XCAPE e abre uma das páginas oficiais de audição do Listen2MyRadio. A página administrativa oferece acesso ao painel Shoutcast e à conta do provedor.
 
-- React 18 + TypeScript + Vite
-- Tailwind CSS + lucide-react
-- Supabase Auth, Postgres, Storage e Edge Functions
-- AzuraCast + Liquidsoap + Icecast
-- LiveKit/WebRTC previsto para a camada de vídeo ao vivo
+## Servidor de transmissão
 
-## Desenvolvimento
-
-1. Node.js 20+
-2. `cp .env.example .env.local`
-3. Preencha as variáveis públicas do Supabase e do stream.
-4. `npm ci`
-5. `npm run dev`
-
-Sem credenciais, a interface abre, mas não há transmissão real nem dados persistidos.
-
-## Publicação pelo próprio GitHub
-
-O workflow `.github/workflows/pages.yml` compila o React e publica o site no GitHub Pages a cada push em `main`. O painel administrativo é acessível pelo botão **Área administrativa** e pela rota `/#admin`, compatível com hospedagem estática.
-
-Para ativar a publicação, em **Settings → Pages**, selecione **GitHub Actions** como fonte. Em **Settings → Secrets and variables → Actions → Variables**, configure os valores públicos necessários para o build:
-
-- `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` para autenticação e dados do painel.
-- `VITE_RADIO_STREAM_URL` com a URL HTTPS pública do mount point Icecast/AzuraCast.
-- `VITE_AZURACAST_NOWPLAYING_URL` com o endpoint público Now Playing da estação.
-- `VITE_RADIO_STATION_NAME` (opcional; padrão `XCAPE`).
-
-Esses valores `VITE_*` são incluídos no JavaScript público. Use somente URLs e chaves públicas; nunca coloque chaves AzuraCast, `service_role`, senhas ou tokens administrativos nessas variáveis. Configure credenciais privadas como secrets no backend/Edge Function.
-
-O workflow de Pages executa `npm ci` e `npm run build` a cada push em `main`, envia `dist/` como artefato e publica via GitHub Actions. Para receber deploy, **Settings → Pages → Build and deployment → Source** deve estar definido como **GitHub Actions**; o `GITHUB_TOKEN` do workflow não tem permissão administrativa para criar essa configuração. O workflow de validação roda em pull requests. A URL esperada é `https://linkialex-star.github.io/xcape/`.
-
-Se uma execução aparecer como `action_required` sem jobs, revise a política de Actions e as regras do repositório; esse bloqueio ocorre antes do YAML e não pode ser contornado pelo workflow. Se `Configure Pages` responder `404`, habilite Pages com **GitHub Actions** em **Settings → Pages**. Essas configurações são controladas pelo repositório, não pelo YAML.
-
-Para transmissão real, provisionar uma estação AzuraCast, configurar AutoDJ/Liquidsoap, enviar faixas e criar playlists, habilitar um mount point público HTTPS e usar suas URLs nos valores acima. GitHub Pages só hospeda arquivos estáticos e GitHub Actions executa tarefas temporárias; nenhum deles mantém um AutoDJ ou stream 24/7. Sem um host de rádio persistente e endpoint acessível, o player e os dados de transmissão permanecem indisponíveis. Sob a restrição de não usar VPS, máquina própria ou outro serviço de hospedagem, o AutoDJ contínuo não é tecnicamente realizável.
-
-Leia [docs/DEPLOY-XCAPE.md](docs/DEPLOY-XCAPE.md) para a integração posterior com Supabase e AzuraCast.
-
-Arquitetura: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
-
-
-## Integração alternativa — Listen2MyRadio / Shoutcast
-
-Em 15/12/2026 foi disponibilizado um servidor Shoutcast do Listen2MyRadio para a XCAPE. Esta é uma alternativa de transmissão externa à estação AzuraCast prevista originalmente no projeto.
-
-### Dados não secretos do servidor
-
+- **Provedor:** Listen2MyRadio
 - **Protocolo:** Shoutcast
 - **Hostname:** `uk15freenew.listen2myradio.com`
 - **IP:** `37.157.242.101`
 - **Porta:** `8131`
-- **Página de administração Shoutcast:** [abrir painel do servidor](http://uk15freenew.listen2myradio.com:8131/index.html)
-- **Páginas oficiais de audição:**
-  - [xcape.radio12345.com](http://xcape.radio12345.com)
-  - [xcape.radiostream321.com](http://xcape.radiostream321.com)
-  - [xcape.radiostream123.com](http://xcape.radiostream123.com)
+- **Painel Shoutcast:** http://uk15freenew.listen2myradio.com:8131/index.html
+- **Links oficiais de escuta:**
+  - http://xcape.radio12345.com
+  - http://xcape.radiostream321.com
+  - http://xcape.radiostream123.com
 
-**Não versionar senhas:** a senha de transmissão e a senha administrativa não fazem parte deste README, do código-fonte, de variáveis `VITE_*`, de commits ou de logs. Como essas credenciais foram compartilhadas em uma conversa, recomenda-se alterá-las no painel do provedor antes de colocar a estação em produção.
+## Credenciais e segurança
 
-### Compatibilidade com o player XCAPE
+Este repositório é público. **Senhas de transmissão e de administração não podem ser gravadas no README, HTML, JavaScript, arquivos de configuração versionados, issues ou histórico Git.** Isso exporia o controle da estação a qualquer pessoa na internet.
 
-O frontend já possui um player HTML5 baseado em `Audio()`. Ele aceita uma URL pública de áudio em `VITE_RADIO_STREAM_URL` ou no campo **URL pública do stream** das configurações da estação. Isso, por si só, não garante compatibilidade com qualquer hospedagem.
+As credenciais devem ficar em um gerenciador de senhas privado do operador e ser digitadas diretamente nos painéis oficiais. Como as senhas foram compartilhadas em uma conversa, altere-as no painel do Listen2MyRadio antes de operar a rádio publicamente. O README registra os endereços e parâmetros não secretos, mas não credenciais.
 
-O material oficial do Listen2MyRadio informa que, no serviço gratuito, a escuta deve ocorrer nas páginas fornecidas pelo provedor; conexões externas por players próprios podem ser bloqueadas e o uso do stream fora da plataforma é restringido pelos termos do serviço. Consulte:
-- [Tutorial oficial de transmissão e audição no serviço gratuito](https://mobile.listen2myradio.com/tutorials/Free%20Service%20-%20Broadcasting%20with%20Shoutcast%20DSP%20plugin.pdf)
-- [Suporte oficial — problemas de escuta e conexões externas](https://www.listen2myradio.com/support.php)
-- [Termos oficiais de uso](https://www.listen2myradio.com/company-terms-of-use.php)
+## Limite importante do plano gratuito
 
-**Decisão técnica para a conta atual:** não configurar o endereço IP/porta como fonte direta do player XCAPE, nem implementar proxy, iframe ou outro mecanismo para contornar a restrição do plano. A integração segura nesta etapa é oferecer, no site XCAPE, um link/botão que abra uma das páginas oficiais de audição do provedor. A reprodução continuará hospedada na página do Listen2MyRadio, não dentro do player nativo XCAPE.
+A documentação oficial do Listen2MyRadio informa que contas gratuitas só podem ser ouvidas nas páginas fornecidas pelo próprio serviço. Players externos e links diretos de escuta são bloqueados/restritos; a reprodução deve permanecer no site do provedor. Por esse motivo:
 
-Para habilitar reprodução nativa dentro do WebApp, será necessário confirmar com o provedor um plano/permissão que autorize explicitamente embedding e acesso direto ao stream, ou migrar para um servidor que forneça uma URL pública de áudio compatível com players HTML5. Após essa confirmação, testar a URL real em navegador, HTTPS/mixed content, tipo MIME, redirecionamentos e disponibilidade externa antes de ativar a configuração.
+- A XCAPE não tenta incorporar o áudio diretamente em um elemento HTML5.
+- Os botões de escuta abrem as páginas oficiais do provedor em outra aba.
+- Não há proxy, iframe ou mecanismo para contornar a restrição.
+- Para player embutido no domínio XCAPE, o provedor precisa autorizar expressamente esse recurso em um plano compatível.
 
-### AutoDJ e biblioteca musical: limites da integração
+Referências oficiais:
+- [Tutorial Shoutcast — escuta no serviço gratuito](https://mobile.listen2myradio.com/tutorials/Free%20Service%20-%20Broadcasting%20with%20Shoutcast%20DSP%20plugin.pdf)
+- [Suporte Listen2MyRadio](https://www.listen2myradio.com/support.php)
+- [Termos de uso](https://www.listen2myradio.com/company-terms-of-use.php)
 
-Os dados de hostname, IP, porta e painel Shoutcast não comprovam que a conta disponibilize AutoDJ, FTP de mídia, API de gerenciamento ou sincronização de playlists. Portanto:
+## Transmissão e AutoDJ
 
-- O servidor Listen2MyRadio pode ser tratado como destino de uma transmissão Shoutcast externa, por exemplo, de um software de transmissão ao vivo compatível.
-- A biblioteca XCAPE no Supabase e as playlists do painel não passam a alimentar automaticamente o Listen2MyRadio.
-- A sincronização de mídia, playlists e AutoDJ implementada atualmente no projeto continua específica para a integração AzuraCast.
-- Não exibir **AutoDJ ativo** apenas porque o servidor Shoutcast está acessível. O estado do motor deve ser confirmado separadamente no provedor.
-- Antes de prometer operação 24/7, confirmar se o plano oferece AutoDJ no servidor ou manter um encoder/automação compatível conectado continuamente.
+O servidor Shoutcast recebe o áudio de um encoder/cliente de transmissão compatível, como SAM Broadcaster ou SHOUTcast DSP, conforme as configurações apresentadas pelo provedor. O computador/encoder precisa permanecer conectado para manter uma transmissão ao vivo contínua.
 
-### Próximas etapas
+**AutoDJ:** os dados de host, porta e senha de transmissão não comprovam que o plano atual tenha AutoDJ, agendamento, API, FTP ou gestão remota de playlists. Esses recursos precisam ser confirmados no painel/contrato do Listen2MyRadio. O site não anuncia AutoDJ ativo nem sincronização automática de biblioteca enquanto isso não estiver comprovado.
 
-1. Alterar as duas credenciais expostas e guardá-las apenas no gerenciador seguro do operador.
-2. Confirmar no painel do Listen2MyRadio se há AutoDJ e quais recursos estão incluídos na conta.
-3. Manter os links oficiais de audição disponíveis na experiência pública XCAPE enquanto o plano não autorizar embedding.
-4. Solicitar ao provedor confirmação expressa sobre reprodução em player HTML5 próprio e uso em domínio externo.
-5. Se houver autorização, obter a URL direta oficial do stream e executar teste de reprodução antes de preencher `VITE_RADIO_STREAM_URL` ou `station_settings.stream_url`.
-6. Manter AzuraCast como opção de evolução caso a XCAPE precise controlar biblioteca, playlists, rotação, crossfade e AutoDJ por integração de API.
+A biblioteca musical, playlists e funções de automação antigas que dependiam de outro motor de rádio não fazem parte da operação atual da XCAPE. O único provedor de streaming adotado nesta configuração é Listen2MyRadio.
 
-**Status desta integração:** servidor Shoutcast identificado; páginas oficiais de audição identificadas; player nativo ainda não homologado; AutoDJ e sincronização XCAPE–Listen2MyRadio não comprovados. Não declarar a rádio integrada ou operacional dentro do WebApp até concluir os testes e confirmar as permissões do provedor.
+## Desenvolvimento e publicação
 
+- React/Vite permanece no repositório como base histórica da aplicação.
+- A página pública publicada é o `index.html` na raiz.
+- A página administrativa publicada é `adm.html` em `public/`, copiada para a raiz de `dist/` pelo Vite.
+- GitHub Pages hospeda somente as páginas estáticas; não transmite nem executa AutoDJ.
+- O workflow `.github/workflows/pages.yml` faz build e deploy em pushes para `main`.
 
-## Limite operacional transparente
+Para testar localmente:
 
-O código do site e a integração estão versionados neste repositório. A rádio só entra efetivamente no ar após conectar um projeto Supabase e uma estação AzuraCast hospedada. A interface não inventa status online quando o motor não está conectado.
+```bash
+npm ci
+npm run build
+npm run preview
+```
+
+## Estado da entrega
+
+- [x] Página pública XCAPE em `index.html`.
+- [x] Página administrativa em `public/adm.html`.
+- [x] Links oficiais de audição Listen2MyRadio.
+- [x] Acesso ao painel Shoutcast.
+- [x] Remoção das variáveis de build AzuraCast do workflow.
+- [x] Documentação operacional e de segurança.
+- [ ] Confirmar no painel se o servidor está ON e recebendo áudio.
+- [ ] Testar a escuta pública nos três links oficiais.
+- [ ] Confirmar disponibilidade de AutoDJ no plano contratado.
+- [ ] Verificar a execução do GitHub Actions e a publicação do Pages.
+
+**Nota:** o código e as páginas estão preparados no repositório. A confirmação de transmissão real depende de o servidor estar ligado e um encoder enviar áudio. O deploy também depende de GitHub Pages estar habilitado em Settings → Pages → GitHub Actions.
