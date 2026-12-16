@@ -294,3 +294,31 @@ Ordem de execução:
 - Player público e monitor administrativo: **interface implementada; dependem das URLs reais e do servidor de áudio ativo**.
 
 **Próxima ação do operador:** abrir Azure → Virtual Machines → `xcape` → Overview e compartilhar uma captura mostrando apenas o estado (Running/Stopped) e o IPv4 público. Ocultar IDs de assinatura, credenciais e outros dados sensíveis. A partir dessa evidência, seguir com a instalação e validação do AzuraCast.
+
+
+## Continuidade da instalação Azure — regras de rede e Run Command — 16/12/2026
+
+### Regras de entrada informadas pelo operador
+
+O operador informou que adicionou ao Grupo de Segurança de Rede as seguintes regras de entrada:
+
+- TCP 80 — HTTP — prioridade 300 — nome esperado: `Allow-AzuraCast-HTTP`.
+- TCP 443 — HTTPS — prioridade 310 — nome esperado: `Allow-AzuraCast-HTTPS`.
+- TCP 8000 — streaming — prioridade 320 — nome esperado: `Allow-XCAPE-Streaming`.
+
+**Estado:** regras adicionadas segundo relato do operador; ainda não foi recebida captura para confirmar o NSG associado à NIC da VM, os valores finais, a origem configurada ou se as regras estão habilitadas. A porta 8000 é apenas uma porta inicialmente liberada; a porta efetiva de saída da estação deverá ser confirmada no AzuraCast. O guia de instalação menciona que o AzuraCast pode atribuir portas dentro da faixa 8000–8500. Não abrir a faixa inteira sem verificar a configuração da estação e a necessidade real.
+
+### Instalação pelo portal Azure
+
+O operador chegou à tela **VM xcape → Operações → Executar comando → RunShellScript**. Foi orientado a copiar o conteúdo completo de `scripts/install-azuracast.sh` do repositório e executá-lo pelo portal.
+
+**Importante: o script ainda não foi confirmado como executado.** A próxima evidência necessária é a saída do Run Command após a execução, incluindo mensagens de sucesso ou erro. Não repetir a instalação antes de analisar essa saída.
+
+### Estado honesto desta etapa
+
+- Regras TCP 80, 443 e 8000: **adicionadas conforme relato; configuração ainda não verificada por captura**.
+- Tela RunShellScript: **aberta/preparada conforme relato**.
+- Instalador AzuraCast: **execução e resultado ainda não confirmados**.
+- Painel AzuraCast, estação XCAPE, AutoDJ e stream: **não declarar ativos até validação**.
+
+Próximo passo: executar uma vez o script versionado pelo Run Command e registrar a saída para diagnóstico. Não incluir no README IP público, senhas, tokens, chaves privadas ou segredos do servidor.
