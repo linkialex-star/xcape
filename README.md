@@ -123,49 +123,64 @@ O código do site e a integração estão versionados neste repositório. A rád
 - Não adicionar notícias, curiosidades musicais, portal de entretenimento, blog ou seções editoriais.
 
 
-## Decisão de arquitetura — migração do desenvolvimento para Lovable
+## Decisão de arquitetura — GitHub como centro do projeto e Azure para AutoDJ
 
 **Registro: 16/12/2026**
 
-A interface e a aplicação XCAPE serão desenvolvidas na **Lovable**, mantendo este repositório como referência de código/documentação e histórico técnico. O objetivo operacional é uma rádio pop com transmissão contínua e AutoDJ real, 24 horas por dia.
+A aplicação XCAPE volta a ser desenvolvida, versionada, validada e publicada a partir deste repositório. Lovable não faz parte do fluxo. O GitHub é a fonte oficial do código, documentação, CI/CD e publicação do site. A conta Azure com créditos será usada como infraestrutura do motor de rádio persistente, após a conexão segura por GitHub Actions.
 
 ### Arquitetura-alvo
 
-- **Lovable:** aplicação web, página pública do ouvinte e painel administrativo responsivo.
-- **Supabase:** autenticação, banco de dados, metadados da biblioteca, playlists, fila, histórico e armazenamento de arquivos, conforme limites de capacidade e tráfego.
-- **Motor de rádio persistente:** Liquidsoap (ou motor equivalente) executando AutoDJ e enviando áudio continuamente.
-- **Servidor de streaming:** Icecast ou SHOUTcast, entregando um único stream público aos ouvintes.
-- **GitHub:** versionamento, documentação, revisão e histórico de alterações.
+- **GitHub:** código-fonte, issues, histórico, GitHub Actions e GitHub Pages.
+- **GitHub Pages:** hospedagem do site público estático.
+- **Azure Virtual Machine (Linux):** execução persistente do AzuraCast, Docker, Liquidsoap e Icecast para AutoDJ e streaming 24/7.
+- **AzuraCast:** gerenciamento de estação, biblioteca, playlists, AutoDJ, metadados e stream.
+- **GitHub Actions + OpenID Connect (OIDC):** autenticação federada no Azure para provisionar/atualizar recursos sem armazenar senha ou client secret no repositório.
+- **GitHub Secrets/Variables:** somente identificadores e parâmetros de deploy; credenciais administrativas e segredos da estação permanecem no servidor/cofre apropriado.
 
-### Limite importante de hospedagem
+### Regra de operação
 
-A hospedagem da aplicação Lovable e suas funções serverless não devem ser tratadas como um processo de áudio persistente. Um AutoDJ 24/7 exige um motor de rádio que permaneça executando continuamente, com armazenamento de faixas e endpoint de streaming público. O motor não pode depender de uma aba do navegador, do computador do operador, de uma execução temporária do GitHub Actions ou de uma função serverless comum.
+GitHub Pages não executa processos de áudio persistentes. GitHub Actions executa tarefas temporárias e não deve ser usado como transmissor contínuo. O AutoDJ ficará no servidor Linux Azure, que permanece ligado e envia áudio pelo Icecast. O site no GitHub Pages consome somente a URL pública HTTPS do stream e o endpoint público de Now Playing.
 
-**Não declarar AutoDJ 24/7 ativo** até que o motor persistente esteja provisionado, configurado, iniciado e validado por teste externo de continuidade. A Lovable será a plataforma de construção/hospedagem do WebApp; o serviço de rádio persistente poderá ser um componente externo integrado à aplicação. Não usar Azure.
+### Provisionamento Azure — pendente de conexão
 
-### Escopo inicial da aplicação
+O repositório deve conter IaC (Bicep) e workflow manual para provisionar uma VM Linux e instalar AzuraCast. O provisionamento só deve ocorrer depois de confirmar assinatura, região, tamanho de VM, orçamento/créditos e identidade OIDC. Não criar recursos pagos sem a confirmação desses parâmetros.
 
-1. Página pública enxuta: marca XCAPE, player, play/pause, volume, indicação real de transmissão, faixa atual e histórico recente quando fornecidos pelo servidor.
-2. Painel administrativo separado e protegido: biblioteca, playlists, fila, AutoDJ, programação, controles de operação e estado do servidor.
-3. Fluxo de mídia: upload, validação, metadados e armazenamento; integração com o motor de rádio para que as faixas sejam realmente reproduzidas no stream.
-4. Automação: iniciar a playlist configurada, avançar faixas, recuperar falhas e manter a transmissão contínua no servidor.
-5. Identidade visual: estética pop/urban com referência cyberpunk retrô dos anos 1980, neon magenta/roxo/ciano e interface compacta. Evitar portal de notícias, curiosidades, blog ou módulos editoriais.
+Identificadores esperados para a conexão federada, configurados como GitHub Actions Variables:
+- `AZURE_CLIENT_ID`
+- `AZURE_TENANT_ID`
+- `AZURE_SUBSCRIPTION_ID`
+
+O workflow usará `azure/login` com OIDC e permissões mínimas. Não criar nem solicitar senha da conta Azure, client secret ou credencial pessoal. Nunca inserir segredos em arquivos versionados, variáveis `VITE_*`, HTML ou JavaScript público.
+
+### Etapas de execução
+
+1. Corrigir e validar o build do site no GitHub Actions.
+2. Confirmar assinatura Azure ativa, saldo/créditos, região e orçamento mensal aceitável.
+3. Criar identidade de automação Azure com federação OIDC para este repositório e branch `main`.
+4. Configurar os três identificadores Azure nas GitHub Actions Variables.
+5. Provisionar VM Linux e disco persistente por IaC, com portas mínimas necessárias e SSH restrito.
+6. Instalar e configurar AzuraCast; criar estação XCAPE, biblioteca, playlist pop e AutoDJ.
+7. Configurar Icecast/mount HTTPS e endpoint Now Playing.
+8. Integrar as URLs públicas ao site; testar em celular e desktop, com painel fechado.
+9. Testar troca automática de faixas, reinício do serviço e recuperação após falha.
+10. Atualizar este README com evidências, custos estimados e estado real da transmissão.
 
 ### Critérios de aceite do AutoDJ
 
-- O stream toca em dois dispositivos/navegadores independentes e recebe o mesmo áudio sincronizado.
-- O áudio continua quando o painel administrativo e o navegador do operador são fechados.
-- O motor avança automaticamente entre faixas sem intervenção humana.
-- A fila e as playlists persistem após reinício do painel.
-- O estado de transmissão exibido na interface corresponde ao estado real do servidor.
-- Uma interrupção simulada é detectada e a recuperação é documentada.
-- Endereço do stream, credenciais e chaves privadas ficam em secrets/configuração segura; nunca em código público ou variáveis frontend.
+- O mesmo stream é ouvido em dois dispositivos independentes.
+- A música continua quando o navegador e o painel administrativo são fechados.
+- Liquidsoap avança as faixas automaticamente sem intervenção.
+- Playlists e biblioteca persistem após reinicialização.
+- O status exibido corresponde ao servidor real.
+- O stream é acessível por HTTPS e testado fora da rede Azure.
+- Nenhuma senha, token ou chave privada é publicada.
 
-### Estado deste registro
+### Estado em 16/12/2026
 
-- Decisão de usar Lovable para desenvolver a aplicação: **definida**.
-- Repositório de referência: `linkialex-star/xcape`.
-- Arquitetura para AutoDJ persistente: **definida em nível conceitual; ainda não provisionada**.
-- Projeto Lovable, integração Supabase, motor persistente e stream: **aguardam acesso/configuração e testes**.
-- Não há evidência neste registro de uma transmissão XCAPE 24/7 ativa.
+- Código e documentação no GitHub: **ativo**.
+- GitHub Pages/Actions: workflow existente, mas última execução verificada falhou na etapa de validação do README; correção em andamento.
+- Conta Azure com créditos: **informada pelo operador, ainda não conectada**.
+- Identidade OIDC, assinatura, VM, AzuraCast e AutoDJ: **pendentes**.
+- Stream XCAPE 24/7: **não confirmado ativo**.
 
