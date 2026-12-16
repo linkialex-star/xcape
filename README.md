@@ -121,3 +121,51 @@ O código do site e a integração estão versionados neste repositório. A rád
 - A transmissão Listen2MyRadio deve ser acessada pelos links oficiais listados neste documento, respeitando as limitações do plano gratuito.
 - Painel administrativo: **stand-by**. Não exibir link de acesso no site público nem aceitar operações enquanto estiver desativado.
 - Não adicionar notícias, curiosidades musicais, portal de entretenimento, blog ou seções editoriais.
+
+
+## Decisão de arquitetura — migração do desenvolvimento para Lovable
+
+**Registro: 16/12/2026**
+
+A interface e a aplicação XCAPE serão desenvolvidas na **Lovable**, mantendo este repositório como referência de código/documentação e histórico técnico. O objetivo operacional é uma rádio pop com transmissão contínua e AutoDJ real, 24 horas por dia.
+
+### Arquitetura-alvo
+
+- **Lovable:** aplicação web, página pública do ouvinte e painel administrativo responsivo.
+- **Supabase:** autenticação, banco de dados, metadados da biblioteca, playlists, fila, histórico e armazenamento de arquivos, conforme limites de capacidade e tráfego.
+- **Motor de rádio persistente:** Liquidsoap (ou motor equivalente) executando AutoDJ e enviando áudio continuamente.
+- **Servidor de streaming:** Icecast ou SHOUTcast, entregando um único stream público aos ouvintes.
+- **GitHub:** versionamento, documentação, revisão e histórico de alterações.
+
+### Limite importante de hospedagem
+
+A hospedagem da aplicação Lovable e suas funções serverless não devem ser tratadas como um processo de áudio persistente. Um AutoDJ 24/7 exige um motor de rádio que permaneça executando continuamente, com armazenamento de faixas e endpoint de streaming público. O motor não pode depender de uma aba do navegador, do computador do operador, de uma execução temporária do GitHub Actions ou de uma função serverless comum.
+
+**Não declarar AutoDJ 24/7 ativo** até que o motor persistente esteja provisionado, configurado, iniciado e validado por teste externo de continuidade. A Lovable será a plataforma de construção/hospedagem do WebApp; o serviço de rádio persistente poderá ser um componente externo integrado à aplicação. Não usar Azure.
+
+### Escopo inicial da aplicação
+
+1. Página pública enxuta: marca XCAPE, player, play/pause, volume, indicação real de transmissão, faixa atual e histórico recente quando fornecidos pelo servidor.
+2. Painel administrativo separado e protegido: biblioteca, playlists, fila, AutoDJ, programação, controles de operação e estado do servidor.
+3. Fluxo de mídia: upload, validação, metadados e armazenamento; integração com o motor de rádio para que as faixas sejam realmente reproduzidas no stream.
+4. Automação: iniciar a playlist configurada, avançar faixas, recuperar falhas e manter a transmissão contínua no servidor.
+5. Identidade visual: estética pop/urban com referência cyberpunk retrô dos anos 1980, neon magenta/roxo/ciano e interface compacta. Evitar portal de notícias, curiosidades, blog ou módulos editoriais.
+
+### Critérios de aceite do AutoDJ
+
+- O stream toca em dois dispositivos/navegadores independentes e recebe o mesmo áudio sincronizado.
+- O áudio continua quando o painel administrativo e o navegador do operador são fechados.
+- O motor avança automaticamente entre faixas sem intervenção humana.
+- A fila e as playlists persistem após reinício do painel.
+- O estado de transmissão exibido na interface corresponde ao estado real do servidor.
+- Uma interrupção simulada é detectada e a recuperação é documentada.
+- Endereço do stream, credenciais e chaves privadas ficam em secrets/configuração segura; nunca em código público ou variáveis frontend.
+
+### Estado deste registro
+
+- Decisão de usar Lovable para desenvolver a aplicação: **definida**.
+- Repositório de referência: `linkialex-star/xcape`.
+- Arquitetura para AutoDJ persistente: **definida em nível conceitual; ainda não provisionada**.
+- Projeto Lovable, integração Supabase, motor persistente e stream: **aguardam acesso/configuração e testes**.
+- Não há evidência neste registro de uma transmissão XCAPE 24/7 ativa.
+
