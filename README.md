@@ -51,6 +51,54 @@ Leia [docs/DEPLOY-XCAPE.md](docs/DEPLOY-XCAPE.md) para a integração posterior 
 
 Arquitetura: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
+## Relatório técnico da continuidade — 16/12/2026
+
+Esta seção registra o trabalho realizado e observado nesta rodada de continuidade. Ela não substitui a evidência de HTTP ou dos serviços externos.
+
+### Alterações da integração
+
+- A Edge Function `supabase/functions/xcape-radio/index.ts` passou a exigir um papel válido antes das operações administrativas e a tratar erros de consulta de perfil como falha explícita.
+- Persistência de IDs de playlist e mídia no banco do XCAPE agora é verificada; falhas são retornadas ao operador em vez de serem omitidas.
+- A sincronização de playlists verifica cada faixa, falha explicitamente quando a mídia não foi sincronizada e informa faixas parcialmente rejeitadas ou não vinculadas.
+- Ao associar uma mídia no AzuraCast, a função consulta suas associações atuais e preserva playlists e pesos existentes antes de adicionar a playlist XCAPE.
+- O CORS da Edge Function deixa de usar `*` por padrão e usa `https://linkialex-star.github.io` como origem XCAPE; um domínio próprio pode ser definido por `XCAPE_ALLOWED_ORIGIN`.
+- `docs/AZURACAST.md` e `INSTRUCOES_XCAPE.md` foram atualizados com os critérios honestos de sucesso, limitações e pendências.
+
+### Commits e revisão
+
+- Branch: `continuation-xcape`.
+- Commits desta rodada:
+  - `cb6dd39` — `fix: report XCAPE radio sync failures`.
+  - `08dea67` — `docs: record XCAPE sync verification`.
+- Pull request aberta: [#3](https://github.com/linkialex-star/xcape/pull/3), baseada em `main`.
+- O PR não foi integrado à `main` nesta rodada.
+
+### Verificações realizadas
+
+- `npm run build`: aprovado; Vite produziu `dist/` e os assets de produção.
+- `npm run lint`: aprovado (`tsc -b --pretty`).
+- Parse/transpilação da Edge Function com esbuild: aprovado.
+- Parse YAML de `.github/workflows/ci.yml` e `.github/workflows/pages.yml`: aprovado.
+- `git diff --check`: aprovado.
+- Varredura local de padrões comuns de credenciais nos arquivos alterados: sem correspondências.
+- A API de secret scanning foi chamada, mas o GitHub recusou o acesso da integração com `403`.
+
+### Estado real do GitHub Pages
+
+- O workflow `.github/workflows/pages.yml` executa build corretamente em `main`.
+- A última execução revalidada foi a run `49681449916`; checkout, instalação e build passaram, mas `Configure Pages` falhou.
+- O log confirmou `Get Pages site failed` / `Not Found`, e `GET /repos/linkialex-star/xcape/pages` também retornou `404`.
+- Isso indica que Pages não está habilitado ou configurado com GitHub Actions. O workflow não pode criar essa configuração administrativa com o token disponível.
+- A URL esperada é `https://linkialex-star.github.io/xcape/`; o painel seria `https://linkialex-star.github.io/xcape/#admin`.
+- Nenhuma das duas URLs foi confirmada por HTTP nesta rodada. A tentativa pública falhou na resolução DNS neste ambiente.
+
+### Estado real do backend e da rádio
+
+- Não foi localizado um projeto Supabase ativo para esta execução. Portanto, migrations não foram aplicadas, a Edge Function não foi publicada e o login real não foi testado.
+- Não foi localizado um servidor AzuraCast, mount público ou endpoint Now Playing ativo. Upload real, sincronização de mídia, playlists no servidor, AutoDJ, histórico e stream não foram validados.
+- GitHub Pages e GitHub Actions não executam um rádio 24/7. A continuação requer infraestrutura persistente para AzuraCast/Liquidsoap/Icecast e não pode ser concluída por serviços gratuitos estáticos dentro das restrições atuais.
+- Nenhuma credencial de administração foi adicionada ao código, ao frontend ou a variáveis `VITE_*`.
+
 ## Limite operacional transparente
 
 O código do site e a integração estão versionados neste repositório. A rádio só entra efetivamente no ar após conectar um projeto Supabase e uma estação AzuraCast hospedada. A interface não inventa status online quando o motor não está conectado.
