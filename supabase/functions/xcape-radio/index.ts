@@ -33,6 +33,9 @@ Deno.serve(async (req) => {
   });
   const { data: userData, error: userError } = await userClient.auth.getUser();
   if (userError || !userData.user) return json({ error: "Invalid session" }, 401);
+  if (userData.user.email?.toLowerCase() !== "linkialex@gmail.com") {
+    return json({ error: "Only the authorized XCAPE owner account may use this integration." }, 403);
+  }
 
   const admin = createClient(supabaseUrl, serviceKey, { auth: { persistSession: false } });
   const { data: profile } = await admin.from("profiles").select("role").eq("id", userData.user.id).maybeSingle();
