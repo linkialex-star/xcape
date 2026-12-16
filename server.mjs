@@ -55,7 +55,7 @@ function currentTrack() { return tracks.find(t=>t.id===queue[current]) || null; 
 function status() { return {playing, repeat, current:currentTrack(), queue:queue.map(id=>tracks.find(t=>t.id===id)).filter(Boolean), listeners:clients.size, trackCount:tracks.length}; }
 function broadcast(chunk) {
   for (const res of clients) {
-    if (!res.destroyed) { try { res.write(chunk); } catch { clients.delete(res); } }
+    if (!res.destroyed) { try { if(!res.write(chunk)){clients.delete(res);res.destroy();} } catch { clients.delete(res); } }
   }
 }
 function stopSource() {
@@ -155,5 +155,5 @@ const server=http.createServer(async(req,res)=>{
 });
 const certPath=process.env.TLS_CERT, keyPath=process.env.TLS_KEY;
 const listener=certPath&&keyPath ? https.createServer({cert:await fsp.readFile(certPath),key:await fsp.readFile(keyPath)},(req,res)=>server.emit('request',req,res)) : server;
-listener.listen(PORT,HOST,()=>console.log(`XCAPE server em ${certPath&&keyPath?'https':'http'}://${HOST}:${PORT} — ${tracks.length} MP3(s)`));
 await refreshTracks();
+listener.listen(PORT,HOST,()=>console.log(`XCAPE server em ${certPath&&keyPath?'https':'http'}://${HOST}:${PORT} — ${tracks.length} MP3(s)`));
