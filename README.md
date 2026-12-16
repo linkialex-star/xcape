@@ -129,3 +129,86 @@ A primeira versão operacional da XCAPE foi implementada sem provedores externos
 - Sincronizados os arquivos-fonte `radio.js` e `public/radio.js`.
 - O workflow anterior confirmou build e deploy bem-sucedidos; a nova correção aguarda a execução do workflow após este commit.
 - Limitação mantida: o AutoDJ iniciado no painel toca na própria aba/dispositivo. O player público é uma segunda instância local; isso não distribui áudio para ouvintes remotos nem mantém transmissão 24/7.
+
+
+# Arquitetura atual — transmissão compartilhada XCAPE
+
+## Funcionamento
+
+A operação foi alterada para usar **um único motor de rádio no computador do responsável pela estação**:
+
+1. O DJ acessa `/adm.html` e envia arquivos MP3 para o servidor.
+2. O servidor guarda os arquivos em `data/music/`, monta uma fila única e executa a faixa atual.
+3. O servidor publica um único fluxo contínuo em `/stream`.
+4. O player público em `/` conecta-se a esse fluxo. Todos os ouvintes conectados recebem o áudio da mesma transmissão, não cópias independentes da biblioteca do navegador.
+5. O painel controla iniciar, pausar, avançar, voltar e repetir a fila. O player público apenas ouve a transmissão.
+
+## Executar no computador da rádio
+
+Requisitos: Node.js 22 ou superior. Não é necessário Azure, AzuraCast, Listen2MyRadio, Icecast hospedado ou outro provedor de rádio.
+
+No Windows PowerShell, dentro da pasta do projeto:
+
+```powershell
+npm ci
+$env:ADMIN_PASSWORD = "TROQUE-POR-UMA-SENHA-FORTE-COM-16-CARACTERES-OU-MAIS"
+$env:PORT = "8787"
+npm start
+```
+
+Não use a senha de exemplo. Escolha uma senha longa, exclusiva e não a salve no repositório.
+
+Acesse no próprio computador:
+
+- Player público: `http://localhost:8787/`
+- Painel do DJ: `http://localhost:8787/adm.html`
+
+No painel, informe a senha definida em `ADMIN_PASSWORD`, envie os arquivos MP3 e pressione **INICIAR AUTODJ**. O player público conectado ao mesmo servidor recebe a transmissão do DJ.
+
+## Disponibilizar para ouvintes pela internet
+
+O servidor é executado no computador do usuário, não no GitHub Pages. Para que ouvintes fora da rede local acessem a rádio:
+
+- manter o computador ligado, conectado e sem suspensão;
+- reservar um endereço IP local para esse computador no roteador;
+- configurar o encaminhamento TCP da porta escolhida (por padrão 8787) para o computador;
+- configurar DNS ou um domínio para apontar ao endereço público;
+- configurar HTTPS com certificado válido antes de expor o painel à internet.
+
+O servidor aceita certificado TLS por variáveis de ambiente `TLS_CERT` e `TLS_KEY` (caminhos dos arquivos PEM). Sem essas duas variáveis, inicia em HTTP: use HTTP apenas em localhost/rede privada. **Não encaminhe a porta HTTP para a internet**, pois a senha administrativa trafegaria sem criptografia. A configuração de domínio, certificado e roteador depende da rede do local e ainda não foi feita neste repositório.
+
+O endereço do GitHub Pages continua sendo apenas a hospedagem estática da interface. Ele não executa o motor e não é o endereço de escuta da transmissão. O endereço público real será o domínio/IP configurado para o computador que executa `server.mjs`.
+
+## Formatos e limites desta versão
+
+- Upload: MP3, limite de 100 MB por arquivo.
+- A transmissão é um fluxo contínuo de áudio MPEG produzido pelo servidor Node.js.
+- Biblioteca: arquivos no disco local em `data/music/`; essa pasta está no `.gitignore` e não deve ser enviada ao GitHub.
+- AutoDJ: a fila é executada pelo processo do servidor. O processo e o computador precisam permanecer ativos.
+- O servidor não converte outros formatos; converta WAV/M4A/OGG para MP3 antes de enviar.
+- Não há transcodificação, normalização de volume, agendamento, locução ou automação de vinhetas nesta etapa.
+- A autenticação protege comandos e uploads do painel. A transmissão e a lista de faixas são públicas.
+
+## Validação e estado real
+
+O código do servidor e a integração da interface foram adicionados ao repositório, mas ainda dependem de execução em um computador Windows/Linux com Node.js, envio de MP3 real e teste com dois dispositivos. O GitHub Actions consegue construir o site estático; não consegue iniciar o servidor persistente nem verificar a transmissão externa.
+
+Não declarar a rádio no ar antes de:
+1. iniciar `npm start` com senha configurada;
+2. enviar um MP3 pelo painel;
+3. iniciar o AutoDJ;
+4. ouvir o mesmo áudio no player público em outro dispositivo;
+5. testar a conectividade externa e HTTPS após configurar rede, domínio e certificado.
+
+## Registro de implementação — 16/12/2026
+
+- Adicionado `server.mjs`: servidor Node.js sem dependências de streaming externas, API administrativa autenticada, biblioteca local em disco e endpoint único `/stream`.
+- Implementado fluxo MP3 compartilhado: o servidor lê a faixa atual uma vez e distribui os mesmos blocos de áudio aos players conectados.
+- Painel atualizado para autenticar, enviar MP3 ao servidor, controlar AutoDJ, avançar/voltar e repetir a fila.
+- Player público atualizado para receber o fluxo do servidor; removidos controles de fila independentes do ouvinte.
+- Adicionado comando `npm start`.
+- Pasta `data/` ignorada pelo Git para impedir publicação acidental de músicas.
+- Adicionada opção TLS via `TLS_CERT` e `TLS_KEY`; HTTP deve ficar restrito a localhost/rede privada.
+- Segurança: rotas estáticas em lista permitida; comandos e upload exigem senha de pelo menos 16 caracteres; tamanho máximo de upload 100 MB.
+- Não foram adicionadas credenciais, senhas ou serviços externos ao repositório.
+- Pendente: teste real do servidor, reprodução em segundo dispositivo, HTTPS, encaminhamento de porta e disponibilidade pública. Não afirmar transmissão ao vivo até concluir esses testes.
