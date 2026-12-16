@@ -68,3 +68,11 @@ O workflow .github/workflows/pages.yml constrói o projeto e publica o conteúdo
 ### Histórico anterior
 
 As integrações com Listen2MyRadio e AzuraCast descritas em versões anteriores foram descontinuadas como diretriz de arquitetura. Não devem ser tratadas como configuração atual nem como dependência obrigatória.
+
+### 16/12/2026 — retirada dos provedores externos das páginas
+
+- A página pública deixou de exibir links de escuta do Listen2MyRadio e agora informa com transparência que o player próprio está em preparação.
+- A página administrativa deixou de direcionar para painéis de terceiros e informa que autenticação, biblioteca e automação ainda não estão conectadas a um backend próprio.
+- Commit da página pública: 135ec3073273483c078104b5f6341a73c490c3d0.
+- Commit da página administrativa: 10b2bafea80e2b32607a2526175e23be81d3e22b.
+- O deploy e o build desses commits ainda estavam em execução no momento deste registro; verificar o resultado do GitHub Actions antes de declarar a publicação das alterações concluída.
