@@ -441,3 +441,68 @@ O Client Secret Google, Supabase service role/secret key e API key AzuraCast nun
 - Login de ponta a ponta: **pendente de teste com a conta proprietária após configuração externa e deploy bem-sucedido**.
 
 Guia operacional: [docs/DEPLOY-XCAPE.md](docs/DEPLOY-XCAPE.md).
+
+
+## Verificação de publicação e continuidade — 16/12/2026
+
+### GitHub Pages — validação objetiva
+
+Após a correção do tratamento de erros OAuth, a execução **191** do workflow `XCAPE — build and deploy GitHub Pages` foi concluída com sucesso no commit `32602682e3d4b5b33b64ae38ab940868bc83306e`.
+
+Etapas confirmadas como concluídas:
+- instalação das dependências com `npm ci`;
+- compilação TypeScript/Vite com `npm run build`;
+- validação de `public/radio.js`, `radio.js`, `dist/index.html`, `dist/adm.html`, `dist/radio.js` e `dist/radio.css`;
+- configuração do GitHub Pages;
+- upload do artefato;
+- deploy do site.
+
+**Resultado:** pipeline de build e deploy do GitHub Pages aprovado. Isso comprova a publicação do artefato, mas não comprova autenticação Google de ponta a ponta, conexão Supabase, áudio do stream ou AutoDJ.
+
+### Teste de conectividade do stream nesta sessão
+
+Foi feita tentativa de conexão aos endpoints atualmente registrados:
+- `https://191.233.0.170/api/nowplaying/1`
+- `https://191.233.0.170/listen/xcape/radio.mp3`
+
+O ambiente de verificação não conseguiu estabelecer conexão HTTPS com o IP (conexão recusada). Esse resultado não permite concluir sozinho se a VM está parada, se o serviço está escutando em outra porta, se o NSG está bloqueando o acesso ou se o endpoint mudou. Não alterar portas nem reinstalar AzuraCast com base somente nesse teste.
+
+### Próxima ação técnica — diagnóstico não destrutivo na VM
+
+No Azure Portal, abrir **VM xcape → Operações → Executar comando → RunShellScript** e executar:
+
+```bash
+echo "=== VM ==="
+hostname
+uptime
+echo "=== DOCKER ==="
+sudo systemctl is-active docker || true
+sudo docker ps -a --format 'table {{.Names}}\\t{{.Status}}\\t{{.Ports}}'
+echo "=== AZURACAST COMPOSE ==="
+if [ -d /var/azuracast ]; then
+  cd /var/azuracast && sudo docker compose ps
+else
+  echo "Diretório /var/azuracast não encontrado"
+fi
+echo "=== PORTAS WEB E STREAM ==="
+sudo ss -lntp | grep -E ':(80|443|8000|8001|8002|8080)\\b' || true
+echo "=== LOG DO INSTALADOR ==="
+if [ -f /var/log/xcape-azuracast-install.log ]; then
+  sudo tail -n 60 /var/log/xcape-azuracast-install.log
+else
+  echo "Log do instalador não encontrado"
+fi
+```
+
+O comando apenas consulta estado, containers, portas e log; não reinicia nem modifica serviços. Compartilhar a saída para identificar a causa antes de qualquer correção.
+
+### Estado atualizado
+
+- GitHub Pages: **build e deploy aprovados na execução 191**.
+- Código de login Google: **correção publicada; OAuth real ainda depende da configuração externa Supabase/Google**.
+- Player React: **implementado; reprodução real não homologada**.
+- Conectividade HTTPS do stream: **não estabelecida no teste desta sessão**.
+- Docker/AzuraCast/Liquidsoap/AutoDJ: **aguardam diagnóstico objetivo da VM**.
+- Operação 24/7: **não confirmada**.
+
+**Regra de continuidade:** não reinstalar, reiniciar ou abrir novas portas antes de analisar a saída de diagnóstico acima.
