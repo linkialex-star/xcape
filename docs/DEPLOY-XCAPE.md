@@ -1,8 +1,6 @@
-# XCAPE — deploy e publicação (arquitetura vigente)
+# XCAPE — deploy GitHub Pages e infraestrutura Azure
 
-A referência operacional atual é o [README.md](../README.md).
-
-## Publicação
+## Site público
 
 - Branch de produção: `main`.
 - Workflow: `.github/workflows/pages.yml`.
@@ -10,34 +8,34 @@ A referência operacional atual é o [README.md](../README.md).
 - Saída: `dist/`.
 - Hospedagem: GitHub Pages.
 
-Os assets estáticos do site estão em `public/` e são copiados pelo Vite para a publicação. O site público usa `index.html`; o Studio fica em `public/adm.html`.
+Configure **Settings → Pages → Build and deployment → Source → GitHub Actions**. A URL esperada é `https://linkialex-star.github.io/xcape/`.
 
-## Áreas de áudio
+## AutoDJ persistente
 
-1. GitHub Music: MP3 públicos em `public/music/`, player local HTML5.
-2. Public playlists: links/iframe Spotify.
-3. Live: interface presente, mas em manutenção até provisionar um servidor de rádio.
+O motor de rádio será hospedado em uma Azure Linux VM executando AzuraCast (Docker), Liquidsoap e Icecast. GitHub Pages e GitHub Actions não substituem um servidor persistente.
 
-## Limite de infraestrutura
+A infraestrutura será criada por IaC e workflow manual após:
+1. confirmação da assinatura Azure, saldo e região;
+2. escolha do tamanho da VM e disco;
+3. configuração de identidade OIDC federada ao repositório;
+4. definição de orçamento/alertas de custo.
 
-GitHub Pages não é servidor de áudio. Não mantém AutoDJ central, stream 24/7, metadados sincronizados ou ouvintes simultâneos. A reprodução de arquivos do GitHub é independente em cada navegador.
+O workflow deverá usar `azure/login` com OIDC e as GitHub Actions Variables `AZURE_CLIENT_ID`, `AZURE_TENANT_ID` e `AZURE_SUBSCRIPTION_ID`. Não armazenar senha da conta nem client secret. Não executar provisionamento antes da confirmação de custo.
 
-Para ativar Live, provisionar serviço compatível com streaming e AutoDJ, configurar endpoint HTTPS do stream e Now Playing, testar externamente e somente então ligar o player. Nenhuma URL de servidor ou credencial deve ser inventada.
+## Integração do player
+
+Depois de instalar e testar a estação:
+- configurar `VITE_RADIO_STREAM_URL` com a URL pública HTTPS real;
+- configurar `VITE_AZURACAST_NOWPLAYING_URL` com o endpoint público real;
+- manter somente valores públicos no build do frontend;
+- manter credenciais de administração no servidor.
 
 ## Studio
 
-O painel `/xcape/adm.html` exige Fine-grained Personal Access Token limitado ao repositório `linkialex-star/xcape`, com Contents: Read and write. O token é validado pela API GitHub e permanece somente na memória da página. O painel permite consultar, pré-visualizar, enviar e excluir MP3 em `public/music/`.
+O painel administrativo existente deve permanecer protegido. O token GitHub usado pelo Studio não pode ser gravado em localStorage, README ou código. Restringir o escopo do token ao repositório e às permissões estritamente necessárias.
 
-A biblioteca é pública. Não enviar material protegido sem autorização. O limite atual do painel é 20 MB por arquivo.
+## Estado
 
-## Segurança e privacidade
+A última execução verificada do Pages build compilou o projeto, mas falhou em uma checagem de texto obsoleta no README. A validação foi ajustada; é necessário confirmar uma nova execução bem-sucedida antes de declarar publicação atualizada.
 
-- Nunca versionar tokens, senhas, API keys ou secrets.
-- Revogar imediatamente qualquer token exposto.
-- O site público não cria conta de ouvinte nem banco de perfis.
-- Embeds e links externos obedecem às políticas dos respectivos provedores.
-- Atualizar o aviso de privacidade sempre que forem incluídos analytics, formulários, cookies próprios ou novos fornecedores.
-
-## Histórico
-
-A integração AzuraCast/Supabase descrita em versões anteriores foi descontinuada da camada de produção atual. Não executar nem presumir serviços dessas instruções antigas como ativos. A documentação de ativação futura do canal Live está em [ATIVACAO-RADIO.md](ATIVACAO-RADIO.md).
+Azure, VM, AzuraCast, AutoDJ e stream ainda não foram conectados/testados.
