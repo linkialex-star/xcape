@@ -67,7 +67,7 @@ O conteúdo editorial é apresentado como material de referência/curadoria, nã
 
 ## Privacidade e LGPD
 
-O site público não oferece cadastro nem formulário de ouvinte e não mantém banco de perfis. O player consulta a API pública do GitHub e os arquivos de áudio do repositório. O embed do Spotify e links externos podem transmitir dados diretamente aos respectivos serviços.
+O site público não oferece cadastro nem formulário de ouvinte e não mantém banco de perfis. O player consulta a API pública do GitHub e os arquivos de áudio do repositório. A hospedagem GitHub Pages registra endereços IP para fins de segurança, conforme a política do GitHub. O embed do Spotify, as fontes carregadas do Google Fonts e links externos podem transmitir dados técnicos diretamente aos respectivos serviços.
 
 A área administrativa recebe um token pessoal do GitHub digitado pelo operador. O token é mantido em memória JavaScript apenas durante a sessão da página e enviado diretamente à API oficial do GitHub para autenticação e operações autorizadas. Não é salvo no navegador. Esta descrição deve ser revisada se forem adicionados analytics, formulários, cookies próprios, cadastro, publicidade ou outros fornecedores.
 
