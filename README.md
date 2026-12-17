@@ -689,3 +689,27 @@ sudo docker compose ps
 Se o instalador apresentar novas perguntas, registrar a saída antes de responder a opções que possam substituir dados. Não executar `docker compose down -v`, não remover volumes e não apagar `/var/azuracast`.
 
 **Estado atualizado:** pré-requisitos Docker/Compose confirmados no Ubuntu; atualização do utilitário oficial confirmada; instalação efetiva do stack AzuraCast ainda não comprovada.
+
+
+### Registro de execução — instalação efetiva do AzuraCast — 16/12/2026
+
+**Resultado confirmado pelo terminal Ubuntu/WSL:**
+- O instalador oficial concluiu com `[OK] AzuraCast installation complete!`.
+- O endereço informado pelo instalador para concluir a configuração inicial é `http://177.54.161.134`.
+- Os containers `azuracast` e `azuracast_updater` foram criados e iniciados.
+- Portas padrão mantidas; atualização de imagens Docker pela interface web habilitada; bloqueio automático de bots/crawlers não habilitado.
+- O script XCAPE encerrou com sucesso e indicou a verificação `cd /var/azuracast && sudo docker compose ps`.
+
+**Interpretação:** a instalação do stack AzuraCast está concluída e os containers iniciaram. Isso ainda não comprova que estejam saudáveis, nem que a estação, playlist POP, AutoDJ ou stream estejam configurados e acessíveis.
+
+**Próxima ação — verificar estado dos containers:**
+```bash
+cd /var/azuracast
+sudo docker compose ps
+```
+
+Em seguida, abrir o endereço indicado pelo instalador no navegador e concluir o assistente inicial. Não compartilhar credenciais no chat nem no repositório. Depois, configurar a estação XCAPE, habilitar AutoDJ e criar/importar a playlist POP.
+
+**Estado operacional mais recente:** Docker/Compose — confirmado; AzuraCast instalado e containers iniciados — confirmado; saúde dos containers — pendente de `docker compose ps`; estação/playlist/AutoDJ — pendentes; stream público e player XCAPE — pendentes; transmissão contínua — não homologada.
+
+Este registro supersede a nota anterior que descrevia a instalação efetiva do AzuraCast como pendente.
