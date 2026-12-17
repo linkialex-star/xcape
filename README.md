@@ -756,3 +756,12 @@ O player oficial do Spotify controla a disponibilidade das prévias e das imagen
 ### Publicação e validação
 
 As alterações foram enviadas para a branch principal. O deploy público depende da conclusão bem-sucedida do workflow GitHub Pages; verificar o resultado da execução antes de considerar a publicação homologada. O funcionamento do stream local em http://localhost/listen/xcape/radio.mp3 não significa que o áudio já esteja acessível publicamente.
+
+
+## Diagnóstico de página em branco — 16/12/2026
+
+- O workflow mais recente de GitHub Pages executou instalação, compilação TypeScript/Vite, validação dos assets e deploy com resultado **success**. Isso confirma a publicação do artefato, mas não substitui um teste real de navegador.
+- A inspeção do código não encontrou erro de compilação no módulo público; a aplicação dependia de uma renderização React sem uma fronteira de erro, então uma exceção durante a montagem poderia deixar a área raiz vazia.
+- `src/main.tsx` recebeu uma `AppErrorBoundary` para capturar falhas de renderização e mostrar diagnóstico técnico em uma tela XCAPE escura, com opção de recarregar. Também há uma mensagem explícita se o elemento `#root` não existir.
+- Os rankings Spotify permanecem incorporados em iframes oficiais. Falhas de carregamento desses embeds não devem derrubar a aplicação React.
+- Próxima validação obrigatória: abrir `https://linkialex-star.github.io/xcape/` em navegador desktop e celular, verificar console e confirmar que os embeds Spotify carregam. O build/deploy verde, isoladamente, não comprova que o navegador do visitante esteja sem erros.
