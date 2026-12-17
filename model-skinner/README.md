@@ -1,75 +1,124 @@
-# ONE PRODUCT — Laboratório de Vendas Comportamental
+# ONE PRODUCT / MODEL-SKINNER
+## Produto 001: peneira de cozinha
 
-**Um produto. Uma marca. Uma experiência de compra mensurável.**
+**Dentro da caixa:** uma página de produto visual, simples e centrada na peneira.  
+**Lado de fora:** engenharia comportamental e experimental orienta cada decisão da experiência.
 
-O ONE PRODUCT é um projeto independente dentro do repositório XCAPE. Sua implementação está isolada na pasta `/model-skinner` e não substitui nem altera os arquivos, a interface ou as funcionalidades da rádio XCAPE.
+O projeto ocupa exclusivamente `/model-skinner` no repositório XCAPE. A rádio, AutoDJ, rotas, arquivos e configurações não fazem parte deste produto e não devem ser alterados.
 
-## Acesso
+## 1. Dentro da caixa — experiência visível
 
-- Site: `/xcape/model-skinner/` quando publicado no GitHub Pages.
-- Política de Privacidade: `/xcape/model-skinner/privacidade.html`.
-- Página inicial: `index.html`.
+A interface é uma vitrine, não uma apresentação acadêmica. Primeiro aparece a peneira, em imagem grande, com frase curta e navegação discreta.
 
-## Objetivo
+Hierarquia:
+1. Produto e imagem dominante.
+2. Proposta simples: peneirar, coar e preparar alimentos.
+3. Usos demonstráveis, sem promessas não verificadas.
+4. Detalhes reais: malha, material, dimensões, pega, limpeza e armazenamento.
+5. Oferta e compra: preço total, frete, prazo, pagamento, garantia, troca e CTA quando SKU e operação estiverem confirmados.
 
-Construir uma operação de comércio digital focada em **um único produto**, com marca própria e uma landing page orientada à conversão. A referência estratégica são mecanismos de experiência comercial utilizados por grandes marketplaces — conveniência, clareza de oferta, confiança, incentivos reais e checkout simples — reinterpretados sem copiar identidade visual ou linguagem.
+**Estado comercial:** categoria definida como peneira de cozinha; modelo/SKU, fornecedor, material exato, dimensões, preço, estoque, entrega, garantia e checkout ainda precisam ser validados. A página não simula uma compra. A foto atual é ilustrativa e não representa necessariamente o item final.
 
-O produto ainda não foi escolhido. Esta primeira entrega é um protótipo institucional e comportamental: não anuncia mercadoria disponível, não inventa preço, estoque, avaliações ou condições de entrega e não recebe pagamentos.
+### Fotografia provisória
+Imagem publicada por Chris Flaten no Pexels: https://www.pexels.com/photo/strainer-against-white-background-5514786/ . A fotografia é uma referência provisória. Antes da venda, substituir por fotos próprias ou autorizadas do SKU real: vistas de escala, detalhe da malha, pega e uso. Nunca apresentar imagem ilustrativa como prova das características do produto.
 
-## Fundamento comportamental
+## 2. Lado de fora — engenharia comportamental
 
-A jornada considera antecedentes, respostas e consequências, com referência à análise do comportamento de B. F. Skinner. O projeto testa hipóteses relacionadas a atenção, compreensão da oferta, confiança, fricção e progressão até a compra.
+A interface é a ponta visível de um sistema de investigação do comportamento de consumo. A análise não aparece como texto de marketing; orienta hipóteses, observações, experimentos e decisões.
 
-Persuasão será baseada em informação verdadeira. Não serão usados escassez artificial, depoimentos falsos, contadores enganosos, custos ocultos ou consentimento manipulado.
+Modelo funcional:
+- **Antecedentes:** contexto, necessidade, tarefa, ambiente, dispositivo, origem do tráfego, mensagem e disposição visual.
+- **Respostas observáveis:** rolagem, ampliação da imagem, interação com detalhes, consulta de frete, clique no CTA, início do checkout e compra concluída.
+- **Consequências:** informação útil, redução de incerteza, conclusão da tarefa, confirmação da compra, entrega e pós-venda.
 
-## Estrutura atual
+Um clique isolado não comprova intenção de compra. Não tratar estados mentais inferidos por métricas superficiais como fatos.
 
-- `index.html`: landing page responsiva.
-- `styles.css`: identidade visual e layout.
-- `app.js`: navegação móvel e interação de FAQ.
-- `privacidade.html`: política inicial correspondente à versão sem coleta comercial ativa.
+### Reforçadores biológicos e culturais — hipóteses, não estereótipos
 
-## Publicação
+**Biológico/funcional:** reduzir esforço físico e cognitivo, economizar tempo, facilitar tarefa alimentar, oferecer previsibilidade, higiene percebida e satisfação sensorial do preparo. São hipóteses contextuais, não universais.
 
-A aplicação foi criada como site estático independente, sem dependências do React, Supabase ou do AutoDJ da XCAPE.
+**Cultural/aprendido:** organização doméstica, cuidado com alimentos, competência culinária, economia, durabilidade, praticidade, estética da cozinha, recomendações familiares e normas de limpeza. A relevância varia por segmento, repertório, renda e ocasião.
 
-O workflow do GitHub Pages deve copiar o diretório `model-skinner` para `dist/model-skinner` após o build principal da XCAPE. Isso permite servir o site em um subdiretório sem substituir o artefato principal.
+**Regra:** comunicar consequências funcionais reais e verificáveis. Nunca associar compra a vergonha, inadequação, medo, culpa ou pressão social.
 
-Para testar localmente, basta abrir `index.html` em um navegador ou servir a pasta com qualquer servidor HTTP estático.
+## 3. Cada elemento visual é uma variável experimental
 
-## Fases
+Tipografia, peso, tamanho, contraste, cor, enquadramento, fundo, ângulo, escala, distância, posição, legenda, espaçamento, ordem, ícone, movimento, CTA e microtexto devem ter hipótese explícita.
 
-1. Pesquisa de mercado e seleção de um único produto.
-2. Validação de demanda, fornecedor, custo, margem, logística e riscos regulatórios.
-3. Posicionamento, identidade e proposta de valor.
-4. Conteúdo comercial, demonstração, prova e oferta.
-5. Integração de pagamento, pedido, entrega e suporte.
-6. Revisão de privacidade, LGPD, segurança e políticas comerciais.
-7. Testes funcionais, publicação e instrumentação analítica.
-8. Experimentos controlados e otimização contínua.
+| Elemento | Pergunta | Resposta observável |
+|---|---|---|
+| Foto principal | O produto é reconhecido rapidamente? | Atenção, ampliação, permanência |
+| Ângulo/escala | Forma e tamanho ficam claros? | Consulta de dimensões e dúvidas |
+| Foto em uso | A tarefa fica mais compreensível? | Exploração da demonstração |
+| Tipografia | Hierarquia e leitura estão claras? | Leitura e compreensão |
+| Cor/contraste | A informação se destaca sem competir? | Atenção, erros, acessibilidade |
+| Composição | A peneira continua sendo o foco? | Sequência de navegação |
+| Texto | A proposta é entendida sem esforço? | Compreensão e perguntas |
+| CTA | O próximo passo está claro? | Cliques qualificados |
+| Preço/frete | O custo total está claro? | Abandono e conclusão |
+| Prova | A evidência responde a dúvidas reais? | Interação com avaliações verificadas |
 
-## Métricas futuras
+### Ficha obrigatória de experimento
+1. Identificador e versão.
+2. Elemento alterado e controle.
+3. Hipótese comportamental.
+4. Segmento e contexto.
+5. Antecedente manipulado.
+6. Resposta observável definida previamente.
+7. Consequência/informação apresentada.
+8. Métrica primária e métricas de proteção.
+9. Amostra e duração definidas antes do teste.
+10. Resultado, limitações e decisão documentados.
 
-CTR, visualizações do produto, início de checkout, compras concluídas, taxa de conversão, abandono, CAC, receita por visitante e margem de contribuição. Nenhuma métrica comportamental ou publicidade está ativa nesta versão.
+Não mudar várias variáveis ao mesmo tempo quando se pretende atribuir causalidade. Não declarar vencedor com amostra insuficiente.
 
-## Privacidade e LGPD
+## 4. Pesquisa de consumo de massa
 
-A política atual informa as limitações da demonstração. Antes da operação comercial será necessário identificar o controlador e canal de contato, mapear dados e fornecedores, definir finalidades e bases legais, prazos de retenção, direitos dos titulares, cookies e medidas de segurança. A política deverá ser atualizada conforme a implementação real e revisada juridicamente.
+Investigar tarefas e ocasiões de uso; diferenças entre peneirar secos, coar líquidos e lavar alimentos; modelos, materiais, tamanhos, formatos e faixas de preço; dúvidas sobre malha, resistência, limpeza, corrosão, armazenamento e ergonomia; substitutos; sensibilidade a preço, frete e prazo; repertórios culinários; reclamações, devoluções e falhas documentadas. Não presumir que todos os consumidores são iguais.
 
-## Princípios técnicos
+## 5. Métricas
 
-- Isolamento de pasta e responsabilidades.
-- Sem dependências compartilhadas com a rádio.
-- Configuração separada de código.
-- Simplicidade, acessibilidade e responsividade.
-- Nenhum segredo ou credencial no frontend.
-- Evolução rastreável por commits.
+**Descoberta:** origem do tráfego, CTR, visualização qualificada.  
+**Exploração:** ampliação de foto, interação com demonstração, especificações e frete.  
+**Intenção:** clique no CTA e início de checkout.  
+**Resultado:** compra, conversão, receita por visitante, CAC, margem, cancelamento, devolução e satisfação.
+
+Métricas de proteção: acessibilidade, velocidade, reclamações, erros, devoluções, custos inesperados e sinais de pressão ou confusão. Conversão maior não é vitória se a qualidade da decisão piorar.
+
+## 6. Persuasão ética
+
+Permitido: clareza, demonstração verdadeira, comparação verificável, incentivo real, transparência de custos, prova social autêntica e redução de fricção.
+
+Proibido: escassez inventada, contadores falsos, avaliações fabricadas, padrões enganosos, custos escondidos, CTA ambíguo, consentimento manipulado, urgência artificial, exploração de medo/culpa e indução compulsiva. A autonomia do visitante é critério de qualidade.
+
+## 7. Privacidade e LGPD
+
+Adotar minimização, finalidade específica, transparência, segurança e retenção limitada. Não coletar dado pessoal só porque é possível. Instrumentação deve ser documentada e configurada conforme a base legal aplicável. Antes da operação: identificar controlador, canal de contato, operadores, dados, finalidades, bases legais, retenção, direitos e medidas de segurança. A política atual corresponde ao protótipo e exige revisão antes de coleta ou venda.
+
+## 8. Arquitetura
+
+- Projeto estático e isolado em `model-skinner/`.
+- HTML, CSS e JavaScript sem dependência do backend da XCAPE.
+- Nenhuma credencial no frontend.
+- Separação de conteúdo, estilo, interação e configuração.
+- Publicação aditiva em `dist/model-skinner`.
+- Decisões e resultados registrados por versão/data.
+
+## 9. Fases
+1. Definir requisitos e público de pesquisa.
+2. Selecionar modelo/SKU e fornecedor.
+3. Validar amostra física, material, medidas, uso e limpeza.
+4. Validar custo, margem, logística, estoque e pós-venda.
+5. Produzir fotografia e demonstração do SKU.
+6. Definir preço e oferta transparente.
+7. Implementar checkout seguro e pedidos.
+8. Revisar LGPD, política comercial e acessibilidade.
+9. Instrumentar métricas mínimas e executar experimentos pré-definidos.
+10. Otimizar com base em resultados e experiência real.
 
 ## Histórico
+- **v0.2.0 — 2026-12-16:** vitrine visual da peneira; separação entre experiência visível e engenharia comportamental; documentação de hipóteses, reforçadores, experimentação, métricas e limites éticos.
+- **Próxima etapa:** validar SKU real, substituir foto ilustrativa por imagens próprias/autorizadas e só então configurar preço, oferta e checkout.
 
-- **v0.1.0 — 2026-12-16:** criação do diretório independente, landing page conceitual, interações básicas, política de privacidade inicial e integração aditiva ao artefato do GitHub Pages.
-- **Próxima versão:** pesquisa e seleção do produto; a oferta comercial permanece bloqueada até a validação.
-
-## Limite de escopo
-
-Não modificar arquivos, telas, rotas, banco de dados, configurações de áudio ou comportamento operacional da XCAPE para desenvolver este projeto. Mudanças no workflow de publicação devem ser exclusivamente aditivas e preservar o build existente da rádio.
+## Isolamento obrigatório
+Não modificar arquivos, telas, rotas, banco, áudio ou AutoDJ da XCAPE. Alterações no workflow devem ser aditivas e restritas a `dist/model-skinner`.
