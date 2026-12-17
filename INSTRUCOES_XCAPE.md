@@ -1,20 +1,18 @@
 # XCAPE — Instruções atuais
 
-A documentação operacional vigente foi consolidada no [README.md](README.md).
-
-## Estado publicado
+A arquitetura vigente é **GitHub + Ubuntu local**, sem Azure.
 
 - Site público: https://linkialex-star.github.io/xcape/
-- Studio protegido: https://linkialex-star.github.io/xcape/adm.html
-- Repositório de mídia: `public/music/`
-- Player de arquivos: reprodução local em cada navegador.
-- Playlists externas: Spotify.
-- Live: em manutenção, aguardando servidor de streaming.
+- Repositório: https://github.com/linkialex-star/xcape
+- Servidor de rádio: Ubuntu/WSL local com Docker e AzuraCast.
+- Instalador: `scripts/install-azuracast.sh`
+- Guia operacional: [docs/ATIVACAO-RADIO.md](docs/ATIVACAO-RADIO.md)
+- Arquitetura: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 
-## Importante
+## Estado conhecido
 
-Não considerar ativo nenhum servidor Listen2MyRadio, Shoutcast ou AzuraCast até que host, porta, credenciais privadas, AutoDJ e sinal sejam configurados e testados no próprio provedor. Não inserir senhas, tokens ou chaves neste repositório.
+Docker Engine foi validado no Ubuntu/WSL com `docker run hello-world`. AzuraCast, estação XCAPE, AutoDJ, stream HTTPS público e player conectado ainda precisam ser configurados e testados.
 
-GitHub Pages e GitHub Actions não são servidor de áudio contínuo. O AutoDJ da biblioteca GitHub avança arquivos apenas na sessão local do navegador. Para uma transmissão compartilhada será necessário contratar/configurar uma infraestrutura de streaming.
+GitHub Pages publica apenas o site estático. A transmissão depende do Ubuntu local permanecer ligado e conectado à internet. Para ouvintes externos, será necessário configurar encaminhamento de portas, IP público alcançável e HTTPS válido.
 
-Para publicar alterações, use o fluxo GitHub Actions documentado no README. Para upload de MP3, use o Studio e um Fine-grained PAT restrito ao repositório com Contents: Read and write.
+Não utilizar instruções Azure antigas. Não versionar senhas, tokens, API keys ou chaves privadas.
