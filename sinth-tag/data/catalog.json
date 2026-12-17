@@ -15,10 +15,14 @@
       ],
       "description": "Assistente de IA para conversar, escrever, analisar informações e apoiar diferentes tarefas.",
       "official_url": "https://chatgpt.com/",
-      "pricing_label": "Planos e recursos: consulte o site oficial.",
+      "pricing_label": "Plano gratuito com limites",
       "verification_status": "pending",
       "source_url": "https://chatgpt.com/",
-      "last_verified": null
+      "last_verified": null,
+      "access_type": "Plano gratuito com limites",
+      "platforms": [
+        "Web"
+      ]
     },
     {
       "id": "tool-0002",
@@ -33,10 +37,14 @@
       ],
       "description": "Assistente de IA voltado a conversas, escrita, análise e trabalho com documentos.",
       "official_url": "https://claude.ai/",
-      "pricing_label": "Planos e recursos: consulte o site oficial.",
+      "pricing_label": "Freemium · plano gratuito com limites",
       "verification_status": "pending",
       "source_url": "https://claude.ai/",
-      "last_verified": null
+      "last_verified": null,
+      "access_type": "Freemium · plano gratuito com limites",
+      "platforms": [
+        "Web"
+      ]
     },
     {
       "id": "tool-0003",
@@ -51,10 +59,14 @@
       ],
       "description": "Assistente de IA do Google para pesquisa, criação e tarefas digitais.",
       "official_url": "https://gemini.google.com/",
-      "pricing_label": "Planos e recursos: consulte o site oficial.",
+      "pricing_label": "Plano gratuito com limites",
       "verification_status": "pending",
       "source_url": "https://gemini.google.com/",
-      "last_verified": null
+      "last_verified": null,
+      "access_type": "Plano gratuito com limites",
+      "platforms": [
+        "Web"
+      ]
     },
     {
       "id": "tool-0004",
@@ -70,10 +82,14 @@
       ],
       "description": "Ferramenta de pesquisa e respostas assistidas por IA, com referências para consulta.",
       "official_url": "https://www.perplexity.ai/",
-      "pricing_label": "Planos e recursos: consulte o site oficial.",
+      "pricing_label": "Freemium · plano gratuito com limites",
       "verification_status": "pending",
       "source_url": "https://www.perplexity.ai/",
-      "last_verified": null
+      "last_verified": null,
+      "access_type": "Freemium · plano gratuito com limites",
+      "platforms": [
+        "Web"
+      ]
     },
     {
       "id": "tool-0005",
@@ -89,10 +105,14 @@
       ],
       "description": "Espaço de trabalho para documentos, notas, bases de dados e organização de projetos.",
       "official_url": "https://www.notion.com/",
-      "pricing_label": "Planos e recursos: consulte o site oficial.",
+      "pricing_label": "Freemium · plano gratuito com limites",
       "verification_status": "pending",
       "source_url": "https://www.notion.com/",
-      "last_verified": null
+      "last_verified": null,
+      "access_type": "Freemium · plano gratuito com limites",
+      "platforms": [
+        "Web"
+      ]
     },
     {
       "id": "tool-0006",
@@ -108,10 +128,14 @@
       ],
       "description": "Aplicativo de notas em Markdown com organização por links entre documentos.",
       "official_url": "https://obsidian.md/",
-      "pricing_label": "Licença e serviços: consulte o site oficial.",
+      "pricing_label": "Gratuito para uso individual (consulte termos)",
       "verification_status": "pending",
       "source_url": "https://obsidian.md/",
-      "last_verified": null
+      "last_verified": null,
+      "access_type": "Gratuito para uso individual (consulte termos)",
+      "platforms": [
+        "Web"
+      ]
     },
     {
       "id": "tool-0007",
@@ -126,10 +150,14 @@
       ],
       "description": "Ferramenta visual de organização de tarefas e fluxos de trabalho em quadros.",
       "official_url": "https://trello.com/",
-      "pricing_label": "Planos e recursos: consulte o site oficial.",
+      "pricing_label": "Freemium · plano gratuito com limites",
       "verification_status": "pending",
       "source_url": "https://trello.com/",
-      "last_verified": null
+      "last_verified": null,
+      "access_type": "Freemium · plano gratuito com limites",
+      "platforms": [
+        "Web"
+      ]
     },
     {
       "id": "tool-0008",
@@ -145,10 +173,14 @@
       ],
       "description": "Plataforma de criação visual para apresentações, materiais gráficos e conteúdo digital.",
       "official_url": "https://www.canva.com/",
-      "pricing_label": "Planos e recursos: consulte o site oficial.",
+      "pricing_label": "Freemium · plano gratuito com limites",
       "verification_status": "pending",
       "source_url": "https://www.canva.com/",
-      "last_verified": null
+      "last_verified": null,
+      "access_type": "Freemium · plano gratuito com limites",
+      "platforms": [
+        "Web"
+      ]
     },
     {
       "id": "tool-0009",
@@ -164,10 +196,14 @@
       ],
       "description": "Ferramenta colaborativa para design de interfaces, protótipos e sistemas visuais.",
       "official_url": "https://www.figma.com/",
-      "pricing_label": "Planos e recursos: consulte o site oficial.",
+      "pricing_label": "Freemium · plano gratuito com limites",
       "verification_status": "pending",
       "source_url": "https://www.figma.com/",
-      "last_verified": null
+      "last_verified": null,
+      "access_type": "Freemium · plano gratuito com limites",
+      "platforms": [
+        "Web"
+      ]
     },
     {
       "id": "tool-0010",
@@ -183,10 +219,14 @@
       ],
       "description": "Plataforma para hospedagem de código, controle de versão e colaboração em projetos.",
       "official_url": "https://github.com/",
-      "pricing_label": "Planos e recursos: consulte o site oficial.",
+      "pricing_label": "Gratuito para uso individual (consulte termos)",
       "verification_status": "pending",
       "source_url": "https://github.com/",
-      "last_verified": null
+      "last_verified": null,
+      "access_type": "Gratuito para uso individual (consulte termos)",
+      "platforms": [
+        "Web"
+      ]
     },
     {
       "id": "tool-0011",
@@ -201,10 +241,14 @@
       ],
       "description": "Editor de código-fonte com extensões e recursos para diferentes linguagens e fluxos de desenvolvimento.",
       "official_url": "https://code.visualstudio.com/",
-      "pricing_label": "Consulte os termos e a documentação oficial.",
+      "pricing_label": "Gratuito para uso individual (consulte termos)",
       "verification_status": "pending",
       "source_url": "https://code.visualstudio.com/",
-      "last_verified": null
+      "last_verified": null,
+      "access_type": "Gratuito para uso individual (consulte termos)",
+      "platforms": [
+        "Web"
+      ]
     },
     {
       "id": "tool-0012",
@@ -223,6 +267,268 @@
       "pricing_label": "Planos e recursos: consulte o site oficial.",
       "verification_status": "pending",
       "source_url": "https://notebooklm.google.com/",
+      "last_verified": null,
+      "access_type": "Planos e recursos: consulte o site oficial.",
+      "platforms": [
+        "Web"
+      ]
+    },
+    {
+      "id": "tool-0013",
+      "name": "Firefox",
+      "symbol": "FF",
+      "category_id": "open-source",
+      "category": "Software livre",
+      "tags": [
+        "Web",
+        "Windows",
+        "macOS",
+        "Linux",
+        "Android",
+        "iOS"
+      ],
+      "description": "Navegador web livre, com recursos de privacidade, extensões e sincronização entre dispositivos.",
+      "official_url": "https://www.mozilla.org/firefox/",
+      "pricing_label": "Gratuito · código aberto",
+      "access_type": "Gratuito · código aberto",
+      "platforms": [
+        "Web",
+        "Windows",
+        "macOS",
+        "Linux",
+        "Android",
+        "iOS"
+      ],
+      "verification_status": "curated_pending_manual_review",
+      "source_url": "https://www.mozilla.org/firefox/",
+      "last_verified": null
+    },
+    {
+      "id": "tool-0014",
+      "name": "VLC Media Player",
+      "symbol": "VLC",
+      "category_id": "open-source",
+      "category": "Software livre",
+      "tags": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Android",
+        "iOS"
+      ],
+      "description": "Reprodutor multimídia livre que executa uma ampla variedade de formatos de áudio e vídeo.",
+      "official_url": "https://www.videolan.org/vlc/",
+      "pricing_label": "Gratuito · código aberto",
+      "access_type": "Gratuito · código aberto",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Android",
+        "iOS"
+      ],
+      "verification_status": "curated_pending_manual_review",
+      "source_url": "https://www.videolan.org/vlc/",
+      "last_verified": null
+    },
+    {
+      "id": "tool-0015",
+      "name": "LibreOffice",
+      "symbol": "LO",
+      "category_id": "open-source",
+      "category": "Software livre",
+      "tags": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "description": "Suíte de escritório livre para documentos, planilhas, apresentações e mais.",
+      "official_url": "https://www.libreoffice.org/",
+      "pricing_label": "Gratuito · código aberto",
+      "access_type": "Gratuito · código aberto",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "verification_status": "curated_pending_manual_review",
+      "source_url": "https://www.libreoffice.org/",
+      "last_verified": null
+    },
+    {
+      "id": "tool-0016",
+      "name": "OBS Studio",
+      "symbol": "OBS",
+      "category_id": "open-source",
+      "category": "Software livre",
+      "tags": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "description": "Software livre para gravação de tela, captura de vídeo e transmissão ao vivo.",
+      "official_url": "https://obsproject.com/",
+      "pricing_label": "Gratuito · código aberto",
+      "access_type": "Gratuito · código aberto",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "verification_status": "curated_pending_manual_review",
+      "source_url": "https://obsproject.com/",
+      "last_verified": null
+    },
+    {
+      "id": "tool-0017",
+      "name": "Bitwarden",
+      "symbol": "BW",
+      "category_id": "open-source",
+      "category": "Software livre",
+      "tags": [
+        "Web",
+        "Windows",
+        "macOS",
+        "Linux",
+        "Android",
+        "iOS"
+      ],
+      "description": "Gerenciador de senhas com plano gratuito, sincronização entre dispositivos e código aberto.",
+      "official_url": "https://bitwarden.com/",
+      "pricing_label": "Plano gratuito · recursos premium opcionais",
+      "access_type": "Plano gratuito · recursos premium opcionais",
+      "platforms": [
+        "Web",
+        "Windows",
+        "macOS",
+        "Linux",
+        "Android",
+        "iOS"
+      ],
+      "verification_status": "curated_pending_manual_review",
+      "source_url": "https://bitwarden.com/",
+      "last_verified": null
+    },
+    {
+      "id": "tool-0018",
+      "name": "Signal",
+      "symbol": "SIG",
+      "category_id": "communication",
+      "category": "Comunicação",
+      "tags": [
+        "Android",
+        "iOS",
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "description": "Mensageiro gratuito com foco em privacidade e criptografia de ponta a ponta.",
+      "official_url": "https://signal.org/",
+      "pricing_label": "Gratuito",
+      "access_type": "Gratuito",
+      "platforms": [
+        "Android",
+        "iOS",
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "verification_status": "curated_pending_manual_review",
+      "source_url": "https://signal.org/",
+      "last_verified": null
+    },
+    {
+      "id": "tool-0019",
+      "name": "GIMP",
+      "symbol": "GIMP",
+      "category_id": "open-source",
+      "category": "Software livre",
+      "tags": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "description": "Editor de imagens livre para retoque fotográfico, composição e criação gráfica.",
+      "official_url": "https://www.gimp.org/",
+      "pricing_label": "Gratuito · código aberto",
+      "access_type": "Gratuito · código aberto",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "verification_status": "curated_pending_manual_review",
+      "source_url": "https://www.gimp.org/",
+      "last_verified": null
+    },
+    {
+      "id": "tool-0020",
+      "name": "Audacity",
+      "symbol": "AUD",
+      "category_id": "open-source",
+      "category": "Software livre",
+      "tags": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "description": "Editor de áudio livre para gravação, edição e tratamento de som.",
+      "official_url": "https://www.audacityteam.org/",
+      "pricing_label": "Gratuito · código aberto",
+      "access_type": "Gratuito · código aberto",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "verification_status": "curated_pending_manual_review",
+      "source_url": "https://www.audacityteam.org/",
+      "last_verified": null
+    },
+    {
+      "id": "tool-0021",
+      "name": "7-Zip",
+      "symbol": "7Z",
+      "category_id": "open-source",
+      "category": "Software livre",
+      "tags": [
+        "Windows",
+        "Linux"
+      ],
+      "description": "Compactador de arquivos livre com suporte a formatos populares e alta taxa de compressão.",
+      "official_url": "https://www.7-zip.org/",
+      "pricing_label": "Gratuito · código aberto",
+      "access_type": "Gratuito · código aberto",
+      "platforms": [
+        "Windows",
+        "Linux"
+      ],
+      "verification_status": "curated_pending_manual_review",
+      "source_url": "https://www.7-zip.org/",
+      "last_verified": null
+    },
+    {
+      "id": "tool-0022",
+      "name": "Inkscape",
+      "symbol": "INK",
+      "category_id": "open-source",
+      "category": "Software livre",
+      "tags": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "description": "Editor vetorial livre para ilustração, diagramas, ícones e gráficos escaláveis.",
+      "official_url": "https://inkscape.org/",
+      "pricing_label": "Gratuito · código aberto",
+      "access_type": "Gratuito · código aberto",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "verification_status": "curated_pending_manual_review",
+      "source_url": "https://inkscape.org/",
       "last_verified": null
     }
   ]
