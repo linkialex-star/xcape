@@ -44,6 +44,10 @@ jobs:
         run: |
           mkdir -p dist/model-skinner
           cp -R model-skinner/. dist/model-skinner/
+      - name: Include isolated Sinth Tag catalog
+        run: |
+          mkdir -p dist/sinth-tag
+          cp -R sinth-tag/. dist/sinth-tag/
       - name: Validate radio assets
         run: |
           node --check public/radio.js
