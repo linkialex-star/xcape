@@ -765,3 +765,11 @@ As alterações foram enviadas para a branch principal. O deploy público depend
 - `src/main.tsx` recebeu uma `AppErrorBoundary` para capturar falhas de renderização e mostrar diagnóstico técnico em uma tela XCAPE escura, com opção de recarregar. Também há uma mensagem explícita se o elemento `#root` não existir.
 - Os rankings Spotify permanecem incorporados em iframes oficiais. Falhas de carregamento desses embeds não devem derrubar a aplicação React.
 - Próxima validação obrigatória: abrir `https://linkialex-star.github.io/xcape/` em navegador desktop e celular, verificar console e confirmar que os embeds Spotify carregam. O build/deploy verde, isoladamente, não comprova que o navegador do visitante esteja sem erros.
+
+
+## Correção adicional — tela branca / GitHub Pages
+
+- Diagnóstico confirmado por execução: em cada push estavam sendo disparados tanto o workflow do projeto `XCAPE — build and deploy GitHub Pages` (Vite) quanto o workflow dinâmico `pages build and deployment` (Jekyll / publicação pela origem em branch). São dois mecanismos diferentes tentando publicar o mesmo site. O workflow dinâmico publica os arquivos-fonte da raiz; nesse cenário, o `index.html` aponta para `/src/main.tsx`, que é TypeScript/JSX e não é executável diretamente pelo navegador. Isso explica a página vazia quando a publicação Jekyll vence a disputa.
+- `index.html` agora contém uma tela inicial HTML/CSS independente do React. Se a publicação de branch servir o código-fonte e o módulo TSX não carregar, o visitante ainda verá a página de contingência XCAPE, com links dos rankings e compartilhamento; no deploy correto do Vite, o React substitui essa contingência pela aplicação completa.
+- **Ação necessária nas configurações do repositório:** Settings → Pages → Build and deployment → Source → selecionar **GitHub Actions** (em vez de Deploy from a branch). Isso desativa o deploy Jekyll concorrente e deixa somente `.github/workflows/pages.yml` responsável pela publicação compilada.
+- A compilação e o deploy Vite do commit anterior foram concluídos com sucesso; o acesso HTTP externo não pôde ser validado deste ambiente. Após alterar a fonte do Pages, aguardar o workflow `XCAPE — build and deploy GitHub Pages` e validar no navegador.
