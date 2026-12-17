@@ -713,3 +713,21 @@ Em seguida, abrir o endereço indicado pelo instalador no navegador e concluir o
 **Estado operacional mais recente:** Docker/Compose — confirmado; AzuraCast instalado e containers iniciados — confirmado; saúde dos containers — pendente de `docker compose ps`; estação/playlist/AutoDJ — pendentes; stream público e player XCAPE — pendentes; transmissão contínua — não homologada.
 
 Este registro supersede a nota anterior que descrevia a instalação efetiva do AzuraCast como pendente.
+
+
+### Verificação dos containers após instalação — 16/12/2026
+
+Comando executado em `/var/azuracast`:
+```bash
+sudo docker compose ps --format "table {{.Name}}\t{{.Status}}"
+```
+
+Saída confirmada:
+- `azuracast` — `Up 2 minutes`.
+- `azuracast_updater` — `Up 2 minutes (healthy)`.
+
+**Diagnóstico:** ambos os containers estão em execução. O updater reporta healthcheck saudável; o container principal aparece como `Up`, sem indicação `(healthy)` nesta saída, portanto não declarar ainda o healthcheck do serviço principal como aprovado.
+
+**Próximo passo operacional:** acessar o painel no endereço informado pelo instalador e concluir a configuração inicial. Criar a estação XCAPE, configurar AutoDJ e playlist POP. Depois testar o stream e sua acessibilidade externa. Não inserir credenciais no README.
+
+**Estado:** AzuraCast instalado; containers em execução; updater saudável; painel/estação/AutoDJ/stream ainda aguardam configuração e testes.
