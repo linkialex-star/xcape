@@ -1,3 +1,5 @@
+> **ARQUIVO HISTÓRICO — NÃO EXECUTAR.** Em 16/12/2026, a arquitetura vigente do XCAPE foi alterada para GitHub + Ubuntu local. Azure e VM em nuvem foram removidos do escopo. Consulte [ATIVACAO-RADIO.md](ATIVACAO-RADIO.md) e [ARCHITECTURE.md](ARCHITECTURE.md) para as instruções atuais.
+
 # XCAPE — ativação do servidor Azure e AzuraCast
 
 **Estado em 16/12/2026:** o usuário informou que iniciou a implantação de uma VM Ubuntu 24.04 LTS em Brazil South. O grupo de recursos informado na tela é `Xperia`, a VM aparece como `xcape` e o IP público como `xcape-ip`. A conclusão da implantação, o IP atribuído e o tamanho final ainda precisam ser confirmados no portal.
