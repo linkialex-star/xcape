@@ -2,12 +2,12 @@
 
 **Um produto. Uma marca. Uma experiência de compra mensurável.**
 
-O ONE PRODUCT é um projeto independente dentro do repositório XCAPE. Sua implementação está isolada na pasta `/one-product` e não substitui nem altera os arquivos, a interface ou as funcionalidades da rádio XCAPE.
+O ONE PRODUCT é um projeto independente dentro do repositório XCAPE. Sua implementação está isolada na pasta `/model-skinner` e não substitui nem altera os arquivos, a interface ou as funcionalidades da rádio XCAPE.
 
 ## Acesso
 
-- Site: `/xcape/one-product/` quando publicado no GitHub Pages.
-- Política de Privacidade: `/xcape/one-product/privacidade.html`.
+- Site: `/xcape/model-skinner/` quando publicado no GitHub Pages.
+- Política de Privacidade: `/xcape/model-skinner/privacidade.html`.
 - Página inicial: `index.html`.
 
 ## Objetivo
@@ -33,7 +33,7 @@ Persuasão será baseada em informação verdadeira. Não serão usados escassez
 
 A aplicação foi criada como site estático independente, sem dependências do React, Supabase ou do AutoDJ da XCAPE.
 
-O workflow do GitHub Pages deve copiar o diretório `one-product` para `dist/one-product` após o build principal da XCAPE. Isso permite servir o site em um subdiretório sem substituir o artefato principal.
+O workflow do GitHub Pages deve copiar o diretório `model-skinner` para `dist/model-skinner` após o build principal da XCAPE. Isso permite servir o site em um subdiretório sem substituir o artefato principal.
 
 Para testar localmente, basta abrir `index.html` em um navegador ou servir a pasta com qualquer servidor HTTP estático.
 
