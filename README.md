@@ -731,3 +731,28 @@ Saída confirmada:
 **Próximo passo operacional:** acessar o painel no endereço informado pelo instalador e concluir a configuração inicial. Criar a estação XCAPE, configurar AutoDJ e playlist POP. Depois testar o stream e sua acessibilidade externa. Não inserir credenciais no README.
 
 **Estado:** AzuraCast instalado; containers em execução; updater saudável; painel/estação/AutoDJ/stream ainda aguardam configuração e testes.
+
+## Rankings Spotify e compartilhamento — 16/12/2026
+
+### Experiência pública
+
+A seção Top 10 em destaque foi substituída por duas vitrines de rankings Spotify incorporados ao site:
+
+- Top 50 Brasil — playlist oficial 37i9dQZEVXbMMy2roB9myp.
+- Top 50 Global — playlist oficial 37i9dQZEVXbMDoHDwVN2tF.
+- Players oficiais incorporados, com faixas, artistas e capas/arte dos lançamentos conforme disponibilização do Spotify.
+- Ações para abrir cada ranking no Spotify e compartilhar o link pela função nativa do dispositivo; quando indisponível, o site tenta copiar o link.
+- Estética pop/urban com tratamento visual próprio, responsivo e separado do player principal XCAPE.
+
+### Limites da integração
+
+O player oficial do Spotify controla a disponibilidade das prévias e das imagens de capa. Esta versão apresenta a arte dos lançamentos dentro do player; não consulta a API autenticada do Spotify nem garante retratos individuais de perfil de cada artista. Não há scraping ou credenciais Spotify no frontend.
+
+### Arquivos alterados
+
+- src/App.tsx — embeds dos rankings e ações de compartilhamento.
+- src/styles.css — identidade visual da área de charts.
+
+### Publicação e validação
+
+As alterações foram enviadas para a branch principal. O deploy público depende da conclusão bem-sucedida do workflow GitHub Pages; verificar o resultado da execução antes de considerar a publicação homologada. O funcionamento do stream local em http://localhost/listen/xcape/radio.mp3 não significa que o áudio já esteja acessível publicamente.
