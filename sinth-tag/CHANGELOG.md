@@ -1,0 +1,58 @@
+# CHANGELOG — SINTH TAG
+
+Este arquivo registra as alterações relevantes do projeto. As entradas mais recentes aparecem primeiro.
+
+## [0.2.0] — 2026-12-16
+
+### Adicionado
+- Página pública `index.html` com identidade visual editorial responsiva.
+- Pesquisa textual no navegador, filtros por categoria e ordenação.
+- Catálogo JSON inicial com 12 ferramentas digitais em cinco categorias.
+- Página `privacy.html` com Política de Privacidade e escopo público.
+- Workflow GitHub Actions para validar arquivos JSON e publicar no GitHub Pages.
+- Documentação de arquitetura, estrutura de dados e roadmap.
+
+### Privacidade e segurança
+- Removidas fontes externas do Google Fonts; tipografia usa fontes do sistema.
+- Sem formulários, contas, cookies próprios, analytics ou envio de termos de pesquisa a serviços de IA nesta versão.
+- Links externos abrem com `noopener noreferrer`.
+- Dados do catálogo são apresentados como pendentes de revisão, sem alegar verificação não realizada.
+
+### Estado
+- Código e documentação gravados na branch `main`.
+- Publicação efetiva ainda depende da configuração/validação do GitHub Pages.
+- Identificação civil do controlador e canal privado de privacidade precisam ser formalizados antes de ampliar o tratamento de dados pessoais.
+
+## [0.1.0] — 2026-12-16
+
+### Planejamento
+- Definição do Sinth Tag como catálogo público de ferramentas digitais.
+- Criação do organograma funcional.
+- Definição do fluxo operacional.
+- Planejamento da arquitetura baseada em GitHub, GitHub Pages, HTML, CSS, JavaScript e JSON.
+- Definição das sete fases de desenvolvimento.
+- Inclusão de diretrizes de segurança e validação de informações.
+
+---
+
+## Modelo para próximas atualizações
+
+### [X.Y.Z] — AAAA-MM-DD
+
+#### Adicionado
+- 
+
+#### Alterado
+- 
+
+#### Corrigido
+- 
+
+#### Segurança e privacidade
+- 
+
+#### Testes realizados
+- 
+
+#### Pendências
+- 

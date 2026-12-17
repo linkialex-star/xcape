@@ -1,0 +1,27 @@
+[
+  {
+    "id": "ai",
+    "name": "Inteligência artificial",
+    "description": "Assistentes, pesquisa e ferramentas com IA."
+  },
+  {
+    "id": "productivity",
+    "name": "Produtividade",
+    "description": "Organização, notas e gestão do trabalho."
+  },
+  {
+    "id": "design",
+    "name": "Design e criação",
+    "description": "Design visual, prototipagem e criação."
+  },
+  {
+    "id": "development",
+    "name": "Desenvolvimento",
+    "description": "Código, colaboração e ferramentas para desenvolvedores."
+  },
+  {
+    "id": "research",
+    "name": "Pesquisa e conhecimento",
+    "description": "Pesquisa, leitura e organização de conhecimento."
+  }
+]

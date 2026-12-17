@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111116">
+  <meta name="description" content="Sinth Tag — repositório público e inteligente de ferramentas digitais úteis. Pesquise, descubra e compare softwares, aplicativos e ferramentas de IA.">
+  <title>Sinth Tag — Ferramentas úteis, encontradas.</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Sinth Tag, página inicial">
+      <span class="brand-mark">S<span>/</span>T</span>
+      <span class="brand-name">SINTH <b>TAG</b></span>
+    </a>
+    <nav class="nav" aria-label="Navegação principal">
+      <a href="#explorar">Explorar</a>
+      <a href="#sobre">Sobre o projeto</a>
+      <a href="privacy.html">Privacidade</a>
+      <a class="github-link" href="https://github.com/linkialex-star/sinth-tag-" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="hero-grid"></div>
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="pulse"></span> UM REPOSITÓRIO PÚBLICO DE DESCOBERTA DIGITAL</p>
+        <h1>Encontre a ferramenta<br><em>certa para fazer.</em></h1>
+        <p class="hero-description">Um catálogo independente de softwares, aplicativos e inteligência artificial. Menos ruído. Mais utilidade.</p>
+        <a class="hero-cta" href="#explorar">Explorar o catálogo <span>↓</span></a>
+      </div>
+      <div class="hero-aside" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="orbit-core">ST<span>✳</span></div>
+        <div class="orbit-label label-a">DISCOVER</div>
+        <div class="orbit-label label-b">COMPARE</div>
+        <div class="orbit-label label-c">USEFUL</div>
+      </div>
+      <div class="hero-index"><span>01</span> / DIRECTORY</div>
+    </section>
+
+    <section class="catalog-section" id="explorar">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow dark-eyebrow">DIRECTORY / 001</p>
+          <h2>Explore ferramentas<span class="accent-dot">.</span></h2>
+          <p class="section-intro">Pesquise por nome, finalidade ou categoria. Cada ficha aponta para a fonte oficial.</p>
+        </div>
+        <div class="catalog-count"><strong id="result-count">—</strong><span>ITENS NO CATÁLOGO</span></div>
+      </div>
+
+      <div class="search-panel">
+        <label class="search-box">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <span class="sr-only">Pesquisar ferramentas</span>
+          <input id="search-input" type="search" placeholder="O que você precisa encontrar?" autocomplete="off">
+          <kbd>/</kbd>
+        </label>
+        <div class="filter-row">
+          <div class="category-filters" id="category-filters" aria-label="Filtrar por categoria">
+            <button class="filter-chip active" data-category="all" aria-pressed="true">Todas</button>
+          </div>
+          <label class="sort-control">Ordenar
+            <select id="sort-select" aria-label="Ordenar resultados">
+              <option value="featured">Relevância</option>
+              <option value="az">Nome A–Z</option>
+              <option value="za">Nome Z–A</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div id="catalog-grid" class="catalog-grid" aria-live="polite">
+        <div class="loading-state">Carregando catálogo<span>...</span></div>
+      </div>
+      <div id="empty-state" class="empty-state" hidden>
+        <span class="empty-symbol">∅</span>
+        <h3>Nenhuma ferramenta encontrada.</h3>
+        <p>Tente outro termo ou remova os filtros.</p>
+        <button id="clear-filters" class="text-button">Limpar pesquisa e filtros ↗</button>
+      </div>
+      <p class="catalog-note">Informações podem mudar. Consulte sempre o site oficial antes de tomar decisões.</p>
+    </section>
+
+    <section class="manifesto" id="sobre">
+      <div class="manifesto-number">ST—001</div>
+      <div class="manifesto-content">
+        <p class="eyebrow">A IDEIA POR TRÁS DO CATÁLOGO</p>
+        <h2>Tecnologia útil.<br><em>Escolhas mais claras.</em></h2>
+        <p>O Sinth Tag organiza ferramentas digitais para tornar a descoberta mais simples. A curadoria prioriza fontes oficiais, descrições objetivas e informações verificáveis. A inteligência artificial pode apoiar a pesquisa, mas não substitui a conferência das fontes.</p>
+        <div class="principles">
+          <div><span>01</span><b>Pesquisa pública</b><small>Sem cadastro ou conta de visitante.</small></div>
+          <div><span>02</span><b>Fontes rastreáveis</b><small>Links oficiais e revisão editorial.</small></div>
+          <div><span>03</span><b>Privacidade por padrão</b><small>Sem rastreadores próprios nesta versão.</small></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="brand footer-brand" href="./"><span class="brand-mark">S<span>/</span>T</span><span class="brand-name">SINTH <b>TAG</b></span></a>
+    <p>Find the right digital tool.</p>
+    <div class="footer-links">
+      <a href="privacy.html">Política de Privacidade</a>
+      <a href="https://github.com/linkialex-star/sinth-tag-" target="_blank" rel="noopener noreferrer">Código-fonte ↗</a>
+    </div>
+    <small>© <span id="year"></span> Sinth Tag. Catálogo independente.</small>
+  </footer>
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>

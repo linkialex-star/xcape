@@ -1,0 +1,229 @@
+{
+  "schema_version": "1.0",
+  "items": [
+    {
+      "id": "tool-0001",
+      "name": "ChatGPT",
+      "symbol": "GPT",
+      "category_id": "ai",
+      "category": "Inteligência artificial",
+      "tags": [
+        "assistente",
+        "texto",
+        "IA",
+        "produtividade"
+      ],
+      "description": "Assistente de IA para conversar, escrever, analisar informações e apoiar diferentes tarefas.",
+      "official_url": "https://chatgpt.com/",
+      "pricing_label": "Planos e recursos: consulte o site oficial.",
+      "verification_status": "pending",
+      "source_url": "https://chatgpt.com/",
+      "last_verified": null
+    },
+    {
+      "id": "tool-0002",
+      "name": "Claude",
+      "symbol": "CL",
+      "category_id": "ai",
+      "category": "Inteligência artificial",
+      "tags": [
+        "assistente",
+        "texto",
+        "IA"
+      ],
+      "description": "Assistente de IA voltado a conversas, escrita, análise e trabalho com documentos.",
+      "official_url": "https://claude.ai/",
+      "pricing_label": "Planos e recursos: consulte o site oficial.",
+      "verification_status": "pending",
+      "source_url": "https://claude.ai/",
+      "last_verified": null
+    },
+    {
+      "id": "tool-0003",
+      "name": "Google Gemini",
+      "symbol": "G",
+      "category_id": "ai",
+      "category": "Inteligência artificial",
+      "tags": [
+        "assistente",
+        "Google",
+        "IA"
+      ],
+      "description": "Assistente de IA do Google para pesquisa, criação e tarefas digitais.",
+      "official_url": "https://gemini.google.com/",
+      "pricing_label": "Planos e recursos: consulte o site oficial.",
+      "verification_status": "pending",
+      "source_url": "https://gemini.google.com/",
+      "last_verified": null
+    },
+    {
+      "id": "tool-0004",
+      "name": "Perplexity",
+      "symbol": "P",
+      "category_id": "ai",
+      "category": "Inteligência artificial",
+      "tags": [
+        "pesquisa",
+        "busca",
+        "IA",
+        "fontes"
+      ],
+      "description": "Ferramenta de pesquisa e respostas assistidas por IA, com referências para consulta.",
+      "official_url": "https://www.perplexity.ai/",
+      "pricing_label": "Planos e recursos: consulte o site oficial.",
+      "verification_status": "pending",
+      "source_url": "https://www.perplexity.ai/",
+      "last_verified": null
+    },
+    {
+      "id": "tool-0005",
+      "name": "Notion",
+      "symbol": "N",
+      "category_id": "productivity",
+      "category": "Produtividade",
+      "tags": [
+        "notas",
+        "documentos",
+        "projetos",
+        "organização"
+      ],
+      "description": "Espaço de trabalho para documentos, notas, bases de dados e organização de projetos.",
+      "official_url": "https://www.notion.com/",
+      "pricing_label": "Planos e recursos: consulte o site oficial.",
+      "verification_status": "pending",
+      "source_url": "https://www.notion.com/",
+      "last_verified": null
+    },
+    {
+      "id": "tool-0006",
+      "name": "Obsidian",
+      "symbol": "O",
+      "category_id": "productivity",
+      "category": "Produtividade",
+      "tags": [
+        "notas",
+        "conhecimento",
+        "markdown",
+        "local"
+      ],
+      "description": "Aplicativo de notas em Markdown com organização por links entre documentos.",
+      "official_url": "https://obsidian.md/",
+      "pricing_label": "Licença e serviços: consulte o site oficial.",
+      "verification_status": "pending",
+      "source_url": "https://obsidian.md/",
+      "last_verified": null
+    },
+    {
+      "id": "tool-0007",
+      "name": "Trello",
+      "symbol": "T",
+      "category_id": "productivity",
+      "category": "Produtividade",
+      "tags": [
+        "tarefas",
+        "kanban",
+        "projetos"
+      ],
+      "description": "Ferramenta visual de organização de tarefas e fluxos de trabalho em quadros.",
+      "official_url": "https://trello.com/",
+      "pricing_label": "Planos e recursos: consulte o site oficial.",
+      "verification_status": "pending",
+      "source_url": "https://trello.com/",
+      "last_verified": null
+    },
+    {
+      "id": "tool-0008",
+      "name": "Canva",
+      "symbol": "C",
+      "category_id": "design",
+      "category": "Design e criação",
+      "tags": [
+        "design",
+        "apresentações",
+        "imagem",
+        "conteúdo"
+      ],
+      "description": "Plataforma de criação visual para apresentações, materiais gráficos e conteúdo digital.",
+      "official_url": "https://www.canva.com/",
+      "pricing_label": "Planos e recursos: consulte o site oficial.",
+      "verification_status": "pending",
+      "source_url": "https://www.canva.com/",
+      "last_verified": null
+    },
+    {
+      "id": "tool-0009",
+      "name": "Figma",
+      "symbol": "F",
+      "category_id": "design",
+      "category": "Design e criação",
+      "tags": [
+        "interface",
+        "prototipagem",
+        "design",
+        "colaboração"
+      ],
+      "description": "Ferramenta colaborativa para design de interfaces, protótipos e sistemas visuais.",
+      "official_url": "https://www.figma.com/",
+      "pricing_label": "Planos e recursos: consulte o site oficial.",
+      "verification_status": "pending",
+      "source_url": "https://www.figma.com/",
+      "last_verified": null
+    },
+    {
+      "id": "tool-0010",
+      "name": "GitHub",
+      "symbol": "GH",
+      "category_id": "development",
+      "category": "Desenvolvimento",
+      "tags": [
+        "código",
+        "git",
+        "repositório",
+        "colaboração"
+      ],
+      "description": "Plataforma para hospedagem de código, controle de versão e colaboração em projetos.",
+      "official_url": "https://github.com/",
+      "pricing_label": "Planos e recursos: consulte o site oficial.",
+      "verification_status": "pending",
+      "source_url": "https://github.com/",
+      "last_verified": null
+    },
+    {
+      "id": "tool-0011",
+      "name": "Visual Studio Code",
+      "symbol": "VS",
+      "category_id": "development",
+      "category": "Desenvolvimento",
+      "tags": [
+        "editor",
+        "código",
+        "programação"
+      ],
+      "description": "Editor de código-fonte com extensões e recursos para diferentes linguagens e fluxos de desenvolvimento.",
+      "official_url": "https://code.visualstudio.com/",
+      "pricing_label": "Consulte os termos e a documentação oficial.",
+      "verification_status": "pending",
+      "source_url": "https://code.visualstudio.com/",
+      "last_verified": null
+    },
+    {
+      "id": "tool-0012",
+      "name": "NotebookLM",
+      "symbol": "NL",
+      "category_id": "research",
+      "category": "Pesquisa e conhecimento",
+      "tags": [
+        "pesquisa",
+        "documentos",
+        "estudo",
+        "IA"
+      ],
+      "description": "Ferramenta do Google para explorar e organizar informações a partir de fontes fornecidas pelo usuário.",
+      "official_url": "https://notebooklm.google.com/",
+      "pricing_label": "Planos e recursos: consulte o site oficial.",
+      "verification_status": "pending",
+      "source_url": "https://notebooklm.google.com/",
+      "last_verified": null
+    }
+  ]
+}

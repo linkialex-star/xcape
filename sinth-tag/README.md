@@ -1,0 +1,241 @@
+# SINTH TAG
+### Intelligent Digital Discovery
+
+**Versão:** 0.2.0  
+**Status:** Primeira versão estática implementada; publicação aguardando validação do GitHub Pages  
+**Nicho:** Ferramentas digitais, softwares, aplicativos e plataformas de IA  
+**Infraestrutura inicial:** GitHub Pages e arquivos JSON  
+**Inteligência artificial:** ChatGPT como apoio de pesquisa, curadoria e classificação
+
+---
+
+## 1. Apresentação
+
+O **Sinth Tag** é um repositório público, elegante e inteligente de ferramentas úteis. Organiza softwares, aplicativos, plataformas de inteligência artificial, serviços online e recursos digitais para ajudar qualquer pessoa a descobrir soluções para necessidades reais.
+
+O Sinth Tag é um catálogo de pesquisa pública: não exige cadastro, não oferece contas privadas e não mantém painel privado de usuários. A administração do conteúdo é feita por meio do próprio repositório GitHub e de processos de publicação controlados pelos mantenedores.
+
+## 2. Objetivos
+
+- Reunir ferramentas digitais úteis em um catálogo pesquisável.
+- Facilitar descoberta, comparação e acesso às fontes oficiais.
+- Apresentar informações claras sobre finalidade, recursos, plataformas e modelo de preço.
+- Identificar fontes e datas de verificação dos registros.
+- Utilizar IA como apoio à pesquisa e curadoria, com revisão e validação das informações.
+- Manter uma arquitetura simples, modular, acessível e de baixo custo.
+- Preparar o projeto para expansões sem comprometer sua independência.
+
+## 3. Princípios editoriais
+
+1. **Utilidade antes de quantidade:** priorizar ferramentas que resolvam problemas identificáveis.
+2. **Fontes verificáveis:** preferir páginas oficiais e documentação primária.
+3. **Transparência:** indicar quando uma informação não foi confirmada ou pode mudar.
+4. **Neutralidade:** não tratar conteúdo patrocinado como recomendação editorial independente.
+5. **Privacidade:** não exigir contas, perfis ou dados pessoais para pesquisar o catálogo.
+6. **Acessibilidade:** interface responsiva, navegação por teclado e linguagem objetiva.
+7. **Manutenção:** registrar alterações e datas de revisão.
+
+## 4. Organograma funcional
+
+```text
+SINTH TAG — PLATAFORMA PÚBLICA
+│
+├── 01. EXPERIÊNCIA PÚBLICA
+│   ├── Página inicial
+│   ├── Pesquisa e filtros
+│   ├── Categorias e tags
+│   └── Fichas das ferramentas
+│
+├── 02. CATÁLOGO E DADOS
+│   ├── Registro de ferramentas
+│   ├── Categorias e taxonomia
+│   ├── Fontes e datas de verificação
+│   └── Validação de estrutura
+│
+├── 03. PESQUISA E CURADORIA
+│   ├── Descoberta de ferramentas
+│   ├── Consulta de fontes oficiais
+│   ├── Classificação assistida por IA
+│   └── Revisão editorial
+│
+├── 04. PUBLICAÇÃO E QUALIDADE
+│   ├── Versionamento Git
+│   ├── Verificação de links
+│   ├── Testes de interface
+│   └── Histórico de atualizações
+│
+└── 05. GOVERNANÇA
+    ├── Documentação
+    ├── Política de Privacidade
+    ├── Conformidade LGPD
+    └── Planejamento de evolução
+```
+
+## 5. Fluxo operacional
+
+1. Identificar ferramenta relevante.
+2. Consultar site oficial e documentação pública.
+3. Coletar apenas informações necessárias à descrição do catálogo.
+4. Organizar e classificar o registro, com apoio de IA quando útil.
+5. Conferir links, fontes, afirmações e possíveis duplicidades.
+6. Registrar data e estado da verificação.
+7. Publicar a alteração por commit no GitHub.
+8. Monitorar erros, links indisponíveis e informações desatualizadas.
+
+A IA é uma ferramenta auxiliar. Não deve inventar preços, funcionalidades, avaliações, disponibilidade ou condições comerciais. Dados mutáveis devem ser apresentados com fonte e data de consulta.
+
+## 6. Arquitetura técnica
+
+### Front-end
+- HTML5 semântico.
+- CSS responsivo, sem dependência obrigatória de framework.
+- JavaScript moderno, com módulos pequenos e funções separadas.
+
+### Conteúdo e dados
+- Arquivos JSON versionados no repositório.
+- Identificadores estáveis para cada ferramenta.
+- Categorias e tags mantidas separadamente.
+- Campos de fonte, estado de verificação e data de revisão.
+
+### Hospedagem e publicação
+- GitHub como repositório e histórico de versões.
+- GitHub Pages como hospedagem estática, após habilitação nas configurações do repositório.
+- GitHub Actions pode automatizar validações e publicação, conforme permissões e configuração do Pages.
+
+### Inteligência artificial
+- ChatGPT pode apoiar pesquisa, síntese, classificação, normalização e revisão.
+- A operação pública do catálogo não depende de uma chamada de IA por visitante.
+- Uma integração automatizada via API poderá ser avaliada futuramente; ela não é requisito da primeira versão e pode gerar custos.
+
+### Limites da arquitetura estática
+GitHub Pages entrega arquivos estáticos. Não é banco de dados transacional nem servidor privado. Autenticação, processamento de pagamentos, segredos, formulários com dados pessoais ou rotinas server-side exigiriam serviços complementares e avaliação própria de segurança e privacidade. Não fazem parte do escopo atual.
+
+## 7. Estrutura planejada de diretórios
+
+```text
+sinth-tag-/
+├── README.md
+├── index.html
+├── privacy.html
+├── CHANGELOG.md
+├── assets/
+│   ├── css/styles.css
+│   ├── js/app.js
+│   └── images/
+├── data/
+│   ├── catalog.json
+│   ├── categories.json
+│   └── tags.json
+├── docs/
+│   ├── ARCHITECTURE.md
+│   ├── DATA_STRUCTURE.md
+│   └── ROADMAP.md
+└── .github/workflows/
+    └── pages.yml
+```
+
+A estrutura será ampliada conforme as funcionalidades forem implementadas. Não criar pastas vazias sem necessidade.
+
+## 8. Modelo de dados
+
+Cada item do catálogo deverá conter, quando aplicável:
+
+- `id`: identificador estável.
+- `name`: nome da ferramenta.
+- `category`: categoria principal.
+- `tags`: termos de descoberta.
+- `description`: descrição editorial objetiva.
+- `official_url`: endereço oficial.
+- `pricing_model`: gratuito, freemium, teste, pago ou não confirmado.
+- `platforms`: plataformas compatíveis confirmadas.
+- `features`: funcionalidades verificadas.
+- `pros` e `limitations`: vantagens e limitações documentadas.
+- `source_url`: fonte primária usada na revisão.
+- `verification_status`: estado da verificação.
+- `last_verified`: data da última conferência (AAAA-MM-DD).
+
+Exemplo ilustrativo:
+
+```json
+{
+  "id": "tool-0001",
+  "name": "Nome da ferramenta",
+  "category": "Inteligência Artificial",
+  "tags": ["IA", "Produtividade"],
+  "description": "Descrição objetiva e verificável.",
+  "official_url": "https://example.com",
+  "pricing_model": "Não confirmado",
+  "platforms": ["Web"],
+  "features": [],
+  "pros": [],
+  "limitations": [],
+  "source_url": "https://example.com",
+  "verification_status": "pending",
+  "last_verified": null
+}
+```
+
+## 9. Etapas do projeto
+
+### Fase 1 — Fundação
+- [x] Confirmar repositório público.
+- [x] Criar documentação inicial.
+- [x] Definir escopo de pesquisa pública.
+- [x] Definir princípios editoriais e de privacidade.
+
+### Fase 2 — Primeira experiência pública
+- [x] Criar página inicial funcional.
+- [x] Criar pesquisa, categorias e filtros.
+- [x] Criar fichas de ferramentas.
+- [x] Criar página de Política de Privacidade.
+- [ ] Confirmar primeiro deploy no GitHub Pages (workflow incluído; habilitação/configuração ainda precisa ser confirmada).
+
+### Fase 3 — Catálogo e qualidade
+- [ ] Revisar manualmente cada registro e marcar estado de verificação.
+- [ ] Validar estrutura JSON automaticamente.
+- [ ] Adicionar verificação periódica de links.
+- [ ] Melhorar comparação e acessibilidade.
+
+### Fase 4 — Curadoria assistida
+- [ ] Definir fluxo de pesquisa e revisão assistida por IA.
+- [ ] Criar padrões de qualidade editorial.
+- [ ] Avaliar automações sem expor credenciais.
+
+### Fase 5 — Evolução
+- [ ] Avaliar métricas agregadas com privacidade por padrão.
+- [ ] Estudar integrações externas necessárias.
+- [ ] Avaliar monetização somente após validar utilidade e audiência.
+
+## 10. Privacidade e LGPD
+
+O Sinth Tag é concebido como catálogo público de consulta, sem cadastro de visitantes, contas pessoais, área de membros ou painel privado de usuários.
+
+A Política de Privacidade está publicada em [`privacy.html`](privacy.html). Ela descreve o escopo atual, os limites do GitHub Pages e os cuidados aplicáveis a links externos.
+
+Antes de adicionar analytics, publicidade, formulários, cookies não essenciais, APIs de terceiros ou recursos que tratem dados pessoais, será necessária nova avaliação de finalidade, base legal, transparência, minimização, retenção, segurança e direitos dos titulares. A política deverá ser atualizada antes da ativação dessas funcionalidades.
+
+## 11. Critérios de qualidade da primeira versão
+
+- Página pública carrega sem autenticação.
+- Pesquisa e filtros funcionam no navegador.
+- Conteúdo vem de dados estruturados e não de textos duplicados no código.
+- Links externos são identificados e abrem com proteção adequada.
+- Layout funciona em dispositivos móveis e desktop.
+- Navegação básica é acessível por teclado.
+- Política de Privacidade está acessível no rodapé.
+- Não há credenciais, senhas ou dados privados no repositório.
+- Alterações relevantes são documentadas no CHANGELOG.
+
+## 12. Estado da implementação
+
+A primeira interface pública já inclui pesquisa textual, filtros por categoria, ordenação, fichas resumidas e links oficiais. O catálogo inicial contém registros demonstrativos com estado editorial `pending`; eles ainda precisam de conferência manual antes de serem marcados como verificados. A Política de Privacidade está disponível em `privacy.html`. O workflow de GitHub Pages foi adicionado, mas a publicação efetiva ainda precisa ser confirmada em Actions e Settings → Pages.
+
+## 13. Notas de atualização
+
+As alterações relevantes devem ser registradas em [`CHANGELOG.md`](CHANGELOG.md), incluindo data, versão, arquivos alterados, testes e pendências.
+
+## 14. Identidade
+
+**SINTH TAG — Find the right digital tool.**
+
+Um repositório elegante e inteligente de ferramentas úteis.
