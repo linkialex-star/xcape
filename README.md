@@ -773,3 +773,14 @@ As alterações foram enviadas para a branch principal. O deploy público depend
 - `index.html` agora contém uma tela inicial HTML/CSS independente do React. Se a publicação de branch servir o código-fonte e o módulo TSX não carregar, o visitante ainda verá a página de contingência XCAPE, com links dos rankings e compartilhamento; no deploy correto do Vite, o React substitui essa contingência pela aplicação completa.
 - **Ação necessária nas configurações do repositório:** Settings → Pages → Build and deployment → Source → selecionar **GitHub Actions** (em vez de Deploy from a branch). Isso desativa o deploy Jekyll concorrente e deixa somente `.github/workflows/pages.yml` responsável pela publicação compilada.
 - A compilação e o deploy Vite do commit anterior foram concluídos com sucesso; o acesso HTTP externo não pôde ser validado deste ambiente. Após alterar a fonte do Pages, aguardar o workflow `XCAPE — build and deploy GitHub Pages` e validar no navegador.
+
+## Correção do player em ambiente local — 17/12/2026
+
+O frontend agora seleciona automaticamente os endpoints locais do AzuraCast quando o próprio site é aberto em `localhost` ou `127.0.0.1`:
+
+- Stream: `http://localhost/listen/xcape/radio.mp3`
+- Now Playing: `http://localhost/api/nowplaying/1`
+
+Quando o site é aberto em um domínio publicado, mantém os endpoints públicos configurados como padrão. Isso evita apontar o player de desenvolvimento local para o IP remoto e, ao mesmo tempo, evita publicar `localhost` como endereço de rádio para visitantes externos. Variáveis `VITE_RADIO_STREAM_URL` e `VITE_AZURACAST_NOWPLAYING_URL`, ou valores salvos em `station_settings`, continuam podendo substituir os padrões.
+
+**Validação disponível:** o operador confirmou resposta HTTP 200, MIME `audio/mpeg`, identificação `XCAPE` e fluxo contínuo de dados no endpoint local via `curl`. A reprodução no navegador ainda precisa ser confirmada após atualizar/reiniciar o frontend; o teste por `curl` não comprova sozinho a reprodução HTML5.
