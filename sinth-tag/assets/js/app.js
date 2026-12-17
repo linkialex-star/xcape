@@ -71,13 +71,13 @@
     if(!ctx||!width||!height)return;
     ctx.clearRect(0,0,width,height);
     const cx=width/2,cy=height/2,base=Math.min(width,height)*.115;
-    const maxR=Math.min(width,height)*.455*state.zoom;
+    const maxR=Math.min(width,height)*.40*state.zoom;
     const groups=orbitGroups();hitTargets=[];
     ctx.save();ctx.translate(cx,cy);
     // faint star field
     for(let i=0;i<54;i++){const x=Math.sin(i*91.7)*width*.47,y=Math.cos(i*47.3)*height*.47;ctx.fillStyle="rgba(255,255,255,.24)";ctx.fillRect(x,y,1.2,1.2);}
     groups.forEach((g,gi)=>{
-      const radius=(Math.min(width,height)*.12+(gi+1)*(maxR/(groups.length+1)))*state.zoom;
+      const radius=(Math.min(width,height)*.08+(gi+1)*(maxR/(groups.length+1)));
       ctx.beginPath();ctx.ellipse(0,0,radius,radius*.72,0,0,Math.PI*2);ctx.strokeStyle="rgba(196,185,255,.22)";ctx.lineWidth=1;ctx.stroke();
       ctx.fillStyle=palette[g.index%palette.length];ctx.font="10px ui-monospace,monospace";
       ctx.fillText(g.category.name.toUpperCase(),-radius+7,-radius*.72+14);
@@ -131,7 +131,7 @@
       const catalog=await a.json(),categories=await b.json();
       if(!Array.isArray(catalog.items)||!Array.isArray(categories))throw new Error("Estrutura de dados inválida");
       state.items=catalog.items;state.categories=categories;
-      renderFilters();renderLegend();render();renderFilters();
+      renderFilters();renderLegend();render();
       initControls();resize();
       if(state.items.length)selectTool(state.items[0]);
       cancelAnimationFrame(state.raf);animate();
