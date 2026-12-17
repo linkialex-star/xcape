@@ -26,11 +26,14 @@ const nav: {id:Section;label:string;icon:typeof LayoutDashboard;group:string}[] 
  {id:'users',label:'Usuários',icon:Users,group:'SISTEMA'},
  {id:'settings',label:'Configurações',icon:Settings,group:'SISTEMA'},
 ]
-const IS_LOCAL_APP = typeof window !== 'undefined' && ['localhost', '127.0.0.1'].includes(window.location.hostname)
-const DEFAULT_STREAM_URL = IS_LOCAL_APP
+const USE_LOCAL_RADIO = typeof window !== 'undefined' && (
+  ['localhost', '127.0.0.1'].includes(window.location.hostname) ||
+  new URLSearchParams(window.location.search).get('localRadio') === '1'
+)
+const DEFAULT_STREAM_URL = USE_LOCAL_RADIO
   ? 'http://localhost/listen/xcape/radio.mp3'
   : 'https://191.233.0.170/listen/xcape/radio.mp3'
-const DEFAULT_NOW_PLAYING_URL = IS_LOCAL_APP
+const DEFAULT_NOW_PLAYING_URL = USE_LOCAL_RADIO
   ? 'http://localhost/api/nowplaying/1'
   : 'https://191.233.0.170/api/nowplaying/1'
 const cx=(...v:(string|false|undefined)[])=>v.filter(Boolean).join(' ')
@@ -61,7 +64,7 @@ export default function App(){
  useEffect(()=>{const params=new URLSearchParams(window.location.search);const oauthError=params.get('error_description')||params.get('error');if(oauthError)setLoginError(oauthError);if(!supabase){setAuthLoading(false);return}const client=supabase;let active=true;const acceptUser=(candidate:any)=>{if(!active)return;if(candidate&&candidate.email?.toLowerCase()!=='linkialex@gmail.com'){setUser(null);setLoginError('Esta conta Google não tem autorização para administrar a XCAPE.');setBusy(false);queueMicrotask(()=>void client.auth.signOut());return}setUser(candidate);setBusy(false)};client.auth.getSession().then(({data,error})=>{if(error)throw error;acceptUser(data.session?.user??null);if(active)setAuthLoading(false)}).catch((error:any)=>{if(active){setLoginError(error?.message||'Não foi possível recuperar a sessão Google.');setAuthLoading(false);setBusy(false)}});const {data}=client.auth.onAuthStateChange((event,s)=>{acceptUser(s?.user??null);if(event==='SIGNED_OUT')setAuthLoading(false)});return()=>{active=false;data.subscription.unsubscribe()}},[])
  useEffect(()=>{if(!audio)return;audio.src=streamUrl||'';audio.preload='none';audio.volume=volume/100;audio.muted=muted;let retryTimer:number|undefined;const reconnect=()=>{if(!shouldKeepPlaying.current)return;setPlaying(false);window.clearTimeout(retryTimer);retryTimer=window.setTimeout(()=>{if(shouldKeepPlaying.current){audio.load();void audio.play().then(()=>setPlaying(true)).catch(()=>setPlaying(false))}},3500)};const ended=()=>reconnect();const error=()=>{setPlaybackError('O navegador não conseguiu acessar o áudio. Verifique se o AzuraCast está ativo e se esta página está usando o endereço correto do stream.');reconnect()};audio.addEventListener('ended',ended);audio.addEventListener('error',error);audio.addEventListener('stalled',error);return()=>{window.clearTimeout(retryTimer);audio.pause();audio.removeEventListener('ended',ended);audio.removeEventListener('error',error);audio.removeEventListener('stalled',error);audio.src=''}},[audio,streamUrl])
  useEffect(()=>{if(audio){audio.volume=volume/100;audio.muted=muted}},[audio,volume,muted])
- useEffect(()=>{if(!supabase)return;supabase.from('station_settings').select('stream_url,nowplaying_url').order('updated_at',{ascending:false}).limit(1).maybeSingle().then(({data})=>{if(data?.stream_url)setStreamUrl(data.stream_url);if(data?.nowplaying_url)setNowPlayingUrl(data.nowplaying_url)})},[])
+ useEffect(()=>{if(!supabase||USE_LOCAL_RADIO)return;supabase.from('station_settings').select('stream_url,nowplaying_url').order('updated_at',{ascending:false}).limit(1).maybeSingle().then(({data})=>{if(data?.stream_url)setStreamUrl(data.stream_url);if(data?.nowplaying_url)setNowPlayingUrl(data.nowplaying_url)})},[])
  useEffect(()=>{if(!nowPlayingUrl){setStreamOnline(null);return}let active=true;const refresh=async()=>{try{const p=await fetchNowPlaying(nowPlayingUrl);if(active){setTrack(p.track);setListeners(p.listeners);setLive(p.isLive);setStreamOnline(p.isOnline);setSongHistory(p.history)}}catch{if(active){setTrack(fallbackNowPlaying.track);setListeners(null);setLive(false);setStreamOnline(null);setSongHistory([])}}};void refresh();const t=window.setInterval(refresh,15000);return()=>{active=false;clearInterval(t)}},[nowPlayingUrl])
  useEffect(()=>{if(!supabase)return;supabase.from('program_schedule').select('*').eq('is_enabled',true).order('weekday').order('start_time').limit(12).then(({data})=>{if(data)setSchedule(data)})},[])
  async function togglePlayback(){if(!audio||!streamUrl)return;if(playing){shouldKeepPlaying.current=false;audio.pause();setPlaying(false);return}shouldKeepPlaying.current=true;setPlaybackError('');try{await audio.play();setPlaying(true)}catch(error:any){setPlaying(false);setPlaybackError(error?.message||'Não foi possível iniciar a transmissão. Verifique a URL do stream e a disponibilidade do AzuraCast.')}}
