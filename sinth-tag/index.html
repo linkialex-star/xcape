@@ -42,6 +42,39 @@
       <div class="hero-index"><span>01</span> / DIRECTORY</div>
     </section>
 
+    <section class="universe-section" id="universo" aria-labelledby="universe-title">
+      <div class="universe-heading">
+        <div><p class="eyebrow dark-eyebrow">SINTH TAG / DIGITAL UNIVERSE</p>
+        <h2 id="universe-title">Um universo de ferramentas<span class="accent-dot">.</span></h2>
+        <p class="section-intro">A Sinth Tag no centro. Explore as aplicações em suas órbitas, descubra para que servem e acesse suas páginas oficiais.</p></div>
+        <div class="universe-status"><span class="status-dot"></span><span id="universe-count">CARREGANDO SISTEMA</span></div>
+      </div>
+      <div class="universe-layout">
+        <div class="universe-stage">
+          <div class="universe-toolbar" aria-label="Controles do sistema orbital">
+            <button id="rotation-toggle" class="orbit-control" type="button" aria-pressed="true">Ⅱ Pausar giro</button>
+            <button id="zoom-out" class="orbit-control" type="button" aria-label="Diminuir zoom">−</button>
+            <input id="zoom-range" type="range" min="60" max="150" value="100" aria-label="Zoom do sistema orbital">
+            <button id="zoom-in" class="orbit-control" type="button" aria-label="Aumentar zoom">+</button>
+            <button id="orbit-reset" class="orbit-control" type="button">Centralizar</button>
+          </div>
+          <canvas id="solar-canvas" tabindex="0" role="img" aria-label="Sistema orbital interativo. Arraste para girar, use a roda do mouse para zoom e selecione uma ferramenta."></canvas>
+          <div class="orbit-hint">ARRASTE PARA GIRAR · ROLE PARA ZOOM · TOQUE EM UMA FERRAMENTA</div>
+          <div class="universe-legend" id="universe-legend" aria-label="Legenda das órbitas"></div>
+        </div>
+        <aside class="tool-detail" id="tool-detail" aria-live="polite">
+          <p class="eyebrow dark-eyebrow">TOOL / INSIGHT</p>
+          <div class="detail-orbit-icon" id="detail-symbol">ST</div>
+          <p class="detail-category" id="detail-category">NÚCLEO DO SISTEMA</p>
+          <h3 id="detail-name">Sinth Tag</h3>
+          <p id="detail-description">Uma plataforma pública para descobrir ferramentas digitais úteis. Selecione um planeta para explorar uma aplicação.</p>
+          <div class="detail-meta" id="detail-meta"><span>CURADORIA INDEPENDENTE</span><span>ACESSO DIRETO À FONTE OFICIAL</span></div>
+          <a class="detail-link" id="detail-link" href="#explorar">Conhecer o catálogo <span>↗</span></a>
+        </aside>
+      </div>
+      <p class="universe-note">A posição orbital organiza a navegação por categoria; não representa ranking, desempenho ou relação comercial. Condições gratuitas podem ter limites e mudar conforme o fornecedor.</p>
+    </section>
+
     <section class="catalog-section" id="explorar">
       <div class="section-heading">
         <div>
