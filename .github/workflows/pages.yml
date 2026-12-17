@@ -36,6 +36,10 @@ jobs:
           VITE_AZURACAST_NOWPLAYING_URL: ${{ vars.VITE_AZURACAST_NOWPLAYING_URL }}
           VITE_RADIO_STATION_NAME: XCAPE
         run: npm run build
+      - name: Include isolated ONE PRODUCT site
+        run: |
+          mkdir -p dist/one-product
+          cp -R one-product/. dist/one-product/
       - name: Validate radio assets
         run: |
           node --check public/radio.js
