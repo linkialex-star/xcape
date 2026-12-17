@@ -534,3 +534,63 @@ Não foi possível clicar no botão, selecionar a conta Google e observar a sess
 Se falhar, registrar a mensagem exata exibida pelo Google ou pelo painel. Não compartilhar Client Secret, tokens, cookies ou chaves privadas.
 
 **Status:** código revisado; autenticação Google real ainda **não homologada** até concluir os passos manuais acima.
+
+
+## Registro de continuidade — Docker no WSL e preparação do servidor — 16/12/2026
+
+### Resultado confirmado no ambiente local
+
+O operador instalou Docker Engine no Ubuntu/WSL do Windows e executou com sucesso:
+
+- `docker version`: cliente e componentes do Engine disponíveis.
+- `docker run hello-world`: imagem baixada do Docker Hub, container executado e mensagem **Hello from Docker!** recebida.
+- O acesso ao daemon funciona sem `sudo` após reabrir a sessão Ubuntu; a associação do usuário `xcape` ao grupo `docker` foi aplicada.
+
+**Interpretação:** Docker local está instalado e funcional. Isso valida o ambiente de preparação, mas não instala nem mantém o servidor público do XCAPE. Fechar o Windows/WSL interrompe containers executados apenas nessa máquina.
+
+### Arquitetura que permanece válida
+
+1. GitHub é a fonte do código, documentação e automação.
+2. GitHub Actions compila e publica o frontend estático no GitHub Pages.
+3. A VM Linux persistente é o host do motor de rádio (AzuraCast, Liquidsoap e Icecast/stream).
+4. O site público consome a URL HTTPS do stream e o endpoint Now Playing.
+
+GitHub Pages não executa containers nem processos persistentes de servidor; é hospedagem estática. Não tentar instalar Docker dentro do GitHub Actions como servidor 24/7. Referências: [o que é GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages) e [limites do GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits).
+
+### Próxima fase — validar o servidor já existente antes de instalar novamente
+
+O histórico do projeto registra que a VM Azure `xcape` foi criada, o painel AzuraCast foi acessado e a estação XCAPE foi criada, conforme relato do operador. Portanto, **não executar novamente o instalador AzuraCast e não criar outra VM** até verificar o estado atual.
+
+A próxima ação é consultar a VM existente e validar Docker/containers, sem modificar serviços. No Azure Portal: **Máquinas virtuais → xcape → Executar comando → RunShellScript**, executar:
+
+```bash
+set +e
+echo '=== HOST ==='
+hostname; uptime
+echo '=== DOCKER ==='
+sudo systemctl is-active docker
+sudo docker version --format 'client={{.Client.Version}} server={{.Server.Version}}'
+echo '=== CONTAINERS ==='
+sudo docker ps -a --format 'table {{.Names}}\\t{{.Status}}\\t{{.Ports}}'
+echo '=== AZURACAST ==='
+if [ -d /var/azuracast ]; then
+  cd /var/azuracast && sudo docker compose ps
+else
+  echo 'Diretório /var/azuracast não encontrado; não reinstalar automaticamente.'
+fi
+echo '=== PORTAS ==='
+sudo ss -lntp | grep -E ':(80|443|8000|8001|8080) ' || true
+```
+
+Esse diagnóstico é somente leitura. Compartilhar a saída para decidir a próxima intervenção. Não publicar IPs, senhas, tokens, chaves SSH ou API keys no README.
+
+### Critérios para concluir a instalação do servidor XCAPE
+
+- Docker ativo na VM persistente (não apenas no WSL local).
+- Containers AzuraCast saudáveis e estação XCAPE online.
+- AutoDJ habilitado, playlist POP com faixas autorizadas e avanço automático.
+- Stream HTTPS e Now Playing acessíveis externamente.
+- Site GitHub Pages apontando para os endpoints reais.
+- Reprodução mantida após fechar o navegador e o painel administrativo.
+
+**Status atualizado:** Docker local/WSL — validado; VM Azure — existente segundo histórico, estado atual a verificar; AzuraCast e estação — criação relatada, saúde atual não verificada; AutoDJ e player público — ainda não homologados. Não declarar transmissão 24/7 antes dos critérios acima.
