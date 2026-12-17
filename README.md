@@ -659,3 +659,33 @@ Se o repositório estiver em outro diretório, entrar nele antes de executar o c
 | Transmissão contínua | Não homologada |
 
 **Próximo marco técnico:** executar o instalador no Ubuntu, verificar os containers sem reinstalação destrutiva, configurar a estação XCAPE/playlist POP e então integrar as URLs reais do stream e Now Playing no GitHub Actions.
+
+
+### Registro de execução — primeira chamada do instalador Ubuntu — 16/12/2026
+
+**Resultado observado pelo operador:**
+- Ubuntu 26.04 (codinome resolute), arquitetura x86_64.
+- Docker já instalado e reconhecido pelo instalador oficial.
+- Docker Compose v2 já instalado.
+- Verificações preliminares do AzuraCast aprovadas.
+- Operador confirmou mudança do canal Rolling Release para Stable.
+- O script utilitário Docker do AzuraCast foi atualizado automaticamente.
+- A saída terminou com a mensagem para repetir o comando anterior após atualizar o utilitário.
+
+**Interpretação:** esta execução atualizou o utilitário e encerrou o processo; não há evidência nesta saída de que os containers AzuraCast foram criados ou iniciados. Portanto, não marcar AzuraCast, estação XCAPE, AutoDJ ou stream como instalados/ativos.
+
+**Próxima ação segura:** repetir no Ubuntu:
+```bash
+cd ~/xcape
+sudo bash scripts/install-azuracast.sh
+```
+
+Após a execução, verificar:
+```bash
+cd /var/azuracast
+sudo docker compose ps
+```
+
+Se o instalador apresentar novas perguntas, registrar a saída antes de responder a opções que possam substituir dados. Não executar `docker compose down -v`, não remover volumes e não apagar `/var/azuracast`.
+
+**Estado atualizado:** pré-requisitos Docker/Compose confirmados no Ubuntu; atualização do utilitário oficial confirmada; instalação efetiva do stack AzuraCast ainda não comprovada.
