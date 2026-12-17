@@ -280,12 +280,9 @@
       "category_id": "open-source",
       "category": "Software livre",
       "tags": [
-        "Web",
-        "Windows",
-        "macOS",
-        "Linux",
-        "Android",
-        "iOS"
+        "navegador",
+        "privacidade",
+        "web"
       ],
       "description": "Navegador web livre, com recursos de privacidade, extensões e sincronização entre dispositivos.",
       "official_url": "https://www.mozilla.org/firefox/",
@@ -310,11 +307,9 @@
       "category_id": "open-source",
       "category": "Software livre",
       "tags": [
-        "Windows",
-        "macOS",
-        "Linux",
-        "Android",
-        "iOS"
+        "vídeo",
+        "áudio",
+        "multimídia"
       ],
       "description": "Reprodutor multimídia livre que executa uma ampla variedade de formatos de áudio e vídeo.",
       "official_url": "https://www.videolan.org/vlc/",
@@ -338,9 +333,9 @@
       "category_id": "open-source",
       "category": "Software livre",
       "tags": [
-        "Windows",
-        "macOS",
-        "Linux"
+        "documentos",
+        "planilhas",
+        "apresentações"
       ],
       "description": "Suíte de escritório livre para documentos, planilhas, apresentações e mais.",
       "official_url": "https://www.libreoffice.org/",
@@ -362,9 +357,9 @@
       "category_id": "open-source",
       "category": "Software livre",
       "tags": [
-        "Windows",
-        "macOS",
-        "Linux"
+        "streaming",
+        "gravação",
+        "vídeo"
       ],
       "description": "Software livre para gravação de tela, captura de vídeo e transmissão ao vivo.",
       "official_url": "https://obsproject.com/",
@@ -386,12 +381,9 @@
       "category_id": "open-source",
       "category": "Software livre",
       "tags": [
-        "Web",
-        "Windows",
-        "macOS",
-        "Linux",
-        "Android",
-        "iOS"
+        "senhas",
+        "segurança",
+        "privacidade"
       ],
       "description": "Gerenciador de senhas com plano gratuito, sincronização entre dispositivos e código aberto.",
       "official_url": "https://bitwarden.com/",
@@ -416,11 +408,9 @@
       "category_id": "communication",
       "category": "Comunicação",
       "tags": [
-        "Android",
-        "iOS",
-        "Windows",
-        "macOS",
-        "Linux"
+        "mensagens",
+        "privacidade",
+        "comunicação"
       ],
       "description": "Mensageiro gratuito com foco em privacidade e criptografia de ponta a ponta.",
       "official_url": "https://signal.org/",
@@ -444,9 +434,9 @@
       "category_id": "open-source",
       "category": "Software livre",
       "tags": [
-        "Windows",
-        "macOS",
-        "Linux"
+        "imagem",
+        "edição",
+        "design"
       ],
       "description": "Editor de imagens livre para retoque fotográfico, composição e criação gráfica.",
       "official_url": "https://www.gimp.org/",
@@ -468,9 +458,9 @@
       "category_id": "open-source",
       "category": "Software livre",
       "tags": [
-        "Windows",
-        "macOS",
-        "Linux"
+        "áudio",
+        "podcast",
+        "gravação"
       ],
       "description": "Editor de áudio livre para gravação, edição e tratamento de som.",
       "official_url": "https://www.audacityteam.org/",
@@ -492,8 +482,9 @@
       "category_id": "open-source",
       "category": "Software livre",
       "tags": [
-        "Windows",
-        "Linux"
+        "arquivos",
+        "compactação",
+        "utilitário"
       ],
       "description": "Compactador de arquivos livre com suporte a formatos populares e alta taxa de compressão.",
       "official_url": "https://www.7-zip.org/",
@@ -514,9 +505,9 @@
       "category_id": "open-source",
       "category": "Software livre",
       "tags": [
-        "Windows",
-        "macOS",
-        "Linux"
+        "vetor",
+        "design",
+        "ilustração"
       ],
       "description": "Editor vetorial livre para ilustração, diagramas, ícones e gráficos escaláveis.",
       "official_url": "https://inkscape.org/",
