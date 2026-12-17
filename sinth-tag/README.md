@@ -1,8 +1,8 @@
 # SINTH TAG
 ### Intelligent Digital Discovery
 
-**Versão:** 0.3.0  
-**Status:** Experiência orbital interativa implementada; publicação depende da validação do workflow principal do Xcape  
+**Versão:** 0.3.1  
+**Status:** v0.3.1 publicada no GitHub Pages; experiência orbital interativa disponível  
 **Nicho:** Ferramentas digitais, softwares, aplicativos e plataformas de IA  
 **Infraestrutura inicial:** GitHub Pages e arquivos JSON  
 **Inteligência artificial:** ChatGPT como apoio de pesquisa, curadoria e classificação
@@ -99,8 +99,9 @@ A IA é uma ferramenta auxiliar. Não deve inventar preços, funcionalidades, av
 
 ### Hospedagem e publicação
 - GitHub como repositório e histórico de versões.
-- GitHub Pages como hospedagem estática, após habilitação nas configurações do repositório.
-- GitHub Actions pode automatizar validações e publicação, conforme permissões e configuração do Pages.
+- GitHub Pages como hospedagem estática pública.
+- GitHub Actions executa o build do repositório principal e publica a pasta isolada `sinth-tag/`.
+- URL pública: https://linkialex-star.github.io/xcape/sinth-tag/.
 
 ### Inteligência artificial
 - ChatGPT pode apoiar pesquisa, síntese, classificação, normalização e revisão.
@@ -113,7 +114,7 @@ GitHub Pages entrega arquivos estáticos. Não é banco de dados transacional ne
 ## 7. Estrutura planejada de diretórios
 
 ```text
-sinth-tag-/
+sinth-tag/
 ├── README.md
 ├── index.html
 ├── privacy.html
@@ -188,7 +189,7 @@ Exemplo ilustrativo:
 - [x] Criar pesquisa, categorias e filtros.
 - [x] Criar fichas de ferramentas.
 - [x] Criar página de Política de Privacidade.
-- [ ] Confirmar primeiro deploy no GitHub Pages (workflow incluído; habilitação/configuração ainda precisa ser confirmada).
+- [x] Confirmar deploy no GitHub Pages (workflow principal concluído com sucesso em 2026-12-17).
 
 ### Fase 3 — Catálogo e qualidade
 - [ ] Revisar manualmente cada registro e marcar estado de verificação.
@@ -228,7 +229,7 @@ Antes de adicionar analytics, publicidade, formulários, cookies não essenciais
 
 ## 12. Estado da implementação
 
-A primeira interface pública já inclui pesquisa textual, filtros por categoria, ordenação, fichas resumidas e links oficiais. O catálogo inicial contém registros demonstrativos com estado editorial `pending`; eles ainda precisam de conferência manual antes de serem marcados como verificados. A Política de Privacidade está disponível em `privacy.html`. O workflow de GitHub Pages foi adicionado, mas a publicação efetiva ainda precisa ser confirmada em Actions e Settings → Pages.
+A versão 0.3.1 está publicada em https://linkialex-star.github.io/xcape/sinth-tag/. O workflow `XCAPE — build and deploy GitHub Pages` concluiu com sucesso no commit `a0265c5415f4c21b118a260da475df74c065ac9e` em 2026-12-17. A interface inclui universo orbital interativo, catálogo alternativo em lista, pesquisa textual, filtros, ordenação, fichas resumidas e links oficiais. O catálogo contém 22 ferramentas em sete categorias. Os registros adicionados nesta ampliação permanecem com revisão manual pendente; não devem ser apresentados como preços ou condições comerciais definitivamente verificados. A Política de Privacidade está disponível em `privacy.html`.
 
 ## 13. Notas de atualização
 
@@ -262,3 +263,27 @@ A curadoria prioriza:
 5. Revisão manual antes de mudar o estado editorial para verificado.
 
 **Importante:** “plano gratuito” não significa recursos ilimitados. Testes temporários não serão classificados como gratuitos permanentes. A posição no mapa não é ranking. O catálogo atual é uma seleção inicial curada e ainda requer conferência individual de condições e disponibilidade.
+
+
+## 17. Publicação e operação
+
+- **Site público:** https://linkialex-star.github.io/xcape/sinth-tag/
+- **Diretório no repositório:** `sinth-tag/` (mantido independente dos projetos XCAPE, Model-Skinner e One Product).
+- **Workflow de publicação:** `.github/workflows/pages.yml` na raiz do repositório XCAPE.
+- **Último deploy validado:** 2026-12-17, execução concluída com sucesso.
+- **Commit publicado:** `a0265c5415f4c21b118a260da475df74c065ac9e`.
+
+A publicação é estática. Atualizações em `sinth-tag/` são incorporadas pelo workflow central do repositório e não exigem um workflow independente dentro da pasta do projeto. O README, CHANGELOG e documentação do Sinth Tag permanecem nesta pasta; não devem ser mesclados com o README principal do XCAPE.
+
+### Critério de conclusão da versão 0.3.1
+
+- [x] Catálogo público sem autenticação.
+- [x] Universo orbital com rotação, pausa, zoom, arraste e seleção.
+- [x] Ficha contextual e acesso ao site oficial da ferramenta.
+- [x] Busca, filtros e listagem convencional como alternativa ao mapa.
+- [x] Documentação e histórico de alterações separados.
+- [x] Deploy do GitHub Pages concluído com sucesso.
+- [ ] Revisão manual individual de todos os planos gratuitos, preços, plataformas e links.
+- [ ] Auditoria prática de acessibilidade em dispositivos móveis e com leitor de tela.
+
+A versão está publicada e utilizável. As duas últimas tarefas são manutenção editorial e de qualidade contínua, não bloqueios para a publicação inicial.
