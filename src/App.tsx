@@ -26,8 +26,13 @@ const nav: {id:Section;label:string;icon:typeof LayoutDashboard;group:string}[] 
  {id:'users',label:'Usuários',icon:Users,group:'SISTEMA'},
  {id:'settings',label:'Configurações',icon:Settings,group:'SISTEMA'},
 ]
-const DEFAULT_STREAM_URL='https://191.233.0.170/listen/xcape/radio.mp3'
-const DEFAULT_NOW_PLAYING_URL='https://191.233.0.170/api/nowplaying/1'
+const IS_LOCAL_APP = typeof window !== 'undefined' && ['localhost', '127.0.0.1'].includes(window.location.hostname)
+const DEFAULT_STREAM_URL = IS_LOCAL_APP
+  ? 'http://localhost/listen/xcape/radio.mp3'
+  : 'https://191.233.0.170/listen/xcape/radio.mp3'
+const DEFAULT_NOW_PLAYING_URL = IS_LOCAL_APP
+  ? 'http://localhost/api/nowplaying/1'
+  : 'https://191.233.0.170/api/nowplaying/1'
 const cx=(...v:(string|false|undefined)[])=>v.filter(Boolean).join(' ')
 export default function App(){
  const [admin,setAdmin]=useState(location.hash==='#admin'||location.pathname.endsWith('/admin'))
