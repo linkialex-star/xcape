@@ -1,8 +1,8 @@
 # SINTH TAG
 ### Intelligent Digital Discovery
 
-**Versão:** 0.2.0  
-**Status:** Primeira versão estática implementada; publicação aguardando validação do GitHub Pages  
+**Versão:** 0.3.0  
+**Status:** Experiência orbital interativa implementada; publicação depende da validação do workflow principal do Xcape  
 **Nicho:** Ferramentas digitais, softwares, aplicativos e plataformas de IA  
 **Infraestrutura inicial:** GitHub Pages e arquivos JSON  
 **Inteligência artificial:** ChatGPT como apoio de pesquisa, curadoria e classificação
@@ -239,3 +239,26 @@ As alterações relevantes devem ser registradas em [`CHANGELOG.md`](CHANGELOG.m
 **SINTH TAG — Find the right digital tool.**
 
 Um repositório elegante e inteligente de ferramentas úteis.
+
+## 15. Experiência principal — Universo orbital
+
+A navegação principal evolui de uma grade convencional para um sistema orbital interativo:
+- A Sinth Tag ocupa o núcleo visual.
+- As categorias são organizadas em órbitas concêntricas; as ferramentas são nós selecionáveis.
+- O sistema possui rotação contínua com opção de pausar/retomar, zoom por controle e roda do mouse, arraste para girar e comando de centralização.
+- Selecionar um nó abre uma ficha lateral com finalidade, categoria, condição de acesso, plataformas e link oficial.
+- A listagem textual permanece como alternativa acessível, pesquisável e utilizável sem depender do canvas.
+- O mapa é uma metáfora de navegação; distância e posição não significam qualidade, ranking, patrocínio ou relação entre fornecedores.
+
+A implementação usa Canvas 2D e JavaScript nativo, sem bibliotecas externas, contas, APIs pagas ou rastreamento. Em telas pequenas, a ficha se move abaixo do mapa e os controles permanecem acessíveis.
+
+## 16. Curadoria de acesso gratuito e qualidade
+
+A curadoria prioriza:
+1. Gratuito de forma permanente ou software livre; em seguida, freemium com plano gratuito funcional.
+2. Produtos consolidados e amplamente conhecidos, com utilidade clara.
+3. Site oficial e documentação primária como fonte de descrição e preço.
+4. Limitações do plano gratuito declaradas de forma explícita.
+5. Revisão manual antes de mudar o estado editorial para verificado.
+
+**Importante:** “plano gratuito” não significa recursos ilimitados. Testes temporários não serão classificados como gratuitos permanentes. A posição no mapa não é ranking. O catálogo atual é uma seleção inicial curada e ainda requer conferência individual de condições e disponibilidade.
