@@ -1,52 +1,93 @@
-# Ativação do AutoDJ XCAPE — Azure
+# Ativação do AutoDJ XCAPE — Ubuntu local
 
 ## Arquitetura aprovada
 
-- GitHub é a fonte do código e da automação.
-- GitHub Pages hospeda o site público.
-- Azure Linux VM hospeda o AzuraCast em Docker.
-- Liquidsoap executa o AutoDJ de forma persistente.
-- Icecast entrega o stream HTTPS aos ouvintes.
+- GitHub guarda o código e publica o frontend pelo GitHub Pages.
+- Ubuntu local executa Docker e AzuraCast.
+- AzuraCast gerencia a estação XCAPE, biblioteca e playlists.
+- Liquidsoap executa o AutoDJ e Icecast entrega o áudio aos ouvintes.
 
-## Pré-requisitos antes de provisionar
+Não utilizar Azure nem criar VM em nuvem para esta arquitetura.
 
-- Assinatura Azure ativa com créditos disponíveis.
-- Região e SKU de VM escolhidas conforme disponibilidade e orçamento.
-- Disco persistente dimensionado para a biblioteca de áudio.
-- Orçamento e alerta de gastos configurados.
-- Identidade de automação Azure com federação OIDC para o repositório GitHub.
+## 1. Preparar o Ubuntu
 
-Não pedir nem versionar senha da conta Azure. Não usar client secret de longa duração se OIDC estiver disponível.
+No terminal Ubuntu, confirmar:
+```bash
+docker version
+docker compose version
+docker run --rm hello-world
+```
 
-## Configuração GitHub OIDC
+Se Docker exigir sudo, usar `sudo` até reabrir a sessão após inclusão do usuário no grupo docker. Não alterar permissões do socket manualmente.
 
-Configurar em **Settings → Secrets and variables → Actions → Variables**:
-- `AZURE_CLIENT_ID`
-- `AZURE_TENANT_ID`
-- `AZURE_SUBSCRIPTION_ID`
+## 2. Clonar/atualizar o repositório
 
-A identidade federada deve confiar no subject do repositório e branch de produção `repo:linkialex-star/xcape:ref:refs/heads/main`, com permissões mínimas para o grupo de recursos dedicado.
+```bash
+git clone https://github.com/linkialex-star/xcape.git
+cd xcape
+git pull origin main
+```
 
-## Provisionamento e instalação
+Se o diretório já existir, entrar nele e executar apenas `git pull origin main`.
 
-1. Criar um resource group dedicado.
-2. Provisionar VM Linux, IP público estável e disco persistente.
-3. Restringir SSH por IP do operador.
-4. Instalar Docker e AzuraCast conforme documentação oficial vigente.
-5. Criar estação XCAPE, importar arquivos autorizados e configurar playlist/AutoDJ.
-6. Configurar Icecast e URL pública HTTPS.
-7. Configurar Now Playing e integrar o player do site.
-8. Testar reprodução em redes/dispositivos distintos, avanço automático e recuperação após reinício.
+## 3. Instalar AzuraCast
+
+```bash
+sudo bash scripts/install-azuracast.sh
+```
+
+O script verifica Ubuntu, Docker, Docker Compose e instalação preexistente. Se encontrar AzuraCast em `/var/azuracast`, não sobrescreve os arquivos e apenas mostra o estado dos containers.
+
+A instalação oficial pode solicitar confirmação no terminal. Não interromper o processo.
+
+## 4. Verificar containers
+
+```bash
+cd /var/azuracast
+sudo docker compose ps
+sudo docker compose logs --tail=100
+```
+
+## 5. Configurar a estação
+
+No painel AzuraCast:
+1. criar estação XCAPE;
+2. habilitar AutoDJ;
+3. criar playlist POP e definir reprodução contínua;
+4. importar somente arquivos autorizados;
+5. confirmar que a playlist está ativa e que a faixa atual avança;
+6. registrar endereço público do stream e endpoint Now Playing.
+
+## 6. Conectar o site
+
+No GitHub → Settings → Secrets and variables → Actions → Variables, definir valores públicos:
+- `VITE_RADIO_STREAM_URL`: URL HTTPS pública do stream.
+- `VITE_AZURACAST_NOWPLAYING_URL`: URL pública do endpoint Now Playing.
+
+Depois, executar o workflow GitHub Pages. Não colocar senha, token administrativo ou chave privada nessas variáveis.
+
+## 7. Acesso público e WSL2
+
+Acesso local ao painel não garante acesso externo. Para ouvintes fora da rede:
+- configurar encaminhamento das portas necessárias no roteador/Windows para Ubuntu;
+- garantir IP público alcançável e ausência de CGNAT impeditivo;
+- configurar domínio e HTTPS válido;
+- testar stream por outra rede, como dados móveis.
+
+Não publicar portas administrativas desnecessárias. A configuração depende do roteador, versão do WSL e provedor de internet.
 
 ## Critérios de aceite
 
-- O áudio continua com navegador/painel fechados.
-- Dois dispositivos recebem a mesma programação.
-- A troca de faixa é automática.
-- O estado Now Playing corresponde à faixa real.
-- Reinício do host/serviços não perde a biblioteca ou playlists.
-- O stream funciona externamente por HTTPS.
+- containers AzuraCast saudáveis;
+- estação XCAPE online;
+- AutoDJ toca playlist POP sem depender de navegador;
+- Now Playing corresponde à faixa transmitida;
+- dois dispositivos externos recebem o mesmo áudio;
+- stream funciona por HTTPS;
+- reprodução continua após fechar navegador e painel.
 
-## Estado
+## Estado conhecido
 
-A conta Azure foi informada pelo operador, mas ainda não está conectada. Não há evidência de VM, AzuraCast, AutoDJ ou stream ativos. O provisionamento aguarda a configuração OIDC e a confirmação de região/SKU/orçamento.
+Docker Engine no Ubuntu/WSL executou `docker run hello-world` com sucesso. Ainda não há confirmação de AzuraCast instalado, estação criada, AutoDJ configurado, stream HTTPS público ou operação contínua.
+
+Computador desligado/suspenso ou conexão indisponível interrompe a transmissão. GitHub não substitui o host local.
