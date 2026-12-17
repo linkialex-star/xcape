@@ -40,6 +40,10 @@ jobs:
         run: |
           mkdir -p dist/one-product
           cp -R one-product/. dist/one-product/
+      - name: Include isolated Skinner model site
+        run: |
+          mkdir -p dist/model-skinner
+          cp -R model-skinner/. dist/model-skinner/
       - name: Validate radio assets
         run: |
           node --check public/radio.js
