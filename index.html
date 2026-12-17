@@ -10,9 +10,38 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <title>XCAPE RADIO — Pop / Urban 24H</title>
+    <style>
+      html,body{margin:0;min-width:320px;min-height:100%;background:#09090d;color:#f8fafc;font-family:'Space Grotesk',system-ui,sans-serif}
+      #root{min-height:100vh}
+      .boot{min-height:100vh;display:grid;place-items:center;padding:28px;box-sizing:border-box;background:radial-gradient(ellipse at 80% 15%,#7c3aed30,transparent 38%),radial-gradient(ellipse at 12% 85%,#0891b230,transparent 35%),#09090d}
+      .boot-card{width:min(100%,760px);padding:clamp(24px,5vw,48px);box-sizing:border-box;border:1px solid #ffffff20;border-radius:28px;background:#111119eF;box-shadow:0 28px 100px #0009}
+      .boot-brand{font-size:14px;font-weight:800;letter-spacing:.28em;color:#c4b5fd}
+      .boot h1{margin:28px 0 12px;font-size:clamp(42px,9vw,76px);line-height:.96;letter-spacing:-.07em}
+      .boot h1 span{color:#c084fc}
+      .boot p{max-width:540px;color:#ffffff8a;line-height:1.7}
+      .boot-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+      .boot a,.boot button{border:1px solid #ffffff28;border-radius:999px;padding:13px 18px;color:white;text-decoration:none;background:#ffffff0b;font:700 11px system-ui;letter-spacing:.1em;cursor:pointer}
+      .boot a.primary{border:0;background:linear-gradient(100deg,#7c3aed,#0891b2)}
+      .boot-note{margin-top:30px!important;font:10px 'DM Mono',monospace;letter-spacing:.08em;color:#a78bfa!important}
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <main class="boot">
+        <section class="boot-card">
+          <div class="boot-brand">XCAPE / RADIO</div>
+          <h1>SINTA A<br><span>FREQUÊNCIA.</span></h1>
+          <p>Pop & Urban. Uma curadoria musical em movimento. A interface completa está sendo carregada; enquanto isso, você pode acessar os rankings musicais.</p>
+          <div class="boot-actions">
+            <a class="primary" href="https://open.spotify.com/playlist/37i9dQZEVXbMXbN3EUUhlg" target="_blank" rel="noreferrer">TOP 50 BRASIL</a>
+            <a href="https://open.spotify.com/playlist/37i9dQZEVXbMDoHDwVN2tF" target="_blank" rel="noreferrer">TOP 50 GLOBAL</a>
+            <button type="button" onclick="navigator.clipboard?.writeText(location.href).then(()=>this.textContent='LINK COPIADO').catch(()=>this.textContent='COPIE O ENDEREÇO DO SITE')">COMPARTILHAR XCAPE</button>
+            <button type="button" onclick="location.reload()">RECARREGAR</button>
+          </div>
+          <p class="boot-note">XCAPE · POP / URBAN CULTURE · 24H</p>
+        </section>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
