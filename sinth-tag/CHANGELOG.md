@@ -2,6 +2,14 @@
 
 Este arquivo registra as alterações relevantes do projeto. As entradas mais recentes aparecem primeiro.
 
+## [0.3.1] — 2026-12-17
+
+### Publicação
+- Deploy público do Sinth Tag concluído pelo workflow principal do repositório XCAPE.
+- URL: https://linkialex-star.github.io/xcape/sinth-tag/.
+- Build e deploy confirmados com conclusão `success` no commit `a0265c5415f4c21b118a260da475df74c065ac9e`.
+- README atualizado para refletir o estado publicado e a separação documental do projeto.
+
 ## [0.3.0] — 2026-12-17
 
 ### Adicionado
@@ -21,7 +29,7 @@ Este arquivo registra as alterações relevantes do projeto. As entradas mais re
 ### Testes e pendências
 - Código atualizado na pasta isolada `sinth-tag/` do repositório Xcape.
 - Catálogo expandido; novos registros aguardam revisão manual de preço, disponibilidade e fontes antes de serem marcados como verificados.
-- Validar build e publicação pelo workflow principal do Xcape.
+- Build e publicação validados pelo workflow principal do Xcape (concluído com sucesso em 2026-12-17).
 
 ## [0.2.0] — 2026-12-16
 
