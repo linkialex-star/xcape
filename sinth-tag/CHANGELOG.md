@@ -2,6 +2,27 @@
 
 Este arquivo registra as alterações relevantes do projeto. As entradas mais recentes aparecem primeiro.
 
+## [0.3.0] — 2026-12-17
+
+### Adicionado
+- Experiência principal em formato de universo orbital, com Sinth Tag no núcleo e ferramentas agrupadas por categoria.
+- Giro contínuo com pausa/retomada, zoom, arraste para girar, centralização e seleção interativa.
+- Ficha contextual da ferramenta com descrição, condição de acesso, plataformas e link oficial.
+- Alternativa de catálogo em lista, busca e filtros preservados.
+- Curadoria inicial ampliada com softwares livres e ferramentas de comunicação.
+
+### Alterado
+- Prioridade editorial para opções gratuitas, open source e planos freemium funcionais.
+- Interface orbital implementada com Canvas 2D e JavaScript nativo, sem dependências externas.
+
+### Segurança e privacidade
+- Sem telemetria, cookies próprios, contas de visitante ou APIs de terceiros na experiência orbital.
+
+### Testes e pendências
+- Código atualizado na pasta isolada `sinth-tag/` do repositório Xcape.
+- Catálogo expandido; novos registros aguardam revisão manual de preço, disponibilidade e fontes antes de serem marcados como verificados.
+- Validar build e publicação pelo workflow principal do Xcape.
+
 ## [0.2.0] — 2026-12-16
 
 ### Adicionado
