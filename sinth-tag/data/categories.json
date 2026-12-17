@@ -23,5 +23,15 @@
     "id": "research",
     "name": "Pesquisa e conhecimento",
     "description": "Pesquisa, leitura e organização de conhecimento."
+  },
+  {
+    "id": "open-source",
+    "name": "Software livre",
+    "description": "Aplicações gratuitas e de código aberto para uso cotidiano."
+  },
+  {
+    "id": "communication",
+    "name": "Comunicação",
+    "description": "Mensagens e comunicação digital."
   }
 ]
