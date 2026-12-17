@@ -28,3 +28,11 @@
 - [ ] Métricas agregadas com privacidade por padrão.
 - [ ] Parcerias e monetização, após validar audiência e utilidade.
 - [ ] Novas integrações, sempre com avaliação LGPD e de segurança.
+
+
+## Fase seguinte — Curadoria e confiabilidade
+- [ ] Verificar individualmente preço, limites e plataformas de cada ferramenta em fonte oficial.
+- [ ] Adicionar datas de revisão e política de expiração para registros desatualizados.
+- [ ] Medir acessibilidade por teclado e leitores de tela da navegação orbital.
+- [ ] Testar gestos de toque, zoom e desempenho em dispositivos móveis.
+- [ ] Avaliar comparação entre ferramentas sem inserir métricas não verificadas.
