@@ -594,3 +594,68 @@ Esse diagnóstico é somente leitura. Compartilhar a saída para decidir a próx
 - Reprodução mantida após fechar o navegador e o painel administrativo.
 
 **Status atualizado:** Docker local/WSL — validado; VM Azure — existente segundo histórico, estado atual a verificar; AzuraCast e estação — criação relatada, saúde atual não verificada; AutoDJ e player público — ainda não homologados. Não declarar transmissão 24/7 antes dos critérios acima.
+
+
+---
+
+## Decisão vigente de infraestrutura — GitHub + Ubuntu local — 16/12/2026
+
+### Mudança de arquitetura
+
+A partir desta atualização, o XCAPE deixa de utilizar Azure/VM em nuvem. O ambiente escolhido é:
+
+- **GitHub:** repositório, versionamento, documentação e automação.
+- **GitHub Pages:** publicação do site público estático.
+- **Ubuntu local (WSL):** servidor de execução do rádio, com Docker Engine.
+- **AzuraCast:** estação, biblioteca, playlists e AutoDJ; Liquidsoap/Icecast entregam o stream.
+
+As instruções antigas de Azure foram substituídas. O arquivo `docs/GUIA-AZURE-AZURACAST.md` permanece apenas como registro histórico e não deve ser executado.
+
+### Docker local — resultado confirmado
+
+O operador confirmou que `docker version` funciona e que `docker run hello-world` concluiu com sucesso no Ubuntu/WSL. Isso valida o Docker local, mas ainda não comprova AzuraCast instalado, estação XCAPE ativa, AutoDJ ou transmissão externa.
+
+### Alterações publicadas nesta atualização
+
+- `scripts/install-azuracast.sh` foi adaptado para Ubuntu local; valida distribuição, Docker e Docker Compose.
+- O instalador verifica se já existe instalação em `/var/azuracast` e não sobrescreve configuração encontrada.
+- `docs/ARCHITECTURE.md` agora define GitHub + Ubuntu local como arquitetura vigente.
+- `docs/ATIVACAO-RADIO.md` descreve preparação, instalação, configuração da estação e testes.
+- `docs/DEPLOY-XCAPE.md` separa publicação do site e execução do servidor local.
+
+### Comando de continuidade no Ubuntu
+
+Depois que esta atualização estiver publicada, no terminal Ubuntu:
+
+```bash
+cd ~/xcape
+git pull origin main
+sudo bash scripts/install-azuracast.sh
+```
+
+Se o repositório estiver em outro diretório, entrar nele antes de executar o comando. O instalador oficial pode solicitar respostas no terminal. Se encontrar AzuraCast em `/var/azuracast`, não reinstala: apenas consulta os containers.
+
+### Limites de disponibilidade pública
+
+- GitHub Pages não executa AutoDJ nem processos persistentes de áudio.
+- O computador precisa permanecer ligado, sem suspensão, com Ubuntu/Docker e internet ativos.
+- WSL2 exige configuração de encaminhamento de portas no Windows/roteador para acesso externo.
+- IP sob CGNAT pode impedir conexões externas de entrada.
+- O site HTTPS precisa consumir stream HTTPS válido; não usar URL HTTP no player publicado.
+- Não publicar senhas, tokens, API keys ou chaves privadas no repositório.
+
+### Estado operacional após esta atualização
+
+| Componente | Estado |
+|---|---|
+| GitHub repository | Publicado |
+| GitHub Pages workflow | Configurado; execução desta atualização pendente de resultado |
+| Docker Engine no Ubuntu/WSL | Validado com hello-world |
+| Instalador AzuraCast local | Publicado; ainda não executado nesta etapa |
+| Estação XCAPE | Pendente de verificação/criação |
+| Playlist POP / AutoDJ | Pendente |
+| Stream HTTPS público | Pendente |
+| Player integrado ao stream real | Pendente |
+| Transmissão contínua | Não homologada |
+
+**Próximo marco técnico:** executar o instalador no Ubuntu, verificar os containers sem reinstalação destrutiva, configurar a estação XCAPE/playlist POP e então integrar as URLs reais do stream e Now Playing no GitHub Actions.
