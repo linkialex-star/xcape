@@ -776,11 +776,11 @@ As alterações foram enviadas para a branch principal. O deploy público depend
 
 ## Correção do player em ambiente local — 17/12/2026
 
-O frontend agora seleciona automaticamente os endpoints locais do AzuraCast quando o próprio site é aberto em `localhost` ou `127.0.0.1`:
+O frontend agora seleciona automaticamente os endpoints locais do AzuraCast quando o próprio site é aberto em `localhost` ou `127.0.0.1`, ou quando o operador ativa o modo de teste local com `?localRadio=1` na URL:
 
 - Stream: `http://localhost/listen/xcape/radio.mp3`
 - Now Playing: `http://localhost/api/nowplaying/1`
 
 Quando o site é aberto em um domínio publicado, mantém os endpoints públicos configurados como padrão. Isso evita apontar o player de desenvolvimento local para o IP remoto e, ao mesmo tempo, evita publicar `localhost` como endereço de rádio para visitantes externos. Variáveis `VITE_RADIO_STREAM_URL` e `VITE_AZURACAST_NOWPLAYING_URL`, ou valores salvos em `station_settings`, continuam podendo substituir os padrões.
 
-**Validação disponível:** o operador confirmou resposta HTTP 200, MIME `audio/mpeg`, identificação `XCAPE` e fluxo contínuo de dados no endpoint local via `curl`. A reprodução no navegador ainda precisa ser confirmada após atualizar/reiniciar o frontend; o teste por `curl` não comprova sozinho a reprodução HTML5.
+**Validação disponível:** o operador confirmou resposta HTTP 200, MIME `audio/mpeg`, identificação `XCAPE` e fluxo contínuo de dados no endpoint local via `curl`. A reprodução no navegador ainda precisa ser confirmada após atualizar/reiniciar o frontend; o teste por `curl` não comprova sozinho a reprodução HTML5. O player também exibe uma mensagem de diagnóstico quando o navegador não consegue iniciar o áudio.
