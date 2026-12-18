@@ -2,57 +2,59 @@
 <style>
 :root{color-scheme:dark;--line:#343b47;--text:#f2f4f7;--muted:#9aa4b2;font:14px Inter,system-ui,sans-serif}*{box-sizing:border-box}body{margin:0;background:#0d0f13;color:var(--text);overflow:hidden}button,input,textarea{font:inherit}button{color:inherit;cursor:pointer;border:0}#desktop{height:100dvh;position:relative;overflow:hidden;background:radial-gradient(ellipse at 72% 23%,#303b58 0,#1a2130 24%,transparent 55%),radial-gradient(ellipse at 18% 80%,#273344 0,transparent 42%),linear-gradient(135deg,#11151d,#171b24 55%,#101318)}.wallpaper-mark{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;opacity:.12;font-size:min(34vw,360px);font-weight:800;color:#c7d2fe}.brand{position:absolute;top:24px;left:28px;display:flex;align-items:center;gap:10px;font-weight:650;letter-spacing:.16em;font-size:12px}.brand-mark{width:27px;height:27px;border:1px solid #aab8dc;border-radius:9px;display:grid;place-items:center}.desktop-icons{position:absolute;top:82px;left:22px;display:grid;gap:10px}.desk-icon{width:84px;min-height:78px;padding:9px 5px;border-radius:12px;background:transparent;display:flex;flex-direction:column;align-items:center;gap:7px;color:#e8ebf4;text-shadow:0 1px 5px #000}.desk-icon:hover{background:#ffffff18}.glyph{font-size:26px}.desk-icon span:last-child{font-size:11px}#windows{position:absolute;inset:0 0 64px;pointer-events:none}.window{position:absolute;min-width:290px;min-height:190px;width:min(680px,calc(100vw - 34px));height:min(440px,calc(100dvh - 120px));background:#171b22f5;border:1px solid #ffffff24;border-radius:13px;box-shadow:0 22px 70px #0008;overflow:hidden;display:flex;flex-direction:column;pointer-events:auto;backdrop-filter:blur(24px)}.window.active{border-color:#9baee477}.window.maximized{inset:12px 12px 8px!important;width:auto!important;height:auto!important;transform:none!important}.titlebar{height:43px;flex:none;background:#222833;display:flex;align-items:center;justify-content:space-between;padding:0 10px 0 14px;cursor:grab;user-select:none;border-bottom:1px solid #ffffff12}.win-title{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:600}.win-controls{display:flex;gap:5px}.win-controls button{width:27px;height:25px;border-radius:6px;background:#ffffff0a;color:#cbd2df}.win-controls button:hover{background:#ffffff20}.win-controls .close:hover{background:#a83d4b}.window-body{flex:1;min-height:0;overflow:auto;padding:18px;color:#dce1eb}.window-body p{color:var(--muted);line-height:1.6}.window-body h2{font-size:19px;font-weight:600;margin:0 0 7px}.window-body h3{font-size:13px;color:#aeb9ce;margin:18px 0 8px}.muted{color:var(--muted)}.app-tile{background:#ffffff08;border:1px solid #ffffff13;border-radius:10px;padding:14px;text-align:left}.field{width:100%;background:#10141b;border:1px solid var(--line);border-radius:8px;padding:10px;color:var(--text)}.action{background:#dce4ff;color:#171c2a;border-radius:8px;padding:9px 13px;font-weight:650}.secondary{background:#ffffff12;color:#e5e9f3;border:1px solid #ffffff18}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}.stat{padding:13px;background:#ffffff09;border:1px solid #ffffff12;border-radius:10px}.stat strong{font-size:18px;display:block}.stat span{font-size:10px;color:var(--muted)}#taskbar{position:absolute;bottom:0;left:0;right:0;height:58px;background:#11151ddf;border-top:1px solid #ffffff18;backdrop-filter:blur(24px);display:flex;align-items:center;padding:0 15px;gap:9px;z-index:1000}.start{height:38px;padding:0 14px;border-radius:10px;background:#e1e7ff;color:#161b28;font-weight:750}.task-apps{display:flex;gap:5px;flex:1;min-width:0}.task-app{padding:9px 11px;border-radius:8px;background:#ffffff0c;color:#cbd3e3;font-size:11px;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.task-app.active{background:#ffffff20;color:white}.tray{display:flex;align-items:center;gap:12px;color:#c7cfdd;font-size:11px}.tray button{background:transparent;color:inherit;font-size:16px}#start-menu{position:absolute;z-index:1100;bottom:68px;left:14px;width:min(360px,calc(100vw - 28px));background:#1a1f29f5;border:1px solid #ffffff24;border-radius:15px;padding:17px;box-shadow:0 22px 70px #0008;backdrop-filter:blur(24px);display:none}#start-menu.open{display:block}.start-head{display:flex;justify-content:space-between;margin-bottom:15px}.start-search{margin-bottom:12px}.start-list{display:grid;grid-template-columns:1fr 1fr;gap:7px}.start-item{padding:11px;border-radius:9px;background:#ffffff09;text-align:left}.start-item:hover{background:#ffffff18}.start-item span{font-size:17px;margin-right:8px}.start-item small{display:block;color:var(--muted);margin:4px 0 0 27px;font-size:10px}#toast{position:absolute;right:20px;bottom:76px;background:#252c38;border:1px solid #ffffff25;border-radius:10px;padding:11px 14px;opacity:0;transition:.2s;pointer-events:none;z-index:1300}#toast.show{opacity:1}.terminal{background:#090c11;border-radius:9px;padding:13px;height:100%;display:flex;flex-direction:column;font:12px ui-monospace,monospace}.terminal-output{flex:1;overflow:auto;white-space:pre-wrap;color:#c9d7c8;line-height:1.55}.terminal-inputrow{display:flex;gap:8px;color:#a9c3a5}.terminal-input{flex:1;min-width:0;background:transparent;border:0;color:#f0f2ed;outline:0;font:inherit}.notes{height:100%;display:flex;flex-direction:column;gap:9px}.notes textarea{flex:1;resize:none;line-height:1.6}.file-row{display:flex;align-items:center;gap:12px;padding:12px;border-bottom:1px solid #ffffff12}.file-row span:first-child{font-size:21px}.file-row small{display:block;color:var(--muted);margin-top:3px}@media(max-width:600px){.brand{top:15px;left:16px}.desktop-icons{top:65px;left:9px;grid-template-columns:repeat(2,75px)}.window{min-width:0;width:calc(100vw - 20px);height:calc(100dvh - 100px);left:10px!important;top:10px!important;transform:none!important}.window.maximized{inset:5px 5px 4px!important}.task-app{max-width:90px;padding:9px 7px}.tray{gap:6px}.stat-grid{grid-template-columns:1fr 1fr}}
 
-/* Windows 10-inspired desktop skin */
-:root{color-scheme:dark;--line:#454545;--text:#f3f3f3;--muted:#b8b8b8;font:14px "Segoe UI",Tahoma,Arial,sans-serif}
-body{background:#0875bd;color:#f3f3f3}
-#desktop{background:linear-gradient(125deg,#07599b 0%,#087fc4 48%,#063b78 100%)}
-.wallpaper-mark{opacity:.09;font-size:min(48vw,540px);font-weight:300;color:#d8f0ff}
-.brand{top:14px;right:20px;left:auto;font-size:11px;letter-spacing:.12em;opacity:.75}
-.brand-mark{border-radius:2px;width:22px;height:22px}
-.desktop-icons{top:18px;left:12px;gap:3px;grid-template-columns:1fr}
-.desk-icon{width:82px;min-height:76px;border-radius:2px;text-shadow:1px 1px 2px #000;gap:5px}
-.desk-icon:hover{background:#ffffff22;outline:1px solid #ffffff35}
-.glyph{font-size:29px}
-.window{border:1px solid #555;border-radius:2px;background:#f1f1f1;color:#222;box-shadow:0 8px 26px #0008;backdrop-filter:none;min-width:290px}
-.window.active{border-color:#888;box-shadow:0 9px 30px #0009}
-.titlebar{height:34px;background:#f1f1f1;color:#222;border-bottom:1px solid #ddd;padding-left:10px;cursor:grab}
-.win-title{font-size:12px;font-weight:400;color:#222}
-.win-controls{gap:0;height:34px}
-.win-controls button{height:34px;width:44px;border-radius:0;background:transparent;color:#333;font-size:13px}
-.win-controls button:hover{background:#ddd}
-.win-controls .close:hover{background:#e81123;color:#fff}
-.window-body{background:#fff;color:#222;padding:18px}
-.window-body p{color:#555}
-.window-body h2{color:#222;font-size:20px;font-weight:400}
-.window-body h3{color:#333}
-.muted{color:#666}
-.field{background:#fff;border:1px solid #999;border-radius:0;color:#222}
-.action{border-radius:0;background:#0078d4;color:#fff}
-.secondary{border-radius:0;background:#eee;color:#222;border:1px solid #aaa}
-.app-tile{border-radius:0;background:#f5f5f5;border:1px solid #ddd;color:#222}
-.stat{border-radius:0;background:#f5f5f5;border:1px solid #ddd}.stat strong{color:#222}.stat span{color:#555}
-#taskbar{height:48px;background:#171717;border-top:1px solid #333;backdrop-filter:none;padding:0;gap:0}
-.start{height:48px;min-width:48px;border-radius:0;padding:0 14px;background:#171717;color:#eee;font-size:22px;font-weight:400}
-.start:hover{background:#333}
-.task-apps{height:48px;gap:0}
-.task-app{height:48px;max-width:190px;border-radius:0;padding:0 16px;background:transparent;border-bottom:2px solid transparent;font-size:12px}
-.task-app:hover{background:#333}
-.task-app.active{background:#303030;border-bottom-color:#168bd2;color:#fff}
-.tray{height:48px;padding:0 13px;gap:13px;color:#eee}
-#start-menu{bottom:48px;left:0;width:min(620px,calc(100vw - 12px));height:min(570px,calc(100dvh - 60px));border-radius:0;background:#202020f7;border:1px solid #454545;padding:0;box-shadow:0 8px 25px #0009;backdrop-filter:blur(12px)}
-.start-head{padding:15px 18px;margin:0;background:#191919;border-bottom:1px solid #3c3c3c;font-size:12px}
-.start-search{margin:12px 14px;width:calc(100% - 28px);height:34px;background:#333;border:1px solid #555;color:#fff}
+
+/* Sinth original desktop visual system — independent assets and styling */
+:root{color-scheme:dark;--line:#41464d;--text:#f0f1f2;--muted:#a7adb4;font:14px Inter,system-ui,sans-serif}
+body{background:#17191c;color:var(--text)}
+#desktop{background:linear-gradient(145deg,#252a30 0%,#1b2025 48%,#111519 100%)}
+.wallpaper-mark{opacity:.07;font-size:min(48vw,520px);font-weight:300;color:#d6b77a}
+.brand{top:18px;right:22px;left:auto;font-size:11px;letter-spacing:.18em;color:#e5d3ad;opacity:.9}
+.brand-mark{border-radius:3px;width:23px;height:23px;border:1px solid #b79b69;color:#e1c58f}
+.desktop-icons{top:18px;left:12px;gap:4px;grid-template-columns:1fr}
+.desk-icon{width:86px;min-height:76px;border-radius:3px;text-shadow:0 1px 3px #000;gap:5px}
+.desk-icon:hover{background:#ffffff14;outline:1px solid #c4aa7638}
+.glyph{font-size:28px;color:#d8c39b}
+.window{border:1px solid #59616a;border-radius:3px;background:#e9eaeb;color:#202428;box-shadow:0 12px 34px #0009;backdrop-filter:none;min-width:290px}
+.window.active{border-color:#b89b68;box-shadow:0 12px 38px #000a}
+.titlebar{height:36px;background:#292f35;color:#f0f1f2;border-bottom:1px solid #454c53;padding-left:12px;cursor:grab}
+.win-title{font-size:12px;font-weight:550;color:#f0f1f2}
+.win-controls{gap:2px;height:36px}
+.win-controls button{height:29px;width:34px;border-radius:2px;background:transparent;color:#d8dde1;font-size:13px}
+.win-controls button:hover{background:#454d55}
+.win-controls .close:hover{background:#a74c47;color:#fff}
+.window-body{background:#f4f4f2;color:#24282c;padding:18px}
+.window-body p{color:#565d63}
+.window-body h2{color:#24282c;font-size:20px;font-weight:550}
+.window-body h3{color:#41484e}
+.muted{color:#70777d}
+.field{background:#fff;border:1px solid #aeb3b7;border-radius:3px;color:#222}
+.action{border-radius:3px;background:#9b7943;color:#fff}
+.secondary{border-radius:3px;background:#e5e3de;color:#333;border:1px solid #c6c2ba}
+.app-tile{border-radius:3px;background:#ebeae6;border:1px solid #d2d0ca;color:#262a2d}
+.stat{border-radius:3px;background:#ebeae6;border:1px solid #d2d0ca}.stat strong{color:#24282c}.stat span{color:#62686d}
+#taskbar{height:49px;background:#15191d;border-top:1px solid #41474d;backdrop-filter:none;padding:0;gap:0}
+.start{height:49px;min-width:54px;border-radius:0;padding:0 15px;background:#252b30;color:#e5d3ad;font-size:18px;font-weight:600;border-right:1px solid #41474d}
+.start:hover{background:#343c42}
+.task-apps{height:49px;gap:0}
+.task-app{height:49px;max-width:190px;border-radius:0;padding:0 16px;background:transparent;border-bottom:2px solid transparent;font-size:12px}
+.task-app:hover{background:#292f34}
+.task-app.active{background:#252c31;border-bottom-color:#b89b68;color:#fff}
+.tray{height:49px;padding:0 13px;gap:13px;color:#d7dadd}
+#start-menu{bottom:49px;left:0;width:min(600px,calc(100vw - 12px));height:min(540px,calc(100dvh - 60px));border-radius:0;background:#20262bf7;border:1px solid #4a5157;padding:0;box-shadow:0 12px 32px #000a;backdrop-filter:blur(10px)}
+.start-head{padding:16px 18px;margin:0;background:#191e22;border-bottom:1px solid #41484e;color:#e5d3ad;font-size:12px}
+.start-search{margin:12px 14px;width:calc(100% - 28px);height:35px;background:#30373d;border:1px solid #596169;color:#fff}
 .start-list{padding:5px 12px 14px;grid-template-columns:1fr 1fr;gap:3px;overflow:auto;max-height:calc(100% - 100px)}
-.start-item{border-radius:0;background:transparent;padding:13px 10px;color:#f4f4f4;text-align:left}
-.start-item:hover{background:#3b3b3b}
-.start-item small{color:#aaa}
-#toast{border-radius:0;background:#252525;border:1px solid #555}
-.terminal{border-radius:0}
+.start-item{border-radius:2px;background:transparent;padding:13px 10px;color:#f0f1f2;text-align:left}
+.start-item:hover{background:#343d43}
+.start-item span{color:#d8c39b}
+.start-item small{color:#aab1b6}
+#toast{border-radius:3px;background:#272e33;border:1px solid #555f66}
+.terminal{border-radius:3px}
 @media(max-width:600px){.brand{top:12px;right:12px}.desktop-icons{top:10px;left:5px;grid-template-columns:repeat(2,76px)}#start-menu{width:calc(100vw - 8px);left:0}.task-app{max-width:105px;padding:0 8px}.tray{padding:0 7px;gap:6px}}
-</style></head><body><main id="desktop"><div class="wallpaper-mark">▱</div><div class="brand"><span class="brand-mark">⊞</span><span>SINTH WEBOS</span></div>
+</style></head><body><main id="desktop"><div class="wallpaper-mark">▱</div><div class="brand"><span class="brand-mark">S</span><span>SINTH WEBOS</span></div>
 <div class="desktop-icons"><button class="desk-icon" data-app="files"><span class="glyph">▤</span><span>Arquivos</span></button><button class="desk-icon" data-app="notes"><span class="glyph">▧</span><span>Notas</span></button><button class="desk-icon" data-app="terminal"><span class="glyph">⌘</span><span>Terminal</span></button><button class="desk-icon" data-app="settings"><span class="glyph">⚙</span><span>Configurações</span></button></div><div id="windows"></div>
 <div id="start-menu"><div class="start-head"><b>SINTH WEBOS</b><span class="muted">Workspace</span></div><input id="app-search" class="field start-search" placeholder="Pesquisar aplicativos…"><div class="start-list"><button class="start-item" data-launch="files"><span>▤</span>Arquivos<small>Explorador</small></button><button class="start-item" data-launch="notes"><span>▧</span>Notas<small>Editor de texto</small></button><button class="start-item" data-launch="terminal"><span>⌘</span>Terminal<small>Ambiente de comandos</small></button><button class="start-item" data-launch="calculator"><span>＋</span>Calculadora<small>Cálculos rápidos</small></button><button class="start-item" data-launch="settings"><span>⚙</span>Configurações<small>Personalização</small></button><button class="start-item" data-launch="about"><span>◈</span>Sobre<small>Informações do sistema</small></button></div></div>
-<div id="toast"></div><footer id="taskbar"><button id="start-button" class="start" aria-label="Iniciar" title="Iniciar">⊞</button><div id="task-apps" class="task-apps"></div><div class="tray"><span>WEB SHELL</span><span id="clock"></span><button id="power" title="Encerrar sessão">⏻</button></div></footer></main>
+<div id="toast"></div><footer id="taskbar"><button id="start-button" class="start" aria-label="Iniciar" title="Iniciar">S</button><div id="task-apps" class="task-apps"></div><div class="tray"><span>WEB SHELL</span><span id="clock"></span><button id="power" title="Encerrar sessão">⏻</button></div></footer></main>
 <script>
 (()=>{const $=s=>document.querySelector(s),root=$('#windows'),menu=$('#start-menu'),tasks=$('#task-apps');let z=10,n=0,active=null;
 const apps={
