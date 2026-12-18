@@ -39,3 +39,13 @@
 - Sessão Windows 10 Tiles: barra escura, menu Iniciar escuro e grade de blocos coloridos.
 - Seletor XP / 7 Aero / 10 Tiles no desktop e nas Configurações; preferência salva localmente no navegador.
 - Mantidas as limitações funcionais já documentadas: terminal demonstrativo e explorador de arquivos de exemplo.
+
+
+## 0.3.0 — experiência adaptável por dispositivo
+
+- Layout específico para telefone: aplicativos ocupam a área útil como telas de trabalho, com barra inferior compacta, menu adaptado e controles maiores para toque.
+- Layout para tablets: janelas com dimensões intermediárias, controles ampliados, ícones reorganizados e menu dimensionado para uso tátil.
+- Layout desktop preservado: janelas livres, arraste com mouse, barra de tarefas e menu completo.
+- Ajuste ao redimensionamento e à rotação da tela; janelas são reposicionadas para permanecer na área visível.
+- Suporte a áreas seguras (notch e indicadores de gesto), altura dinâmica de viewport e preferência por movimento reduzido.
+- As três sessões visuais (XP Luna, Windows 7 Aero e Windows 10 Tiles) permanecem disponíveis nos três formatos.
