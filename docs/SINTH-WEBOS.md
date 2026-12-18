@@ -143,7 +143,7 @@ Esses aplicativos são implementações web simplificadas com identidade própri
 
 ### Shell e interface
 - Identidade Sinth Dark em preto/grafite, azul-claro para foco, seleção e ações; linhas retas e maior contraste.
-- Fundo cósmico procedural com núcleo gráfico inspirado em wafer de silício e marca Sinth.
+- Wallpaper JPG cósmico com wafer de silício, núcleo luminoso e sobreposições visuais em CSS.
 - Apresentação inicial de três segundos; depois o desktop é exibido.
 - Área de ícones isolada da área de janelas; no celular, janelas abrem abaixo dos atalhos.
 - Menu Iniciar com animação e botão circular com árvore.
