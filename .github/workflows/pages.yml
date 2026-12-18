@@ -48,6 +48,11 @@ jobs:
         run: |
           mkdir -p dist/sinth-tag
           cp -R sinth-tag/. dist/sinth-tag/
+      - name: Include Sinth WebOS desktop
+        run: |
+          mkdir -p dist/sinth-webos
+          cp -R sinth-webos/. dist/sinth-webos/
+          test -s dist/sinth-webos/index.html
       - name: Validate radio assets
         run: |
           node --check public/radio.js
