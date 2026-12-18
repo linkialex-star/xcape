@@ -1,77 +1,76 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101216"><title>Sinth WebOS</title>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17191c">
+<meta name="description" content="Sinth WebOS 0.1 — ambiente desktop experimental executado no navegador.">
+<title>Sinth WebOS 0.1</title>
 <style>
-:root{color-scheme:dark;--line:#343b47;--text:#f2f4f7;--muted:#9aa4b2;font:14px Inter,system-ui,sans-serif}*{box-sizing:border-box}body{margin:0;background:#0d0f13;color:var(--text);overflow:hidden}button,input,textarea{font:inherit}button{color:inherit;cursor:pointer;border:0}#desktop{height:100dvh;position:relative;overflow:hidden;background:radial-gradient(ellipse at 72% 23%,#303b58 0,#1a2130 24%,transparent 55%),radial-gradient(ellipse at 18% 80%,#273344 0,transparent 42%),linear-gradient(135deg,#11151d,#171b24 55%,#101318)}.wallpaper-mark{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;opacity:.12;font-size:min(34vw,360px);font-weight:800;color:#c7d2fe}.brand{position:absolute;top:24px;left:28px;display:flex;align-items:center;gap:10px;font-weight:650;letter-spacing:.16em;font-size:12px}.brand-mark{width:27px;height:27px;border:1px solid #aab8dc;border-radius:9px;display:grid;place-items:center}.desktop-icons{position:absolute;top:82px;left:22px;display:grid;gap:10px}.desk-icon{width:84px;min-height:78px;padding:9px 5px;border-radius:12px;background:transparent;display:flex;flex-direction:column;align-items:center;gap:7px;color:#e8ebf4;text-shadow:0 1px 5px #000}.desk-icon:hover{background:#ffffff18}.glyph{font-size:26px}.desk-icon span:last-child{font-size:11px}#windows{position:absolute;inset:0 0 64px;pointer-events:none}.window{position:absolute;min-width:290px;min-height:190px;width:min(680px,calc(100vw - 34px));height:min(440px,calc(100dvh - 120px));background:#171b22f5;border:1px solid #ffffff24;border-radius:13px;box-shadow:0 22px 70px #0008;overflow:hidden;display:flex;flex-direction:column;pointer-events:auto;backdrop-filter:blur(24px)}.window.active{border-color:#9baee477}.window.maximized{inset:12px 12px 8px!important;width:auto!important;height:auto!important;transform:none!important}.titlebar{height:43px;flex:none;background:#222833;display:flex;align-items:center;justify-content:space-between;padding:0 10px 0 14px;cursor:grab;user-select:none;border-bottom:1px solid #ffffff12}.win-title{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:600}.win-controls{display:flex;gap:5px}.win-controls button{width:27px;height:25px;border-radius:6px;background:#ffffff0a;color:#cbd2df}.win-controls button:hover{background:#ffffff20}.win-controls .close:hover{background:#a83d4b}.window-body{flex:1;min-height:0;overflow:auto;padding:18px;color:#dce1eb}.window-body p{color:var(--muted);line-height:1.6}.window-body h2{font-size:19px;font-weight:600;margin:0 0 7px}.window-body h3{font-size:13px;color:#aeb9ce;margin:18px 0 8px}.muted{color:var(--muted)}.app-tile{background:#ffffff08;border:1px solid #ffffff13;border-radius:10px;padding:14px;text-align:left}.field{width:100%;background:#10141b;border:1px solid var(--line);border-radius:8px;padding:10px;color:var(--text)}.action{background:#dce4ff;color:#171c2a;border-radius:8px;padding:9px 13px;font-weight:650}.secondary{background:#ffffff12;color:#e5e9f3;border:1px solid #ffffff18}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}.stat{padding:13px;background:#ffffff09;border:1px solid #ffffff12;border-radius:10px}.stat strong{font-size:18px;display:block}.stat span{font-size:10px;color:var(--muted)}#taskbar{position:absolute;bottom:0;left:0;right:0;height:58px;background:#11151ddf;border-top:1px solid #ffffff18;backdrop-filter:blur(24px);display:flex;align-items:center;padding:0 15px;gap:9px;z-index:1000}.start{height:38px;padding:0 14px;border-radius:10px;background:#e1e7ff;color:#161b28;font-weight:750}.task-apps{display:flex;gap:5px;flex:1;min-width:0}.task-app{padding:9px 11px;border-radius:8px;background:#ffffff0c;color:#cbd3e3;font-size:11px;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.task-app.active{background:#ffffff20;color:white}.tray{display:flex;align-items:center;gap:12px;color:#c7cfdd;font-size:11px}.tray button{background:transparent;color:inherit;font-size:16px}#start-menu{position:absolute;z-index:1100;bottom:68px;left:14px;width:min(360px,calc(100vw - 28px));background:#1a1f29f5;border:1px solid #ffffff24;border-radius:15px;padding:17px;box-shadow:0 22px 70px #0008;backdrop-filter:blur(24px);display:none}#start-menu.open{display:block}.start-head{display:flex;justify-content:space-between;margin-bottom:15px}.start-search{margin-bottom:12px}.start-list{display:grid;grid-template-columns:1fr 1fr;gap:7px}.start-item{padding:11px;border-radius:9px;background:#ffffff09;text-align:left}.start-item:hover{background:#ffffff18}.start-item span{font-size:17px;margin-right:8px}.start-item small{display:block;color:var(--muted);margin:4px 0 0 27px;font-size:10px}#toast{position:absolute;right:20px;bottom:76px;background:#252c38;border:1px solid #ffffff25;border-radius:10px;padding:11px 14px;opacity:0;transition:.2s;pointer-events:none;z-index:1300}#toast.show{opacity:1}.terminal{background:#090c11;border-radius:9px;padding:13px;height:100%;display:flex;flex-direction:column;font:12px ui-monospace,monospace}.terminal-output{flex:1;overflow:auto;white-space:pre-wrap;color:#c9d7c8;line-height:1.55}.terminal-inputrow{display:flex;gap:8px;color:#a9c3a5}.terminal-input{flex:1;min-width:0;background:transparent;border:0;color:#f0f2ed;outline:0;font:inherit}.notes{height:100%;display:flex;flex-direction:column;gap:9px}.notes textarea{flex:1;resize:none;line-height:1.6}.file-row{display:flex;align-items:center;gap:12px;padding:12px;border-bottom:1px solid #ffffff12}.file-row span:first-child{font-size:21px}.file-row small{display:block;color:var(--muted);margin-top:3px}@media(max-width:600px){.brand{top:15px;left:16px}.desktop-icons{top:65px;left:9px;grid-template-columns:repeat(2,75px)}.window{min-width:0;width:calc(100vw - 20px);height:calc(100dvh - 100px);left:10px!important;top:10px!important;transform:none!important}.window.maximized{inset:5px 5px 4px!important}.task-app{max-width:90px;padding:9px 7px}.tray{gap:6px}.stat-grid{grid-template-columns:1fr 1fr}}
-
-
-/* Sinth original desktop visual system — independent assets and styling */
-:root{color-scheme:dark;--line:#41464d;--text:#f0f1f2;--muted:#a7adb4;font:14px Inter,system-ui,sans-serif}
-body{background:#17191c;color:var(--text)}
-#desktop{background:linear-gradient(145deg,#252a30 0%,#1b2025 48%,#111519 100%)}
-.wallpaper-mark{opacity:.07;font-size:min(48vw,520px);font-weight:300;color:#d6b77a}
-.brand{top:18px;right:22px;left:auto;font-size:11px;letter-spacing:.18em;color:#e5d3ad;opacity:.9}
-.brand-mark{border-radius:3px;width:23px;height:23px;border:1px solid #b79b69;color:#e1c58f}
-.desktop-icons{top:18px;left:12px;gap:4px;grid-template-columns:1fr}
-.desk-icon{width:86px;min-height:76px;border-radius:3px;text-shadow:0 1px 3px #000;gap:5px}
-.desk-icon:hover{background:#ffffff14;outline:1px solid #c4aa7638}
-.glyph{font-size:28px;color:#d8c39b}
-.window{border:1px solid #59616a;border-radius:3px;background:#e9eaeb;color:#202428;box-shadow:0 12px 34px #0009;backdrop-filter:none;min-width:290px}
-.window.active{border-color:#b89b68;box-shadow:0 12px 38px #000a}
-.titlebar{height:36px;background:#292f35;color:#f0f1f2;border-bottom:1px solid #454c53;padding-left:12px;cursor:grab}
-.win-title{font-size:12px;font-weight:550;color:#f0f1f2}
-.win-controls{gap:2px;height:36px}
-.win-controls button{height:29px;width:34px;border-radius:2px;background:transparent;color:#d8dde1;font-size:13px}
-.win-controls button:hover{background:#454d55}
-.win-controls .close:hover{background:#a74c47;color:#fff}
-.window-body{background:#f4f4f2;color:#24282c;padding:18px}
-.window-body p{color:#565d63}
-.window-body h2{color:#24282c;font-size:20px;font-weight:550}
-.window-body h3{color:#41484e}
-.muted{color:#70777d}
-.field{background:#fff;border:1px solid #aeb3b7;border-radius:3px;color:#222}
-.action{border-radius:3px;background:#9b7943;color:#fff}
-.secondary{border-radius:3px;background:#e5e3de;color:#333;border:1px solid #c6c2ba}
-.app-tile{border-radius:3px;background:#ebeae6;border:1px solid #d2d0ca;color:#262a2d}
-.stat{border-radius:3px;background:#ebeae6;border:1px solid #d2d0ca}.stat strong{color:#24282c}.stat span{color:#62686d}
-#taskbar{height:49px;background:#15191d;border-top:1px solid #41474d;backdrop-filter:none;padding:0;gap:0}
-.start{height:49px;min-width:54px;border-radius:0;padding:0 15px;background:#252b30;color:#e5d3ad;font-size:18px;font-weight:600;border-right:1px solid #41474d}
-.start:hover{background:#343c42}
-.task-apps{height:49px;gap:0}
-.task-app{height:49px;max-width:190px;border-radius:0;padding:0 16px;background:transparent;border-bottom:2px solid transparent;font-size:12px}
-.task-app:hover{background:#292f34}
-.task-app.active{background:#252c31;border-bottom-color:#b89b68;color:#fff}
-.tray{height:49px;padding:0 13px;gap:13px;color:#d7dadd}
-#start-menu{bottom:49px;left:0;width:min(600px,calc(100vw - 12px));height:min(540px,calc(100dvh - 60px));border-radius:0;background:#20262bf7;border:1px solid #4a5157;padding:0;box-shadow:0 12px 32px #000a;backdrop-filter:blur(10px)}
-.start-head{padding:16px 18px;margin:0;background:#191e22;border-bottom:1px solid #41484e;color:#e5d3ad;font-size:12px}
-.start-search{margin:12px 14px;width:calc(100% - 28px);height:35px;background:#30373d;border:1px solid #596169;color:#fff}
-.start-list{padding:5px 12px 14px;grid-template-columns:1fr 1fr;gap:3px;overflow:auto;max-height:calc(100% - 100px)}
-.start-item{border-radius:2px;background:transparent;padding:13px 10px;color:#f0f1f2;text-align:left}
-.start-item:hover{background:#343d43}
-.start-item span{color:#d8c39b}
-.start-item small{color:#aab1b6}
-#toast{border-radius:3px;background:#272e33;border:1px solid #555f66}
-.terminal{border-radius:3px}
-@media(max-width:600px){.brand{top:12px;right:12px}.desktop-icons{top:10px;left:5px;grid-template-columns:repeat(2,76px)}#start-menu{width:calc(100vw - 8px);left:0}.task-app{max-width:105px;padding:0 8px}.tray{padding:0 7px;gap:6px}}
-</style></head><body><main id="desktop"><div class="wallpaper-mark">▱</div><div class="brand"><span class="brand-mark">S</span><span>SINTH WEBOS</span></div>
-<div class="desktop-icons"><button class="desk-icon" data-app="files"><span class="glyph">▤</span><span>Arquivos</span></button><button class="desk-icon" data-app="notes"><span class="glyph">▧</span><span>Notas</span></button><button class="desk-icon" data-app="terminal"><span class="glyph">⌘</span><span>Terminal</span></button><button class="desk-icon" data-app="settings"><span class="glyph">⚙</span><span>Configurações</span></button></div><div id="windows"></div>
-<div id="start-menu"><div class="start-head"><b>SINTH WEBOS</b><span class="muted">Workspace</span></div><input id="app-search" class="field start-search" placeholder="Pesquisar aplicativos…"><div class="start-list"><button class="start-item" data-launch="files"><span>▤</span>Arquivos<small>Explorador</small></button><button class="start-item" data-launch="notes"><span>▧</span>Notas<small>Editor de texto</small></button><button class="start-item" data-launch="terminal"><span>⌘</span>Terminal<small>Ambiente de comandos</small></button><button class="start-item" data-launch="calculator"><span>＋</span>Calculadora<small>Cálculos rápidos</small></button><button class="start-item" data-launch="settings"><span>⚙</span>Configurações<small>Personalização</small></button><button class="start-item" data-launch="about"><span>◈</span>Sobre<small>Informações do sistema</small></button></div></div>
-<div id="toast"></div><footer id="taskbar"><button id="start-button" class="start" aria-label="Iniciar" title="Iniciar">S</button><div id="task-apps" class="task-apps"></div><div class="tray"><span>WEB SHELL</span><span id="clock"></span><button id="power" title="Encerrar sessão">⏻</button></div></footer></main>
-<script>
-(()=>{const $=s=>document.querySelector(s),root=$('#windows'),menu=$('#start-menu'),tasks=$('#task-apps');let z=10,n=0,active=null;
-const apps={
-files:{title:'Arquivos',icon:'▤',w:560,h:390,body:()=>'<h2>Arquivos</h2><p>Seu espaço de trabalho local.</p><div class="file-row"><span>📁</span><div><b>Documentos</b><small>Pasta do workspace</small></div></div><div class="file-row"><span>📁</span><div><b>Projetos</b><small>Seus projetos</small></div></div><div class="file-row"><span>🗒️</span><div><b>Bem-vindo.txt</b><small>Arquivo de exemplo</small></div></div><p>O navegador não recebe acesso irrestrito aos arquivos do dispositivo.</p>'},
-notes:{title:'Notas',icon:'▧',w:560,h:400,body:()=>'<div class="notes"><div class="row"><b>Bloco de notas</b><span class="muted" id="save-state">Salvamento automático</span></div><textarea id="note-area" class="field" placeholder="Comece a escrever…"></textarea></div>'},
-terminal:{title:'Terminal',icon:'⌘',w:620,h:410,body:()=>'<div class="terminal"><div class="terminal-output" id="term-out">Sinth WebOS [versão 0.1.0]\nTerminal demonstrativo do shell.\nDigite help para ver os comandos disponíveis.\n\n</div><div class="terminal-inputrow"><span>sinth@webos:~$</span><input id="term-in" class="terminal-input" autocomplete="off"></div></div>'},
-calculator:{title:'Calculadora',icon:'＋',w:330,h:360,body:()=>'<h2>Calculadora</h2><input id="calc-display" class="field" value="0" readonly style="font-size:25px;text-align:right;margin:8px 0 12px"><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:7px">'+['7','8','9','÷','4','5','6','×','1','2','3','−','C','0','=','+'].map(x=>'<button class="app-tile calc-key" style="text-align:center;padding:15px">'+x+'</button>').join('')+'</div>'},
-settings:{title:'Configurações',icon:'⚙',w:540,h:420,body:()=>'<h2>Configurações</h2><p>Personalize sua área de trabalho.</p><h3>APARÊNCIA</h3><div class="row"><button class="action secondary" data-theme="dark">Grafite</button><button class="action secondary" data-theme="blue">Azul noturno</button><button class="action secondary" data-theme="light">Claro</button></div><h3>SISTEMA</h3><div class="stat-grid"><div class="stat"><strong>0.1.0</strong><span>VERSÃO</span></div><div class="stat"><strong>Web</strong><span>PLATAFORMA</span></div><div class="stat"><strong>Local</strong><span>ARMAZENAMENTO</span></div></div><p>O shell gráfico funciona no navegador. O kernel Linux virtualizado ainda não está conectado.</p>'},
-about:{title:'Sobre o Sinth WebOS',icon:'◈',w:440,h:320,body:()=>'<div style="text-align:center;padding:25px 10px"><div style="font-size:48px">◈</div><h2>Sinth WebOS</h2><p>Um espaço de trabalho web, modular e independente.</p><p>Versão 0.1.0 · Preview</p><p class="muted">Interface de desktop experimental. Não é um sistema operacional instalado.</p></div>'}};
-function toast(s){const t=$('#toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2100)}
-function focus(w){document.querySelectorAll('.window').forEach(x=>x.classList.remove('active'));w.classList.add('active');w.style.zIndex=++z;active=w.dataset.id;document.querySelectorAll('.task-app').forEach(b=>b.classList.toggle('active',b.dataset.id===active))}
-function drag(w){const bar=w.querySelector('.titlebar');let sx,sy,ox,oy;bar.addEventListener('pointerdown',e=>{if(e.target.closest('button')||w.classList.contains('maximized'))return;sx=e.clientX;sy=e.clientY;ox=w.offsetLeft;oy=w.offsetTop;bar.setPointerCapture(e.pointerId);const move=v=>{w.style.left=Math.max(0,Math.min(innerWidth-w.offsetWidth,ox+v.clientX-sx))+'px';w.style.top=Math.max(0,Math.min(innerHeight-w.offsetHeight-60,oy+v.clientY-sy))+'px'};const end=()=>{bar.removeEventListener('pointermove',move);bar.removeEventListener('pointerup',end)};bar.addEventListener('pointermove',move);bar.addEventListener('pointerup',end)})}
-function launch(id){menu.classList.remove('open');let old=[...document.querySelectorAll('.window')].find(w=>w.dataset.app===id);if(old){old.style.display='flex';focus(old);return}const a=apps[id];if(!a)return;const idn=++n,w=document.createElement('section');w.className='window active';w.dataset.id=idn;w.dataset.app=id;w.style.zIndex=++z;w.style.width='min('+a.w+'px, calc(100vw - 24px))';w.style.height='min('+a.h+'px, calc(100dvh - 100px))';w.style.left=Math.max(12,Math.min(innerWidth-a.w-20,110+(n%5)*28))+'px';w.style.top=Math.max(12,Math.min(innerHeight-a.h-85,65+(n%5)*24))+'px';w.innerHTML='<header class="titlebar"><div class="win-title"><span>'+a.icon+'</span>'+a.title+'</div><div class="win-controls"><button data-min>—</button><button data-max>□</button><button class="close" data-close>×</button></div></header><div class="window-body">'+a.body()+'</div>';root.append(w);const task=document.createElement('button');task.className='task-app active';task.dataset.id=idn;task.textContent=a.icon+' '+a.title;tasks.append(task);focus(w);wire(w,id);w.addEventListener('pointerdown',()=>focus(w));w.querySelector('[data-close]').onclick=()=>{w.remove();task.remove();active=null};w.querySelector('[data-min]').onclick=()=>{w.style.display='none';task.classList.remove('active')};w.querySelector('[data-max]').onclick=()=>w.classList.toggle('maximized');task.onclick=()=>{if(w.style.display==='none'||active!==String(idn)){w.style.display='flex';focus(w)}else{w.style.display='none';task.classList.remove('active')}};drag(w)}
-function wire(w,id){if(id==='notes'){const t=w.querySelector('#note-area');t.value=localStorage.getItem('sinth-notes')||'';t.oninput=()=>{localStorage.setItem('sinth-notes',t.value);w.querySelector('#save-state').textContent='Salvo neste navegador'}}
-if(id==='terminal'){const i=w.querySelector('#term-in'),o=w.querySelector('#term-out');i.focus();i.onkeydown=e=>{if(e.key!=='Enter')return;const c=i.value.trim(),safe=c.replace(/[&<>"]/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]));o.innerHTML+='<span style="color:#a9c3a5">sinth@webos:~$</span> '+safe+'\n';const r={help:'Comandos: help, date, whoami, uname, clear, ls, pwd, about',whoami:'sinth',uname:'Sinth WebOS browser shell (não é kernel Linux)',pwd:'/home/sinth',ls:'Desktop  Documents  Projects  Notes',about:'Shell gráfico 0.1.0. Runtime Linux pendente.'};if(c==='clear')o.textContent='';else if(c==='date')o.textContent+=new Date().toString()+'\n';else o.textContent+=(r[c]||(c?'Comando não encontrado. Digite help.':''))+'\n';i.value='';o.scrollTop=o.scrollHeight}}
-if(id==='calculator'){let exp='';const d=w.querySelector('#calc-display');w.querySelectorAll('.calc-key').forEach(b=>b.onclick=()=>{const k=b.textContent;if(k==='C'){exp='';d.value='0'}else if(k==='='){try{const s=exp.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-');if(!/^[0-9+*/(). -]+$/.test(s))throw Error();d.value=String(Function('"use strict";return ('+s+')')());exp=d.value}catch{d.value='Erro';exp=''}}else{exp+=k;d.value=exp}})}
-if(id==='settings')w.querySelectorAll('[data-theme]').forEach(b=>b.onclick=()=>{const d=$('#desktop'),t=b.dataset.theme;d.style.background=t==='light'?'radial-gradient(ellipse at 70% 20%,#d9e2f5,#aebbd0 55%,#8998b0)':t==='blue'?'radial-gradient(ellipse at 72% 23%,#253f72,#101d36 55%,#0c1424)':'';toast('Tema aplicado')})}
-$('#start-button').onclick=()=>menu.classList.toggle('open');document.addEventListener('click',e=>{if(!e.target.closest('#start-menu')&&!e.target.closest('#start-button'))menu.classList.remove('open')});document.querySelectorAll('[data-app]').forEach(b=>b.ondblclick=()=>launch(b.dataset.app));document.querySelectorAll('[data-launch]').forEach(b=>b.onclick=()=>launch(b.dataset.launch));$('#app-search').oninput=e=>document.querySelectorAll('[data-launch]').forEach(b=>b.style.display=b.textContent.toLowerCase().includes(e.target.value.toLowerCase())?'block':'none');function tick(){$('#clock').textContent=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}tick();setInterval(tick,15000);$('#power').onclick=()=>toast('Feche esta aba para encerrar a sessão.');document.addEventListener('keydown',e=>{if(e.key==='Escape')menu.classList.remove('open');if((e.ctrlKey||e.metaKey)&&e.key===' '){e.preventDefault();menu.classList.toggle('open')}});launch('about')
-})();
-</script></body></html>
+:root{color-scheme:dark;font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif;background:#17191c;color:#f0f1f2}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 75% 12%,#34302a 0,transparent 34%),linear-gradient(145deg,#1c2024,#111416 70%);color:#f0f1f2}
+a{color:inherit;text-decoration:none}.wrap{width:min(1080px,calc(100% - 40px));margin:auto}
+header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff18}
+.brand{display:flex;align-items:center;gap:12px;letter-spacing:.16em;font-size:12px;font-weight:700}.mark{width:32px;height:32px;border:1px solid #b99b68;color:#e5d1a7;display:grid;place-items:center;font-size:16px;border-radius:4px}
+.version{font-size:11px;letter-spacing:.1em;color:#c8b38e;border:1px solid #6f6048;padding:7px 10px;border-radius:3px}
+main{padding:76px 0 54px}.eyebrow{color:#c7ad7d;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+h1{font-size:clamp(42px,7vw,76px);line-height:.98;letter-spacing:-.055em;font-weight:560;max-width:780px;margin:20px 0}
+.lead{font-size:17px;line-height:1.7;color:#b6bdc2;max-width:660px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin:32px 0 54px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:3px;font-size:13px;font-weight:650;border:1px solid #b99b68}
+.primary{background:#b99b68;color:#17191c}.secondary{color:#e7e1d5;background:#ffffff08;border-color:#ffffff32}
+.preview{border:1px solid #50565a;background:#202529;padding:14px;border-radius:5px;box-shadow:0 24px 70px #0008}
+.preview-top{height:30px;display:flex;align-items:center;gap:7px;border-bottom:1px solid #ffffff19;padding:0 4px 12px;color:#b7bdc0;font-size:11px}
+.dot{width:7px;height:7px;border-radius:50%;background:#7c827f}.preview-screen{min-height:210px;margin-top:12px;background:radial-gradient(ellipse at 65% 25%,#4a4030 0,transparent 36%),linear-gradient(135deg,#292f32,#15191c);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.preview-screen:before{content:"S";font-size:clamp(100px,20vw,220px);font-weight:250;color:#d2bd94;opacity:.10}
+.preview-caption{position:absolute;bottom:15px;left:17px;color:#c3c7c6;font-size:11px;letter-spacing:.12em}
+section{padding:58px 0;border-top:1px solid #ffffff18}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:24px}
+h2{font-size:25px;font-weight:550;letter-spacing:-.03em;margin:0}.sub{color:#aab1b5;font-size:13px;line-height:1.6;max-width:480px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.item{padding:20px;border:1px solid #ffffff1c;background:#ffffff06;border-radius:4px;min-height:130px}
+.item b{display:block;font-size:14px;margin-bottom:9px;font-weight:600}.item p{margin:0;color:#aeb5b8;font-size:12px;line-height:1.65}
+.status{display:inline-block;color:#d4bd91;font-size:10px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px}
+.roadmap{display:grid;grid-template-columns:1fr 1fr;gap:10px}.road{display:flex;gap:14px;padding:16px;border-bottom:1px solid #ffffff1a}.num{color:#c6a875;font-size:11px;padding-top:3px}.road b{font-size:13px;font-weight:550}.road p{font-size:12px;color:#aab1b5;line-height:1.5;margin:6px 0 0}
+.notice{border-left:2px solid #b99b68;padding:14px 18px;background:#ffffff08;color:#b8c0c2;font-size:12px;line-height:1.7}
+footer{padding:24px 0 40px;border-top:1px solid #ffffff18;color:#929a9e;font-size:11px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:700px){main{padding:55px 0 38px}.grid{grid-template-columns:1fr 1fr}.roadmap{grid-template-columns:1fr}.section-head{display:block}.section-head .sub{margin-top:10px}}
+@media(max-width:460px){.wrap{width:calc(100% - 28px)}.grid{grid-template-columns:1fr}.actions .btn{width:100%}header{height:66px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><a class="brand" href="./"><span class="mark">S</span><span>SINTH WEBOS</span></a><span class="version">VERSÃO 0.1.0</span></header>
+<main>
+<div class="eyebrow">Ambiente desktop experimental · 2026</div>
+<h1>Um espaço digital.<br>Uma nova camada.</h1>
+<p class="lead">Sinth WebOS é um ambiente desktop independente, executado no navegador. Esta primeira versão estabelece a interface, a navegação por janelas e os aplicativos básicos para evoluir em ciclos.</p>
+<div class="actions"><a class="btn primary" href="./desktop.html">Abrir ambiente desktop <span aria-hidden="true">↗</span></a><a class="btn secondary" href="https://github.com/linkialex-star/xcape/tree/main/sinth-webos">Ver código e documentação</a></div>
+<div class="preview"><div class="preview-top"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span style="margin-left:8px">SINTH · DESKTOP PREVIEW</span></div><div class="preview-screen"><span class="preview-caption">INTERFACE 0.1 — PREVIEW</span></div></div>
+</main>
+<section>
+<div class="section-head"><h2>O que já pode ser avaliado</h2><p class="sub">A versão 0.1 é uma base navegável. Os itens abaixo indicam o que está implementado e o que ainda é demonstrativo.</p></div>
+<div class="grid">
+<article class="item"><span class="status">Disponível</span><b>Área de trabalho</b><p>Desktop web com ícones, barra de tarefas e menu de aplicativos.</p></article>
+<article class="item"><span class="status">Disponível</span><b>Janelas</b><p>Abrir, focar, mover, minimizar, maximizar e fechar janelas.</p></article>
+<article class="item"><span class="status">Disponível</span><b>Notas</b><p>Bloco de notas com persistência local no navegador.</p></article>
+<article class="item"><span class="status">Experimental</span><b>Terminal</b><p>Comandos demonstrativos; ainda não executa um shell Linux real.</p></article>
+<article class="item"><span class="status">Demonstrativo</span><b>Arquivos</b><p>Explorador visual com conteúdo de exemplo, sem sistema de arquivos virtual completo.</p></article>
+<article class="item"><span class="status">Disponível</span><b>Ferramentas</b><p>Calculadora, configurações e tela Sobre.</p></article>
+</div>
+</section>
+<section>
+<div class="section-head"><h2>Próximas etapas</h2><p class="sub">A evolução será incremental, priorizando recursos funcionais e transparência sobre limitações.</p></div>
+<div class="roadmap">
+<div class="road"><span class="num">01</span><div><b>Explorador de arquivos funcional</b><p>Pastas, arquivos de demonstração editáveis e armazenamento persistente próprio.</p></div></div>
+<div class="road"><span class="num">02</span><div><b>Experiência de desktop</b><p>Redimensionamento, encaixe de janelas, atalhos e notificações.</p></div></div>
+<div class="road"><span class="num">03</span><div><b>Runtime Linux no navegador</b><p>Pesquisa e prova de conceito isolada de virtualização/WASM; não faz parte da 0.1.</p></div></div>
+<div class="road"><span class="num">04</span><div><b>Persistência e segurança</b><p>Modelo de armazenamento, permissões e limites de execução documentados.</p></div></div>
+</div>
+</section>
+<section>
+<div class="notice"><b style="color:#e3d2ae">Nota técnica:</b> Sinth WebOS 0.1 é um shell de desktop web. Não é uma distribuição Linux, não acessa nem controla o computador hospedeiro e não deve ser tratado como ambiente seguro para executar código não confiável. A identidade visual e os componentes são próprios; não são utilizados ativos proprietários da Microsoft.</div>
+<div class="actions" style="margin-bottom:0"><a class="btn primary" href="./desktop.html">Testar a versão 0.1</a><a class="btn secondary" href="https://github.com/linkialex-star/xcape/issues/new/choose">Enviar avaliação / sugestão</a></div>
+</section>
+<footer><span>© Sinth WebOS · Projeto experimental</span><span><a href="https://github.com/linkialex-star/xcape">Repositório XCAPE</a> · <a href="./CHANGELOG.md">Changelog</a></span></footer>
+</div>
+</body>
+</html>
