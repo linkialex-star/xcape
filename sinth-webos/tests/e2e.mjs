@@ -89,7 +89,7 @@ try {
   const jsonDownload=page.waitForEvent('download');
   await backup.locator('[data-backup-export]').click();
   if(!(await jsonDownload).suggestedFilename().endsWith('.json'))throw new Error('Backup export failed');
-  await page.waitForFunction(()=>window.SinthStorage&&window.SinthStorage.backend()==='IndexedDB',{timeout:8000});
+  await page.waitForFunction(()=>window.SinthStorage&&window.SinthStorage.backend()==='IndexedDB',null,{timeout:8000});
   await page.evaluate(()=>localStorage.setItem('sinth-idb-e2e','persisted'));
   await page.waitForFunction(async()=>{const db=await new Promise((resolve,reject)=>{const r=indexedDB.open('sinth-workspace');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});return await new Promise(resolve=>{const tx=db.transaction('kv','readonly'),r=tx.objectStore('kv').get('sinth-idb-e2e');r.onsuccess=()=>resolve(r.result?.value==='persisted');r.onerror=()=>resolve(false)})});
   await page.reload();
