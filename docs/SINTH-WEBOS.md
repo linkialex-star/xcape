@@ -1,0 +1,68 @@
+# Sinth WebOS
+
+**Versão:** 0.1.0 — preview inicial  
+**Data:** 17/12/2026
+
+## Objetivo
+Desktop web funcional, simples e sofisticado, com janelas independentes, barra de tarefas, menu de aplicativos e ferramentas integradas.
+
+## Arquitetura em camadas
+1. **Sinth Shell:** HTML/CSS/JavaScript hospedável como site estático no GitHub Pages.
+2. **Aplicativos web:** Arquivos (workspace demonstrativo), Notas (localStorage), Terminal demonstrativo, Calculadora, Configurações e Sobre.
+3. **Linux Runtime (próxima fase):** kernel Linux convidado executado no navegador via emulador x86/WebAssembly.
+4. **Persistência e segurança:** armazenamento local no protótipo; integração futura opcional, sem permissões implícitas ao computador.
+
+## Kernel Linux: decisão técnica
+A interface gráfica não é um kernel. Para executar Linux real sem instalar nada no PC, a próxima camada será uma VM/emulador no navegador.
+
+- [v86](https://github.com/copy/v86): emulador x86/WebAssembly de código aberto. Executa kernels Linux, principalmente 32-bit; Alpine Linux e Buildroot são opções de guest. Licença BSD-2-Clause.
+- [WebVM](https://github.com/leaningtech/webvm): ambiente Linux no navegador baseado em CheerpX; revisar condições de uso/licença do runtime antes de adotar.
+- [v86_64](https://github.com/portlandhodl/v86_64): projeto experimental para kernels de 64 bits; avaliar maturidade antes de depender dele.
+
+**Escolha inicial para prova de conceito:** v86 + imagem mínima Alpine Linux 32-bit, servida como asset versionado/release ou hospedagem compatível. Kernel e disco virtual são uma camada separada do shell. Navegador impõe limites de CPU, memória, rede e armazenamento; a VM deve permanecer isolada.
+
+Referências: [v86](https://github.com/copy/v86), [WebVM](https://github.com/leaningtech/webvm), [v86_64](https://github.com/portlandhodl/v86_64).
+
+## Estado do preview
+- [x] Desktop e wallpaper.
+- [x] Ícones com duplo clique.
+- [x] Janelas móveis, foco, minimizar, maximizar e fechar.
+- [x] Barra de tarefas e alternância entre janelas.
+- [x] Menu iniciar e pesquisa.
+- [x] Notas com salvamento automático no navegador.
+- [x] Calculadora.
+- [x] Terminal demonstrativo com comandos locais limitados.
+- [x] Configurações de aparência.
+- [ ] Kernel Linux real inicializando no navegador.
+- [ ] Terminal conectado ao shell Linux convidado.
+- [ ] Sistema de arquivos virtual Linux persistente.
+- [ ] Rede da VM e testes de desempenho.
+
+## Como abrir
+Abra `sinth-webos/index.html` no navegador ou publique a pasta no GitHub Pages. Para testes locais, sirva por HTTP.
+
+## Segurança e limites
+- O terminal desta versão é demonstrativo; não executa comandos do host.
+- A interface não instala software nem acessa arquivos do PC automaticamente.
+- Notas ficam no armazenamento local do navegador.
+- Não inserir credenciais ou segredos no frontend.
+- A futura VM Linux deverá usar imagem confiável e isolamento de host.
+
+## Histórico
+
+### 17/12/2026 — Sinth WebOS 0.1.0
+- Criado primeiro desktop web em arquivo independente.
+- Implementados janelas, taskbar, menu, notas, calculadora, terminal demonstrativo e configurações.
+- Registrada arquitetura para evoluir até um Linux guest real.
+- Kernel Linux ainda não integrado; esta versão não deve ser anunciada como distribuição Linux completa.
+
+### Modelo de registro
+~~~md
+### DD/MM/AAAA — versão
+- Funcionalidades:
+- Arquivos alterados:
+- Testes:
+- Resultado:
+- Pendências:
+- Commit:
+~~~
