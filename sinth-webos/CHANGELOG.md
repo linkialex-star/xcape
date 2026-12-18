@@ -1,5 +1,28 @@
 # Sinth WebOS — histórico de versões
 
+## 0.5.0 — Sinth Dark e ferramentas ampliadas
+
+- Nova identidade Sinth Dark: preto/grafite, azul-claro para seleção e destaque, linhas retas e contraste reforçado.
+- Fundo cósmico procedural com núcleo de silício e marca Sinth; abertura de apresentação com duração total de 3 segundos.
+- Ícones de desktop reservados em coluna própria; janelas não se sobrepõem à área de ícones. Em telas pequenas, janelas começam abaixo dos atalhos.
+- Menu Iniciar animado e botão circular com árvore; Painel de Controle acessível por ícone no desktop.
+- Painel com aparência, volume de mídia do próprio ambiente, teste de som, gravação de tela via permissões do navegador, relógio/fuso horário e idioma.
+- Idiomas Português (Brasil) e English (United States), com indicador PT/US na bandeja.
+- Writer com edição rica básica, salvamento local e exportação TXT, HTML, RTF, DOCX e ODT.
+- Calc/Excel com grade editável, fórmulas aritméticas e funções SUM, AVERAGE, MIN, MAX e COUNT, importação CSV e exportação CSV, TSV e XLSX.
+- Paint com lápis, borracha, linha, retângulo, elipse, texto, importação de imagem, desfazer e exportação PNG.
+- Navegador com campo de endereço/pesquisa e abertura em nova aba pelo navegador padrão do dispositivo.
+- Transições de abertura, minimização, maximização e fechamento de janelas.
+
+### Limites técnicos da versão 0.5.0
+- O Sinth WebOS é um desktop web, não um sistema operacional instalado. Não controla o volume global do aparelho nem acessa livremente o sistema de arquivos.
+- O controle de volume se aplica a elementos de áudio/vídeo da própria página; o teste de som é local. A gravação depende de HTTPS, suporte a MediaRecorder e permissão explícita do navegador.
+- O módulo Navegador não é o Firefox nem inclui seu motor; encaminha URLs para o navegador do dispositivo.
+- Writer e planilhas são editores próprios simplificados; DOCX/ODT e XLSX são formatos de intercâmbio básicos, não equivalem a toda a compatibilidade dos aplicativos oficiais. Fórmulas suportadas estão documentadas na interface.
+- Arquivos e preferências permanecem no armazenamento local do navegador.
+
+# Sinth WebOS — histórico de versões
+
 ## 0.1.0 — primeira versão pública
 
 - Direção visual revisada: referências estéticas a Windows XP, Windows 7 e Windows 10 — paleta azul/verde viva, brilho Aero, janelas claras, botão Iniciar verde, barra azul translúcida e menu de aplicativos em blocos.
