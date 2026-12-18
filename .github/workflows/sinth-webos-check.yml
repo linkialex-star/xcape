@@ -1,4 +1,4 @@
-name: Sinth WebOS 0.9 quality checks
+name: Sinth WebOS quality checks
 on:
   push:
     branches: [main, sinth-webos-v0.9]
