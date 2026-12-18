@@ -1,0 +1,57 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+import vm from 'node:vm';
+
+const root = new URL('../', import.meta.url);
+const read = path => readFileSync(new URL(path, root), 'utf8');
+const desktop = read('desktop.html');
+const landing = read('index.html');
+const worker = read('sw.js');
+const manifest = JSON.parse(read('manifest.webmanifest'));
+
+test('desktop HTML contains one parseable application script', () => {
+  const scripts = [...desktop.matchAll(/<script[^>]*>([\\s\\S]*?)<\\/script>/gi)];
+  assert.ok(scripts.length >= 1, 'inline application script missing');
+  for (const match of scripts) new vm.Script(match[1]);
+});
+
+test('service worker JavaScript parses', () => {
+  new vm.Script(worker);
+});
+
+test('PWA manifest has a valid standalone launch target', () => {
+  assert.equal(manifest.name, 'Sinth WebOS');
+  assert.equal(manifest.lang, 'pt-BR');
+  assert.equal(manifest.display, 'standalone');
+  assert.equal(manifest.start_url, './desktop.html');
+  assert.equal(manifest.scope, './');
+});
+
+test('all precached shell assets exist', () => {
+  const match = worker.match(/const SHELL=\\[([\\s\\S]*?)\\];/);
+  assert.ok(match, 'precache list missing');
+  const paths = [...match[1].matchAll(/'([^']+)'/g)].map(x => x[1]);
+  for (const path of paths) {
+    if (path === './') continue;
+    assert.ok(existsSync(new URL(path.replace(/^\\.\\//, ''), root)), `missing offline asset: ${path}`);
+  }
+});
+
+test('diagnostics app is registered and reachable from Start', () => {
+  assert.match(desktop, /health:\\{title:'Integridade do sistema'/);
+  assert.match(desktop, /data-launch="health"/);
+  assert.match(desktop, /data-run-diagnostics/);
+  assert.match(desktop, /function runDiagnostics\\(/);
+});
+
+test('window controls expose all three actions', () => {
+  assert.match(desktop, /data-min title="Minimizar"/);
+  assert.match(desktop, /data-max title="Maximizar"/);
+  assert.match(desktop, /data-close title="Fechar"/);
+});
+
+test('product copy does not claim a native Linux kernel or Firefox engine', () => {
+  assert.match(landing, /não inclui kernel Linux/i);
+  assert.match(landing, /não incorpora.*Firefox/i);
+});
