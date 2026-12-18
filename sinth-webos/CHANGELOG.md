@@ -1,5 +1,29 @@
 # Sinth WebOS — histórico de versões
 
+## 1.0.0-beta.1 — desktop ampliado
+
+### Aplicativos adicionados
+- **Terminal Sinth:** shell virtual local com comandos `help`, `ls`, `pwd`, `date`, `whoami`, `sysinfo`, `echo`, `mkdir`, `touch`, `cat`, `write`, `rm` e `clear`. Os comandos operam exclusivamente no workspace virtual Sinth; não executam comandos do sistema hospedeiro.
+- **Gerenciador de Tarefas:** lista janelas/aplicativos, indica estado visível/minimizado e permite finalizar processos do próprio desktop.
+- **Calendário e Agenda:** navegação mensal, seleção de datas, criação e exclusão de compromissos com persistência local.
+- **Informações do Sistema:** versão, conectividade, janelas, estimativa de armazenamento e capacidades disponíveis no navegador.
+
+### Integração
+- Aplicativos registrados no menu Iniciar e no catálogo Programas.
+- Continuidade das versões XP Luna, Windows 7 Aero e Windows 10 Tiles; interface responsiva e PWA preservadas.
+- Versão de produto registrada como `1.0.0-beta.1`.
+
+### Limites
+- Terminal é um shell virtual restrito ao workspace, não um terminal Linux e não executa processos do dispositivo.
+- Gerenciador não recebe métricas privilegiadas de CPU/RAM por processo; o navegador não as expõe.
+- Calendário e arquivos permanecem locais ao navegador; não há sincronização multiusuário.
+- Informações do sistema mostram somente métricas disponibilizadas pela Web Platform.
+
+### Homologação em duas etapas
+1. Testes estáticos: parsing do JavaScript, manifesto PWA, cache offline e registro dos aplicativos.
+2. Testes E2E Chromium: comandos do terminal e CRUD virtual, calendário, gerenciador de tarefas, informações do sistema, persistência, aplicativos anteriores e erros de runtime.
+
+
 ## 0.10.0 — Workspace persistente e extensível
 
 ### Implementado nesta versão
