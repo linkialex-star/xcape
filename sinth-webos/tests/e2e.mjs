@@ -80,8 +80,9 @@ try {
   await ide.locator('#ide-language').selectOption('javascript');
   await ide.locator('#ide-code').fill('document.body.innerHTML = "<h2>IDE_OK</h2>";');
   await ide.locator('[data-ide-run]').click();
-  await page.waitForTimeout(250);
-  if(await ide.locator('#ide-preview').contentFrame().locator('h2').textContent()!=='IDE_OK')throw new Error('IDE preview failed');
+  const ideFrame=ide.locator('#ide-preview').contentFrame();
+  await ideFrame.locator('h2').waitFor({state:'visible',timeout:8000});
+  if(await ideFrame.locator('h2').textContent()!=='IDE_OK')throw new Error('IDE preview failed: '+await ideFrame.locator('body').textContent());
   const codeDownload=page.waitForEvent('download');
   await ide.locator('[data-ide-download]').click();
   if(!(await codeDownload).suggestedFilename().endsWith('.js'))throw new Error('IDE source download failed');
