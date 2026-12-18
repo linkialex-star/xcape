@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "Sinth WebOS",
+  "short_name": "Sinth",
+  "description": "Ambiente de trabalho web Sinth com ferramentas de produtividade.",
+  "lang": "pt-BR",
+  "start_url": "./desktop.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#101820",
+  "theme_color": "#0877c9",
+  "orientation": "any",
+  "icons": [
+    {"src":"./assets/sinth-icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}

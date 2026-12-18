@@ -1,0 +1,69 @@
+import { chromium } from 'playwright';
+import { createServer } from 'node:http';
+import { readFile } from 'node:fs/promises';
+import { extname, resolve, sep } from 'node:path';
+
+const base = resolve('sinth-webos');
+const mime = {'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.webmanifest':'application/manifest+json','.jpg':'image/jpeg','.svg':'image/svg+xml','.css':'text/css'};
+const server = createServer(async (req,res) => {
+  try {
+    const pathname = decodeURIComponent(new URL(req.url,'http://localhost').pathname);
+    const relative = pathname === '/' ? 'index.html' : pathname.replace(/^\//,'');
+    const file = resolve(base,relative);
+    if(file!==base && !file.startsWith(base+sep)){res.writeHead(403).end();return;}
+    const data=await readFile(file);
+    res.writeHead(200,{'content-type':mime[extname(file)]||'application/octet-stream','cache-control':'no-store'}).end(data);
+  } catch {res.writeHead(404).end('not found');}
+});
+await new Promise(resolveListen=>server.listen(0,'127.0.0.1',resolveListen));
+const address=server.address();
+const browser=await chromium.launch({headless:true});
+const page=await browser.newPage({acceptDownloads:true});
+const errors=[];
+page.on('pageerror',error=>errors.push(error.message));
+const openApp=async id=>{
+  await page.locator('#start-button').click();
+  await page.locator('[data-launch="'+id+'"]').click();
+  return page.locator('.window[data-app="'+id+'"]');
+};
+try {
+  await page.goto('http://127.0.0.1:'+address.port+'/desktop.html');
+  await page.waitForTimeout(3200);
+  const notes=await openApp('notes');
+  await notes.locator('#note-area').fill('Sinth QA persistence check');
+  await page.waitForFunction(()=>localStorage.getItem('sinth-notes')==='Sinth QA persistence check');
+  await notes.locator('[data-min]').click();
+  await page.waitForTimeout(250);
+  await page.locator('#task-apps button').filter({hasText:'Notas'}).click();
+  await notes.locator('[data-max]').click();
+  if(!await notes.evaluate(el=>el.classList.contains('maximized')))throw new Error('maximize action failed');
+  await notes.locator('[data-close]').click();
+  await page.waitForTimeout(250);
+  const health=await openApp('health');
+  await health.locator('[data-run-diagnostics]').click();
+  await page.waitForFunction(()=>document.querySelector('#diagnostic-summary')?.textContent.includes('disponíveis'));
+  const calc=await openApp('calc');
+  await calc.locator('[data-cell="0,0"]').fill('2');
+  await calc.locator('[data-cell="0,0"]').press('Tab');
+  await calc.locator('[data-cell="0,1"]').fill('3');
+  await calc.locator('[data-cell="0,1"]').press('Tab');
+  await calc.locator('[data-cell="0,2"]').fill('=SUM(A1:B1)');
+  await calc.locator('[data-cell="0,2"]').press('Tab');
+  const formulaResult=await calc.locator('[data-cell="0,2"]').textContent();
+  if(formulaResult.trim()!=='5')throw new Error('Calc SUM formula failed: '+formulaResult);
+  const csv=page.waitForEvent('download');
+  await calc.locator('[data-sheet-export]').click();
+  if(!(await csv).suggestedFilename().endsWith('.csv'))throw new Error('CSV export did not produce a file');
+  const paint=await openApp('paint');
+  const png=page.waitForEvent('download');
+  await paint.locator('[data-paint-save]').click();
+  if(!(await png).suggestedFilename().endsWith('.png'))throw new Error('Paint PNG export did not produce a file');
+  await page.waitForTimeout(800);
+  const sw=await page.evaluate(()=>('serviceWorker'in navigator));
+  if(!sw)throw new Error('Service Worker API unavailable in Chromium test context');
+  if(errors.length)throw new Error('Browser runtime errors: '+errors.join(' | '));
+  process.stdout.write(JSON.stringify({ok:true,checks:['notes persistence','minimize/restore/maximize/close','system diagnostics','Calc SUM formula','CSV download','Paint PNG download','Service Worker API'],formulaResult}));
+} finally {
+  await browser.close();
+  await new Promise(resolveClose=>server.close(resolveClose));
+}
