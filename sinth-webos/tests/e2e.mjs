@@ -27,8 +27,25 @@ const openApp=async id=>{
   return page.locator('.window[data-app="'+id+'"]');
 };
 try {
+  await page.addInitScript(()=>localStorage.setItem('sinth-writer-html','<p onclick="window.__xss=1"><strong>Formatação preservada</strong><img src="x" onerror="window.__xss=2"><script>window.__xss=3</script><a href="javascript:window.__xss=4">link inseguro</a></p>'));
   await page.goto('http://127.0.0.1:'+address.port+'/desktop.html');
   await page.waitForTimeout(3200);
+  const writer=await openApp('writer');
+  await page.waitForFunction(()=>localStorage.getItem('sinth-writer-html')?.includes('Formatação preservada'));
+  const writerHtml=await writer.locator('#writer-page').innerHTML();
+  if(!writerHtml.includes('<strong>Formatação preservada</strong>'))throw new Error('Writer formatting was not preserved');
+  if(/onerror|onclick|<script|javascript:/i.test(writerHtml))throw new Error('Writer sanitizer left executable markup');
+  if(await page.evaluate(()=>window.__xss!==undefined))throw new Error('Writer XSS payload executed');
+  await writer.locator('#writer-page').fill('Documento Sinth seguro');
+  await writer.locator('[data-save-writer]').click();
+  await page.waitForFunction(()=>localStorage.getItem('sinth-writer-html')?.includes('Documento Sinth seguro'));
+  const htmlDownload=page.waitForEvent('download');
+  await writer.locator('[data-writer-html]').click();
+  if(!(await htmlDownload).suggestedFilename().endsWith('.html'))throw new Error('Writer HTML export failed');
+  await writer.locator('[data-close]').click();
+  const writerAgain=await openApp('writer');
+  if(!(await writerAgain.locator('#writer-page').textContent()).includes('Documento Sinth seguro'))throw new Error('Writer persistence/reopen failed');
+  await writerAgain.locator('[data-close]').click();
   const notes=await openApp('notes');
   await notes.locator('#note-area').fill('Sinth QA persistence check');
   await page.waitForFunction(()=>localStorage.getItem('sinth-notes')==='Sinth QA persistence check');
@@ -62,7 +79,7 @@ try {
   const sw=await page.evaluate(()=>('serviceWorker'in navigator));
   if(!sw)throw new Error('Service Worker API unavailable in Chromium test context');
   if(errors.length)throw new Error('Browser runtime errors: '+errors.join(' | '));
-  process.stdout.write(JSON.stringify({ok:true,checks:['notes persistence','minimize/restore/maximize/close','system diagnostics','Calc SUM formula','CSV download','Paint PNG download','Service Worker API'],formulaResult}));
+  process.stdout.write(JSON.stringify({ok:true,checks:['Writer sanitizer, formatting, HTML export and persistence','notes persistence','minimize/restore/maximize/close','system diagnostics','Calc SUM formula','CSV download','Paint PNG download','Service Worker API'],formulaResult}));
 } finally {
   await browser.close();
   await new Promise(resolveClose=>server.close(resolveClose));
