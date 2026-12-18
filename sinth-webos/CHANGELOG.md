@@ -3,7 +3,7 @@
 ## 0.5.0 — Sinth Dark e ferramentas ampliadas
 
 - Nova identidade Sinth Dark: preto/grafite, azul-claro para seleção e destaque, linhas retas e contraste reforçado.
-- Fundo cósmico procedural com núcleo de silício e marca Sinth; abertura de apresentação com duração total de 3 segundos.
+- Wallpaper cósmico gerado para o Sinth, com wafer de silício e núcleo luminoso; abertura de apresentação com duração total de 3 segundos.
 - Ícones de desktop reservados em coluna própria; janelas não se sobrepõem à área de ícones. Em telas pequenas, janelas começam abaixo dos atalhos.
 - Menu Iniciar animado e botão circular com árvore; Painel de Controle acessível por ícone no desktop.
 - Painel com aparência, volume de mídia do próprio ambiente, teste de som, gravação de tela via permissões do navegador, relógio/fuso horário e idioma.
