@@ -784,3 +784,20 @@ O frontend agora seleciona automaticamente os endpoints locais do AzuraCast quan
 Quando o site é aberto em um domínio publicado, mantém os endpoints públicos configurados como padrão. Isso evita apontar o player de desenvolvimento local para o IP remoto e, ao mesmo tempo, evita publicar `localhost` como endereço de rádio para visitantes externos. Variáveis `VITE_RADIO_STREAM_URL` e `VITE_AZURACAST_NOWPLAYING_URL`, ou valores salvos em `station_settings`, continuam podendo substituir os padrões.
 
 **Validação disponível:** o operador confirmou resposta HTTP 200, MIME `audio/mpeg`, identificação `XCAPE` e fluxo contínuo de dados no endpoint local via `curl`. A reprodução no navegador ainda precisa ser confirmada após atualizar/reiniciar o frontend; o teste por `curl` não comprova sozinho a reprodução HTML5. O player também exibe uma mensagem de diagnóstico quando o navegador não consegue iniciar o áudio.
+
+
+---
+
+## Projeto AppWeb — acesso remoto Desktop no Windows
+
+O repositório também registra o projeto **AppWeb**, um portal web para autenticação e acesso remoto autorizado à área de trabalho de um PC Windows.
+
+- **Portal:** GitHub Pages (interface estática).
+- **Motor remoto inicial:** MeshCentral (servidor persistente, autenticação, agente Windows e Desktop remoto no navegador).
+- **Piloto recomendado:** acesso privado com dispositivos autorizados.
+- **Segurança:** não expor RDP/3389; não publicar senhas ou tokens; HTTPS e MFA obrigatórios.
+- **Limite técnico:** GitHub Pages não executa MeshCentral nem mantém sessões remotas. Integração unificada com iframe/login token exige backend seguro.
+
+Escopo, arquitetura, etapas, critérios de aceite, segurança, backup e histórico estão em **[docs/APPWEB.md](docs/APPWEB.md)**.
+
+**Estado em 17/12/2026:** planejamento inicial registrado; interface, servidor MeshCentral, agente Windows e integração ainda não implantados. Próxima etapa: confirmar se o PC Windows também será o host do servidor e se o acesso será privado ou pela internet pública.
