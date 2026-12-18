@@ -8,7 +8,7 @@ Desktop web funcional, simples e sofisticado, com janelas independentes, barra d
 
 ## Arquitetura em camadas
 1. **Sinth Shell:** HTML/CSS/JavaScript hospedável como site estático no GitHub Pages.
-2. **Aplicativos web:** Documentos/Lixeira (workspace virtual), Writer, Calc, Excel, Firefox experimental, Paint, Notas, Calculadora e Configurações. Persistência local no navegador.
+2. ****Aplicativos web:** Documentos/Lixeira (workspace virtual), Writer, Calc, Excel compatível, Navegador externo, Paint, Notas, Calculadora e Painel de Controle. Persistência local no navegador.
 3. **Linux Runtime (próxima fase):** kernel Linux convidado executado no navegador via emulador x86/WebAssembly.
 4. **Persistência e segurança:** armazenamento local no protótipo; integração futura opcional, sem permissões implícitas ao computador.
 
