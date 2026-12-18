@@ -71,3 +71,22 @@
 - O navegador depende do suporte de cada site a iframes; abrir em nova aba é a alternativa.
 - Documentos e Lixeira são um workspace virtual no navegador, não acesso irrestrito ao armazenamento do dispositivo.
 - O indicador de Internet reflete o estado de rede reportado pelo navegador, não uma medição de velocidade.
+
+
+## 0.4.1 — correções de funcionamento
+
+- Firefox: removida a dependência de iframe externo. A janela agora oferece pesquisa, atalhos e abertura em nova aba pelo navegador do dispositivo; informa quando o bloqueio de pop-ups impede a navegação.
+- Corrigido o retorno da abertura de abas, evitando falso aviso de bloqueio.
+- Área de trabalho: aplicativos abrem com um clique, inclusive em dispositivos de toque.
+- Configurações: seletor de sessão também funciona dentro da janela dinâmica.
+- Writer: conteúdo tratado como texto simples no armazenamento local, com opção de baixar TXT.
+- Paint: preservação do desenho no armazenamento local, além da exportação PNG.
+- Calculadora: substituída a avaliação dinâmica de código por um parser aritmético com precedência e parênteses.
+- Explorador: controles de criação aparecem apenas em Documentos; Lixeira oferece esvaziamento e restauração.
+- Verificação estática da sintaxe JavaScript após as correções.
+
+### Limitações mantidas
+- Firefox é um lançador web que utiliza o navegador do dispositivo; não incorpora o motor Firefox.
+- Calc/Excel continuam como grades editáveis com salvamento local, sem motor de fórmulas nem importação/exportação XLSX/ODS.
+- Writer ainda não exporta ODT/DOCX; oferece TXT.
+- Documentos e Lixeira são virtuais e locais ao navegador.
