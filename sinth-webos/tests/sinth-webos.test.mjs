@@ -55,3 +55,24 @@ test('product copy does not claim a native Linux kernel or Firefox engine', () =
   assert.match(landing, /não inclui kernel Linux/i);
   assert.match(landing, /não substitui.*Firefox/i);
 });
+
+test('Writer sanitizes persisted rich text and constrains links', () => {
+  assert.match(desktop, /const sanitizeWriterHtml=html=>/);
+  assert.match(desktop, /const safeWriterUrl=/);
+  assert.match(desktop, /sanitizeWriterHtml\(stored/);
+  assert.match(desktop, /sanitizeWriterHtml\(p\.innerHTML\)/);
+  assert.match(desktop, /http:','https:','mailto:','tel:/);
+  assert.match(desktop, /writer-status/);
+});
+
+test('application labels do not imply bundled third-party suites', () => {
+  assert.match(desktop, />Sinth Writer<\/button>/);
+  assert.match(desktop, />Sinth Calc<\/button>/);
+  assert.match(desktop, />Sinth Sheets<\/button>/);
+  assert.doesNotMatch(desktop, /title:'LibreOffice Calc'/);
+});
+
+test('landing source link targets the maintained main branch', () => {
+  assert.match(landing, /tree\/main\/sinth-webos/);
+  assert.doesNotMatch(landing, /tree\/sinth-webos-v0\.9/);
+});

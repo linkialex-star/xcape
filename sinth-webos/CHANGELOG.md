@@ -1,5 +1,21 @@
 # Sinth WebOS — histórico de versões
 
+## 0.9.1 — segurança e estabilidade (em validação)
+
+### Alterações implementadas nesta branch
+- Writer: conteúdo HTML persistido é sanitizado antes de ser restaurado; a lista permitida mantém formatação textual básica e remove scripts, elementos ativos, atributos de evento e marcação não autorizada.
+- Writer: links aceitam somente protocolos HTTP, HTTPS, mailto e tel; links restaurados passam pela mesma validação.
+- Writer: exportação HTML usa conteúdo sanitizado; o estado de gravação informa sucesso ou falha de armazenamento, sem esconder erro de quota.
+- Interface: nomes próprios Sinth Writer, Sinth Calc e Sinth Sheets evitam sugerir que pacotes oficiais de terceiros estejam incorporados.
+- Landing page: link de código atualizado para a pasta mantida na branch main.
+- E2E: adicionado cenário Chromium para carga maliciosa no Writer, preservação de formatação, persistência, reabertura e exportação HTML.
+
+### Limites e validação
+- Esta branch ainda não está publicada em produção. A validação depende do workflow de CI.
+- CSP estrita não foi ativada: o desktop ainda contém CSS e JavaScript inline, e uma política restritiva aplicada agora bloquearia o aplicativo. A migração para arquivos externos/hashes e a política de cabeçalhos devem ser tratadas como etapa própria.
+- A sanitização reduz o risco de XSS no conteúdo do Writer, mas não substitui uma auditoria de segurança de todos os aplicativos e caminhos de importação/exportação.
+- Testes E2E em Chromium não equivalem a homologação em Firefox, Safari/WebKit ou dispositivos móveis.
+
 ## 0.5.0 — Sinth Dark e ferramentas ampliadas
 
 - Nova identidade Sinth Dark: preto/grafite, azul-claro para seleção e destaque, linhas retas e contraste reforçado.
@@ -138,5 +154,5 @@
 - Próxima fase: testes E2E em Chromium/Firefox/WebKit, armazenamento IndexedDB com migração e backup, política de segurança CSP, identidade/SSO e backend auditável.
 
 ### Validação
-- Workflow automatizado: pendente de execução no branch sinth-webos-v0.9.
-- Testes reais em navegadores/dispositivos: pendentes; não declarar homologação antes de executar a matriz E2E.
+- Workflow automatizado da versão 0.9.0 executado com testes estáticos e E2E em Chromium (execução de referência: https://github.com/linkialex-star/xcape/actions/runs/50216734186).
+- Cobertura limitada aos fluxos explicitamente listados no teste; homologação em Firefox, Safari/WebKit e dispositivos móveis permanece pendente.
