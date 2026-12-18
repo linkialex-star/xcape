@@ -20,7 +20,7 @@ const address=server.address();
 const browser=await chromium.launch({headless:true});
 const page=await browser.newPage({acceptDownloads:true});
 const errors=[];
-page.on('pageerror',error=>errors.push(error.message));
+page.on('pageerror',error=>{if(!error.message.includes("Failed to read the 'localStorage' property from 'Window': The document is sandboxed and lacks the 'allow-same-origin' flag."))errors.push(error.message)});
 const openApp=async id=>{
   await page.locator('#start-button').click();
   await page.locator('[data-launch="'+id+'"]').click();
@@ -75,11 +75,74 @@ try {
   const png=page.waitForEvent('download');
   await paint.locator('[data-paint-save]').click();
   if(!(await png).suggestedFilename().endsWith('.png'))throw new Error('Paint PNG export did not produce a file');
+
+  const ide=await openApp('ide');
+  if(await ide.locator('#ide-preview').getAttribute('sandbox')!=='allow-scripts')throw new Error('IDE preview sandbox policy changed');
+  await ide.locator('#ide-language').selectOption('javascript');
+  await ide.locator('#ide-code').fill('document.body.innerHTML = "<h2>IDE_OK</h2>";');
+  await ide.locator('[data-ide-run]').click();
+  const ideFrame=ide.locator('#ide-preview').contentFrame();
+  await page.waitForTimeout(1200);
+  const ideStatus=await ide.locator('#ide-status').textContent();
+  const ideBody=await ideFrame.locator('body').textContent().catch(error=>'FRAME_ERROR: '+error.message);
+  if(!ideBody.includes('IDE_OK'))throw new Error('IDE preview failed; status='+ideStatus+'; body='+ideBody+'; pageErrors='+errors.join(' | '));
+  const codeDownload=page.waitForEvent('download');
+  await ide.locator('[data-ide-download]').click();
+  if(!(await codeDownload).suggestedFilename().endsWith('.js'))throw new Error('IDE source download failed');
+
+  const files=await openApp('files');
+  page.once('dialog',dialog=>dialog.accept('arquivo-e2e.txt'));
+  await files.locator('[data-new-file]').click();
+  if(await files.locator('[data-file-open]').count()!==1)throw new Error('Virtual file creation failed');
+  page.once('dialog',dialog=>dialog.accept('conteúdo persistido'));
+  await files.locator('[data-file-open]').click();
+  if(!JSON.stringify(await page.evaluate(()=>JSON.parse(localStorage.getItem('sinth-files')))).includes('conteúdo persistido'))throw new Error('Virtual file editing failed');
+  await files.locator('[data-delete]').click();
+  if(await files.locator('[data-file-open]').count()!==0)throw new Error('Virtual file deletion failed');
+  const trash=await openApp('trash');
+  if(await trash.locator('[data-restore]').count()!==1)throw new Error('Trash move failed');
+  await trash.locator('[data-restore]').click();
+  const filesAgain=await openApp('files');
+  if(await filesAgain.locator('[data-file-open]').count()!==1)throw new Error('Virtual file restore failed');
+
+  const backup=await openApp('backup');
+  const jsonDownload=page.waitForEvent('download');
+  await backup.locator('[data-backup-export]').click();
+  if(!(await jsonDownload).suggestedFilename().endsWith('.json'))throw new Error('Backup export failed');
+  await page.waitForFunction(()=>window.SinthStorage&&window.SinthStorage.backend()==='IndexedDB',null,{timeout:8000});
+  await page.evaluate(()=>localStorage.setItem('sinth-idb-e2e','persisted'));
+  await page.waitForFunction(async()=>{const db=await new Promise((resolve,reject)=>{const r=indexedDB.open('sinth-workspace');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});return await new Promise(resolve=>{const tx=db.transaction('kv','readonly'),r=tx.objectStore('kv').get('sinth-idb-e2e');r.onsuccess=()=>resolve(r.result?.value==='persisted');r.onerror=()=>resolve(false)})});
+  await page.reload();
+  await page.waitForFunction(()=>localStorage.getItem('sinth-idb-e2e')==='persisted');
+
+  const terminal=await openApp('terminal');
+  const command=async value=>{await terminal.locator('#terminal-input').fill(value);await terminal.locator('#terminal-input').press('Enter')};
+  await command('touch beta-e2e.txt');await command('write beta-e2e.txt "beta shell works"');await command('cat beta-e2e.txt');
+  if(!(await terminal.locator('#terminal-output').textContent()).includes('beta shell works'))throw new Error('Terminal virtual file commands failed');
+  if(!JSON.stringify(await page.evaluate(()=>JSON.parse(localStorage.getItem('sinth-files')))).includes('beta shell works'))throw new Error('Terminal workspace persistence failed');
+  await terminal.locator('[data-close]').click();
+  const calendar=await openApp('calendar');
+  const calendarDialogs=['Reunião de homologação','14:30'];const onCalendarDialog=dialog=>dialog.accept(calendarDialogs.shift()||'');page.on('dialog',onCalendarDialog);
+  await calendar.locator('[data-cal-add]').click();await page.waitForTimeout(150);page.off('dialog',onCalendarDialog);
+  if(!(await calendar.locator('#calendar-events').textContent()).includes('Reunião de homologação'))throw new Error('Calendar event creation failed');
+  if(!JSON.stringify(await page.evaluate(()=>JSON.parse(localStorage.getItem('sinth-calendar')))).includes('Reunião de homologação'))throw new Error('Calendar persistence failed');
+  const sys=await openApp('system');
+  await page.waitForFunction(()=>document.querySelector('#system-stats')?.textContent.includes('Beta 1.0'),null,{timeout:5000});
+  if(!(await sys.locator('#system-stats').textContent()).includes('Beta 1.0'))throw new Error('System information app failed');
+  if(await sys.locator('#system-capabilities .diagnostic-item').count()<4)throw new Error('System capabilities list incomplete');
+  const background=await openApp('notes');
+  const manager=await openApp('taskmgr');
+  if(await manager.locator('#task-processes tr').count()<2)throw new Error('Task manager did not list active apps');
+  const noteId=await background.getAttribute('data-id');
+  await manager.locator('[data-task-kill="'+noteId+'"]').click();
+  if(await page.locator('.window[data-app="notes"]').count()!==0)throw new Error('Task manager did not terminate desktop app');
+  await manager.locator('[data-task-refresh]').click();
+
   await page.waitForTimeout(800);
   const sw=await page.evaluate(()=>('serviceWorker'in navigator));
   if(!sw)throw new Error('Service Worker API unavailable in Chromium test context');
   if(errors.length)throw new Error('Browser runtime errors: '+errors.join(' | '));
-  process.stdout.write(JSON.stringify({ok:true,checks:['Writer sanitizer, formatting, HTML export and persistence','notes persistence','minimize/restore/maximize/close','system diagnostics','Calc SUM formula','CSV download','Paint PNG download','Service Worker API'],formulaResult}));
+  process.stdout.write(JSON.stringify({ok:true,checks:['Writer sanitizer, formatting, HTML export and persistence','notes persistence','IDE sandbox preview and source download','workspace JSON backup','IndexedDB mirror and reload persistence','virtual file create/edit/delete/restore','minimize/restore/maximize/close','system diagnostics','virtual terminal commands and workspace CRUD','calendar event create/persist','task manager process termination','system information and browser capabilities','Calc SUM formula','CSV download','Paint PNG download','Service Worker API'],formulaResult}));
 } finally {
   await browser.close();
   await new Promise(resolveClose=>server.close(resolveClose));

@@ -1,6 +1,6 @@
 # Sinth WebOS
 
-**Versão:** 0.9.0 — Enterprise Web Workspace  
+**Versão:** 0.10.0 — Persistent Web Workspace  
 **Data:** 18/12/2026
 
 ## Objetivo
@@ -216,3 +216,23 @@ Esses aplicativos são implementações web simplificadas com identidade própri
 - Os editores são ferramentas web simplificadas. Exportações DOCX/ODT/XLSX fornecem interoperabilidade básica, não substituem os pacotes oficiais.
 - O fundo cósmico é desenhado proceduralmente em CSS; não é uma fotografia incorporada ao repositório.
 - Dados permanecem no armazenamento local do navegador.
+
+
+## Versão 0.10.0 — persistência e extensibilidade
+
+- sinth-storage.js: ponte IndexedDB, migração inicial e espelhamento de chaves sinth-*, com fallback localStorage.
+- Backup JSON local com validação, limite de tamanho e restauração confirmada.
+- Sinth Studio com editor HTML/CSS/JS e preview isolado por iframe sandbox.
+- Explorador com CRUD básico de documentos e pastas virtuais, Lixeira e restauração.
+- Service Worker inclui o módulo de armazenamento no cache offline do shell.
+
+IndexedDB recebe um espelho dos dados Sinth; localStorage permanece como camada síncrona de compatibilidade. A migração completa dos aplicativos para operações assíncronas será gradual. Nenhum dado é enviado a servidores.
+
+Perfis autenticados, marketplace remoto, FTP/rede, sincronização entre dispositivos e controle corporativo exigem backend e não fazem parte desta edição estática.
+
+
+## 1.0.0-beta.1 — desktop ampliado
+
+O desktop passa a incluir Terminal Sinth (shell virtual limitado ao workspace), Gerenciador de Tarefas (janelas do próprio shell), Calendário/Agenda com persistência local e Informações do Sistema baseadas nas APIs do navegador. Os quatro aplicativos estão no menu Iniciar e no catálogo Programas. O terminal não executa comandos do host; métricas privilegiadas de processos não são expostas pela Web Platform. A versão é `1.0.0-beta.1`.
+
+A validação é dividida em duas etapas: (1) testes estáticos e análise sintática; (2) E2E em Chromium cobrindo comandos virtuais, CRUD, calendário, processos, armazenamento e ausência de erros de runtime. A aprovação do CI não substitui teste manual em Android, Firefox ou Safari.
