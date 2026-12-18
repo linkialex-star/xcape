@@ -126,6 +126,7 @@ try {
   if(!(await calendar.locator('#calendar-events').textContent()).includes('Reunião de homologação'))throw new Error('Calendar event creation failed');
   if(!JSON.stringify(await page.evaluate(()=>JSON.parse(localStorage.getItem('sinth-calendar')))).includes('Reunião de homologação'))throw new Error('Calendar persistence failed');
   const sys=await openApp('system');
+  await page.waitForFunction(()=>document.querySelector('#system-stats')?.textContent.includes('Beta 1.0'),null,{timeout:5000});
   if(!(await sys.locator('#system-stats').textContent()).includes('Beta 1.0'))throw new Error('System information app failed');
   if(await sys.locator('#system-capabilities .diagnostic-item').count()<4)throw new Error('System capabilities list incomplete');
   const background=await openApp('notes');
