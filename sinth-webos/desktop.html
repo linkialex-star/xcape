@@ -161,7 +161,27 @@ button{touch-action:manipulation}
  .office-sheet th,.office-sheet td{height:25px;padding:2px;font-size:10px}
  .writer-page{padding:18px;min-height:350px}
 }
-.browser-home{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:330px;max-width:560px;margin:0 auto;text-align:center}.browser-logo{font-size:58px;filter:drop-shadow(0 4px 8px #173b5d25)}.browser-home h2{margin:7px 0}.browser-home p{max-width:500px}.browser-shortcuts{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin:12px 0 20px}.browser-shortcuts button{min-width:112px;text-align:center}.browser-status{margin-top:12px;padding:9px 14px;border:1px solid #c5dbea;border-radius:5px;background:#edf6fc;color:#315f7f;font-size:12px}</style></head><body><main id="desktop" data-session="xp"><div class="wallpaper-mark">▱</div><div class="brand"><span class="brand-mark">S</span><span>SINTH WEBOS</span></div><nav class="session-switcher" aria-label="Escolher sessão visual"><button type="button" data-session-choice="xp" aria-pressed="true">XP</button><button type="button" data-session-choice="7" aria-pressed="false">7 · Aero</button><button type="button" data-session-choice="10" aria-pressed="false">10 · Tiles</button></nav>
+.browser-home{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:330px;max-width:560px;margin:0 auto;text-align:center}.browser-logo{font-size:58px;filter:drop-shadow(0 4px 8px #173b5d25)}.browser-home h2{margin:7px 0}.browser-home p{max-width:500px}.browser-shortcuts{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin:12px 0 20px}.browser-shortcuts button{min-width:112px;text-align:center}.browser-status{margin-top:12px;padding:9px 14px;border:1px solid #c5dbea;border-radius:5px;background:#edf6fc;color:#315f7f;font-size:12px}
+/* 0.5 — silicon engraving boot screen */
+#sinth-boot{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#203747 0%,#0b1720 48%,#05090e 100%);color:#dff7ff;opacity:1;visibility:visible;transition:opacity .48s ease,visibility .48s ease}
+#sinth-boot.boot-out{opacity:0;visibility:hidden;pointer-events:none}
+#sinth-boot .wafer{position:absolute;width:min(78vw,620px);aspect-ratio:1;border-radius:50%;border:1px solid #8bd7e733;box-shadow:inset 0 0 0 10px #9ed9ed08,inset 0 0 0 22px #8bd7e714,inset 0 0 0 23px #9ed9ed20,0 0 70px #2e9cba18;background:repeating-radial-gradient(circle at center,transparent 0 23px,#a8e9f00b 24px,#a8e9f00b 25px,transparent 26px 47px);animation:wafer-turn 12s linear infinite}
+#sinth-boot .wafer:before,#sinth-boot .wafer:after{content:"";position:absolute;inset:9%;border:1px solid #8bd7e722;border-radius:50%;transform:rotate(35deg) scaleX(.72)}
+#sinth-boot .wafer:after{transform:rotate(-35deg) scaleX(.72)}
+#sinth-boot .engraving{position:relative;text-align:center;padding:35px 25px}
+#sinth-boot .brand-word{position:relative;font:800 clamp(58px,13vw,116px)/.95 "Segoe UI",Arial,sans-serif;letter-spacing:-.075em;color:#d7f5ff;text-shadow:0 1px 0 #fff,0 2px 0 #8db4c4,0 3px 0 #456b7d,0 0 24px #64dfff55;clip-path:inset(0 100% 0 0);animation:engrave-in 1.95s cubic-bezier(.2,.7,.15,1) .12s forwards}
+#sinth-boot .brand-word:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 0 38%,#eaffff 48%,#70dfff 51%,transparent 62%);mix-blend-mode:screen;transform:translateX(-110%);animation:etch-sweep 1.4s ease-out .35s forwards}
+#sinth-boot .sub-word{margin-top:18px;font:600 11px/1 "Segoe UI",Arial,sans-serif;letter-spacing:.62em;padding-left:.62em;color:#8ebdce;opacity:0;animation:sub-in .6s ease 1.55s forwards}
+#sinth-boot .boot-line{width:min(220px,58vw);height:1px;margin:27px auto 0;background:#ffffff1c;overflow:hidden}
+#sinth-boot .boot-line:after{content:"";display:block;width:38%;height:100%;background:#8ceaff;box-shadow:0 0 12px #67dfff;animation:boot-progress 2.55s ease-in-out forwards}
+#sinth-boot .boot-caption{margin-top:12px;color:#7395a4;font:9px "Segoe UI",Arial,sans-serif;letter-spacing:.24em;text-transform:uppercase;opacity:0;animation:sub-in .5s ease 1.8s forwards}
+@keyframes wafer-turn{to{transform:rotate(360deg)}}
+@keyframes engrave-in{to{clip-path:inset(0 0 0 0)}}
+@keyframes etch-sweep{to{transform:translateX(110%)}}
+@keyframes sub-in{to{opacity:1}}
+@keyframes boot-progress{to{transform:translateX(270%)}}
+@media(prefers-reduced-motion:reduce){#sinth-boot .wafer{animation:none}#sinth-boot .brand-word{animation:engrave-in .01s linear .1s forwards}#sinth-boot .brand-word:after,#sinth-boot .sub-word,#sinth-boot .boot-caption{animation:none;opacity:1}#sinth-boot .boot-line:after{animation:none;width:100%}}
+</style></head><body><div id="sinth-boot" role="status" aria-label="Iniciando Sinth Web OS"><div class="wafer"></div><div class="engraving"><div class="brand-word">Sinth</div><div class="sub-word">WEB OS</div><div class="boot-line"></div><div class="boot-caption">Inicializando ambiente</div></div></div><main id="desktop" data-session="xp"><div class="wallpaper-mark">▱</div><div class="brand"><span class="brand-mark">S</span><span>SINTH WEBOS</span></div><nav class="session-switcher" aria-label="Escolher sessão visual"><button type="button" data-session-choice="xp" aria-pressed="true">XP</button><button type="button" data-session-choice="7" aria-pressed="false">7 · Aero</button><button type="button" data-session-choice="10" aria-pressed="false">10 · Tiles</button></nav>
 <div class="desktop-icons">
 <button class="desk-icon" data-app="documents"><span class="glyph">📁</span><span>Documentos</span></button>
 <button class="desk-icon" data-app="trash"><span class="glyph">🗑️</span><span>Lixeira</span></button>
@@ -197,6 +217,7 @@ button{touch-action:manipulation}
 <script>
 (()=> {
 const $=s=>document.querySelector(s),root=$('#windows'),menu=$('#start-menu'),tasks=$('#task-apps');
+const bootScreen=$('#sinth-boot');window.setTimeout(()=>bootScreen?.classList.add('boot-out'),3000);window.setTimeout(()=>bootScreen?.remove(),3550);
 let z=10,n=0,active=null;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
