@@ -66,3 +66,9 @@ Abra `sinth-webos/index.html` no navegador ou publique a pasta no GitHub Pages. 
 - Pendências:
 - Commit:
 ~~~
+
+### 17/12/2026 — revisão visual Windows 10
+- Substituída a estética translúcida/arredondada por uma linguagem desktop clássica inspirada no Windows 10.
+- Barra de tarefas escura e reta, botão Iniciar quadrado, menu alinhado ao canto inferior esquerdo e janelas retangulares com barra de título clara.
+- Ícones de desktop reorganizados em coluna no desktop; layout responsivo mantido para telas pequenas.
+- Aplicativos e interações existentes preservados.
