@@ -72,3 +72,9 @@ Abra `sinth-webos/index.html` no navegador ou publique a pasta no GitHub Pages. 
 - Barra de tarefas escura e reta, botão Iniciar quadrado, menu alinhado ao canto inferior esquerdo e janelas retangulares com barra de título clara.
 - Ícones de desktop reorganizados em coluna no desktop; layout responsivo mantido para telas pequenas.
 - Aplicativos e interações existentes preservados.
+
+### Diretriz de identidade visual independente
+- O Sinth WebOS não utiliza ativos de propriedade da Microsoft nem reproduz identidade visual proprietária.
+- Não incorporar logotipos, ícones, fontes exclusivas, wallpapers, sons, nomes de produtos ou outros recursos protegidos de terceiros.
+- A interface usa convenções genéricas de desktop (janelas, barra de tarefas, menu de aplicativos e área de trabalho), com composição, paleta grafite/bronze, tipografia de sistema e componentes próprios.
+- Referências a sistemas conhecidos devem orientar somente usabilidade e organização funcional, nunca cópia de ativos ou elementos distintivos.
