@@ -87,5 +87,22 @@ test('0.10 workspace modules and apps are present', () => {
   assert.match(storage, /indexedDB\.open\(DB,1\)/);
   assert.match(storage, /sinth-workspace/);
   assert.match(worker, /sinth-storage\.js/);
-  assert.match(worker, /shell-v0\.10/);
+  assert.match(worker, /shell-beta-1\.0/);
+});
+
+
+test('Beta 1.0 desktop apps are registered and exposed from Start', () => {
+  assert.match(desktop, /title:'Terminal Sinth'/);
+  assert.match(desktop, /title:'Gerenciador de Tarefas'/);
+  assert.match(desktop, /title:'Calendário e agenda'/);
+  assert.match(desktop, /title:'Informações do sistema'/);
+  for (const id of ['terminal','taskmgr','calendar','system']) assert.match(desktop, new RegExp('data-launch=\\"'+id+'\\"'));
+  assert.match(desktop, /Sinth Shell 1\.0 Beta/);
+  assert.match(desktop, /sinth-calendar/);
+  assert.match(desktop, /data-task-kill/);
+});
+
+test('Beta version is recorded', () => {
+  assert.equal(read('VERSION').trim(), '1.0.0-beta.1');
+  assert.match(read('CHANGELOG.md'), /1\.0\.0-beta\.1/);
 });
