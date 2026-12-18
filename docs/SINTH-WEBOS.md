@@ -1,6 +1,6 @@
 # Sinth WebOS
 
-**Versão:** 0.10.0 — Persistent Web Workspace  
+**Versão:** 1.0.0-beta.1 — Desktop Web Workspace  
 **Data:** 18/12/2026
 
 ## Objetivo
