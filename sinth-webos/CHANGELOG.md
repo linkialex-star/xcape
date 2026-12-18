@@ -15,3 +15,17 @@
 - Esta versão é um shell de desktop executado no navegador, não uma distribuição Linux nem um kernel Linux em execução.
 - O Terminal é demonstrativo e não executa comandos do sistema hospedeiro.
 - O Explorador de Arquivos ainda usa conteúdo de demonstração; operações reais de arquivos e armazenamento virtual persistente estão no roadmap.
+
+ 
+## 0.2.0 — identidade visual clássica e landing page renovada
+
+- Reformulada a página pública com linguagem visual azul/céu/verde, tipografia Segoe UI, cartões claros e preview alinhado ao desktop.
+- Atualizada a identidade do desktop: wallpaper original com céu azul e colinas verdes, janelas claras, molduras azuladas, controles com volume, barra Aero azul e botão Iniciar verde.
+- Atualizados título, metadados, textos de versão e apresentação para 0.2.0.
+- Preservados os aplicativos existentes e suas limitações documentadas.
+- Não foram copiados logotipos, wallpapers ou ícones oficiais de terceiros.
+
+### Limitações mantidas
+- Shell executado no navegador; não é um sistema operacional instalado.
+- Terminal permanece demonstrativo, sem kernel Linux conectado.
+- Explorador ainda não implementa um sistema de arquivos virtual completo.
