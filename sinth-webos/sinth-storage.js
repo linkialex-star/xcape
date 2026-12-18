@@ -14,6 +14,6 @@
  const proto=Storage.prototype,originalSet=proto.setItem,originalRemove=proto.removeItem;
  proto.setItem=function(key,value){originalSet.call(this,key,value);if(this===window.localStorage)mirror(String(key),String(value))};
  proto.removeItem=function(key){originalRemove.call(this,key);if(this===window.localStorage&&String(key).startsWith(PREFIX)&&db){queue=queue.then(async()=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).delete(String(key));await transactionDone(tx)}).catch(console.warn)}};
- window.SinthStorage={init,flush:()=>queue,backend:()=>ready?'IndexedDB':supported()?'Inicializando IndexedDB':'localStorage',exportData:async()=>{await queue;return (await getAll()).filter(x=>x.key.startsWith(PREFIX))},importData:async records=>{if(!Array.isArray(records))throw new Error('Backup inválido');for(const x of records){if(!x||typeof x.key!=='string'||!x.key.startsWith(PREFIX)||typeof x.value!=='string')throw new Error('Registro inválido no backup');localStorage.setItem(x.key,x.value)}await queue;return records.length}};
- init();
+ window.SinthStorage={init,ready:null,flush:()=>queue,backend:()=>ready?'IndexedDB':supported()?'Inicializando IndexedDB':'localStorage',exportData:async()=>{await queue;return (await getAll()).filter(x=>x.key.startsWith(PREFIX))},importData:async records=>{if(!Array.isArray(records))throw new Error('Backup inválido');for(const x of records){if(!x||typeof x.key!=='string'||!x.key.startsWith(PREFIX)||typeof x.value!=='string')throw new Error('Registro inválido no backup');localStorage.setItem(x.key,x.value)}await queue;return records.length}};
+ window.SinthStorage.ready=init();
 })();
