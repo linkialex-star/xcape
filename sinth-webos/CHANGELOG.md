@@ -29,3 +29,13 @@
 - Shell executado no navegador; não é um sistema operacional instalado.
 - Terminal permanece demonstrativo, sem kernel Linux conectado.
 - Explorador ainda não implementa um sistema de arquivos virtual completo.
+
+
+## 0.2.1 — correção de identidade visual e sessões independentes
+
+- Debug da cascata CSS: removidas as revisões conflitantes acumuladas no desktop; uma folha de estilos única passa a controlar a interface.
+- Sessão XP Luna: janelas azuis, barra azul, botão Iniciar verde e menu clássico.
+- Sessão Windows 7 Aero: janelas e barra translúcidas, desfoque, reflexos e botão Iniciar circular.
+- Sessão Windows 10 Tiles: barra escura, menu Iniciar escuro e grade de blocos coloridos.
+- Seletor XP / 7 Aero / 10 Tiles no desktop e nas Configurações; preferência salva localmente no navegador.
+- Mantidas as limitações funcionais já documentadas: terminal demonstrativo e explorador de arquivos de exemplo.
