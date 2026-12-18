@@ -67,17 +67,16 @@ Abra `sinth-webos/index.html` no navegador ou publique a pasta no GitHub Pages. 
 - Commit:
 ~~~
 
-### 17/12/2026 — revisão visual desktop clássico
-- Substituída a estética translúcida/arredondada por uma linguagem desktop clássica inspirada no Windows 10.
-- Barra de tarefas escura e reta, botão Iniciar quadrado, menu alinhado ao canto inferior esquerdo e janelas retangulares com barra de título clara.
-- Ícones de desktop reorganizados em coluna no desktop; layout responsivo mantido para telas pequenas.
-- Aplicativos e interações existentes preservados.
+### 17/12/2026 — direção visual clássica colorida
+- Reorientada a interface para referências visuais de diferentes gerações de desktops: azul vivo e verde do período XP, transparência e brilho Aero associados ao Windows 7, e organização em blocos e menu de aplicativos inspirados no Windows 10.
+- Barra inferior azul translúcida, botão Iniciar verde em formato de orb, menu em duas áreas, janelas claras com moldura azul e controles destacados.
+- Wallpaper original em CSS com céu azul e paisagem verde; ícones com cores e volumes próprios.
+- Referência estética e de interação, sem logotipos, wallpapers, ícones ou arquivos de marca copiados.
 
 ### Diretriz de identidade visual aberta
-- A interface pode utilizar convenções comuns de sistemas desktop: janelas, painéis, barras de tarefas, menus de aplicativos, cantos arredondados, transparências, ícones funcionais e diferentes paletas.
-- Referências de usabilidade podem incluir ambientes Linux como Zorin OS e Linux Mint, sem exclusividade de estilo ou restrição artificial a cores e formas genéricas.
-- A identidade própria do Sinth está na composição, marca, nomenclatura, experiência e componentes desenvolvidos para o projeto.
-- Evitar copiar logotipos, ilustrações, fontes licenciadas, wallpapers ou outros ativos específicos de terceiros; isso não impede o uso de padrões visuais comuns de interface.
+- A referência a Windows XP, Windows 7 e Windows 10 é estética e funcional: paletas vivas, céu azul/verde, brilho, transparência, botões com volume, janelas claras, barra de tarefas, menu e blocos de aplicativos.
+- Não reproduzir logotipos, nomes de produto na interface, wallpapers, fontes ou arquivos gráficos oficiais. A implementação usa CSS, tipografia de sistema e componentes próprios.
+- Cores, formas, janelas, barras, menus e padrões genéricos de desktop são convenções amplamente utilizadas e não devem ser artificialmente vetadas.
 
 ### Página de entrada e avaliação — 0.1
 - `sinth-webos/index.html` é a página pública de apresentação, avaliação e acesso à versão.
