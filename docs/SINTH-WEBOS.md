@@ -1,6 +1,6 @@
 # Sinth WebOS
 
-**Versão:** 0.4.0 — menu compacto, bandeja do sistema e aplicativos integrados  
+**Versão:** 0.4.1 — correções de funcionamento nos aplicativos  
 **Data:** 17/12/2026
 
 ## Objetivo
@@ -113,9 +113,27 @@ A adaptação também responde à rotação e ao redimensionamento da janela. XP
 - **LibreOffice Writer (adaptado):** editor de texto no navegador, com salvamento local.
 - **LibreOffice Calc (adaptado):** planilha editável no navegador.
 - **Excel (compatibilidade visual):** segunda planilha local, independente do Calc.
-- **Firefox (navegador experimental):** campo de endereço e visualização incorporada; sites que bloqueiam iframe podem ser abertos em nova aba.
+- **Firefox (atalho de navegação):** campo de endereço, pesquisa e atalhos; abre a página em nova aba do navegador instalado no dispositivo. Não incorpora o motor Firefox.
 - **Paint:** tela de desenho, cor, espessura do pincel, limpeza e exportação PNG.
 - **Documentos e Lixeira:** estrutura virtual local, com criação de pastas/itens, exclusão e restauração.
 
 ### Limites conhecidos
-Esses aplicativos são implementações web simplificadas com identidade própria. Não são os pacotes oficiais instalados. A grade de planilha ainda não importa/exporta ODS/XLSX nem calcula fórmulas; o Writer ainda não exporta ODT/DOCX. O navegador não consegue incorporar sites que bloqueiam iframes. O workspace não tem acesso irrestrito aos arquivos físicos do aparelho.
+Esses aplicativos são implementações web simplificadas com identidade própria. Não são os pacotes oficiais instalados. A grade de planilha ainda não importa/exporta ODS/XLSX nem calcula fórmulas; o Writer ainda não exporta ODT/DOCX. O módulo de navegação não é um navegador completo nem incorpora o motor Firefox; delega a abertura de páginas ao navegador do dispositivo. O workspace não tem acesso irrestrito aos arquivos físicos do aparelho.
+
+
+## Correções 0.4.1
+
+- Firefox: retirado o iframe que falhava em sites com bloqueio de incorporação. A janela agora usa nova aba do navegador do dispositivo e apresenta estado de abertura.
+- Corrigido o falso alerta de bloqueio de pop-up.
+- Atalhos de desktop abrem com um toque/clique.
+- Seletor de sessão dinâmico corrigido nas Configurações.
+- Writer passa a salvar texto simples e permite baixar TXT.
+- Paint preserva desenho no armazenamento local e exporta PNG.
+- Calculadora usa parser aritmético seguro, sem avaliação dinâmica de JavaScript.
+- Explorador ajustado: Documentos permite criar itens e pastas; Lixeira concentra restauração e esvaziamento.
+
+### Limitações confirmadas
+- O módulo Firefox é um lançador web; a navegação ocorre no browser externo do dispositivo.
+- Calc/Excel ainda não calculam fórmulas nem importam/exportam ODS/XLSX.
+- Writer não exporta ODT/DOCX.
+- Arquivos são registros virtuais armazenados no navegador, não arquivos reais do sistema.
