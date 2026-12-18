@@ -78,3 +78,8 @@ Abra `sinth-webos/index.html` no navegador ou publique a pasta no GitHub Pages. 
 - Não incorporar logotipos, ícones, fontes exclusivas, wallpapers, sons, nomes de produtos ou outros recursos protegidos de terceiros.
 - A interface usa convenções genéricas de desktop (janelas, barra de tarefas, menu de aplicativos e área de trabalho), com composição, paleta grafite/bronze, tipografia de sistema e componentes próprios.
 - Referências a sistemas conhecidos devem orientar somente usabilidade e organização funcional, nunca cópia de ativos ou elementos distintivos.
+
+### Página de entrada e avaliação — 0.1
+- `sinth-webos/index.html` é a página pública de apresentação, avaliação e acesso à versão.
+- `sinth-webos/desktop.html` contém o ambiente desktop executável.
+- A página inicial descreve recursos disponíveis, itens demonstrativos, limitações e próximos passos.
