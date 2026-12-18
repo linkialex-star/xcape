@@ -85,6 +85,22 @@ try {
   const codeDownload=page.waitForEvent('download');
   await ide.locator('[data-ide-download]').click();
   if(!(await codeDownload).suggestedFilename().endsWith('.js'))throw new Error('IDE source download failed');
+
+  const files=await openApp('files');
+  page.once('dialog',dialog=>dialog.accept('arquivo-e2e.txt'));
+  await files.locator('[data-new-file]').click();
+  if(await files.locator('[data-file-open]').count()!==1)throw new Error('Virtual file creation failed');
+  page.once('dialog',dialog=>dialog.accept('conteúdo persistido'));
+  await files.locator('[data-file-open]').click();
+  if(!JSON.stringify(await page.evaluate(()=>JSON.parse(localStorage.getItem('sinth-files')))).includes('conteúdo persistido'))throw new Error('Virtual file editing failed');
+  await files.locator('[data-delete]').click();
+  if(await files.locator('[data-file-open]').count()!==0)throw new Error('Virtual file deletion failed');
+  const trash=await openApp('trash');
+  if(await trash.locator('[data-restore]').count()!==1)throw new Error('Trash move failed');
+  await trash.locator('[data-restore]').click();
+  const filesAgain=await openApp('files');
+  if(await filesAgain.locator('[data-file-open]').count()!==1)throw new Error('Virtual file restore failed');
+
   const backup=await openApp('backup');
   const jsonDownload=page.waitForEvent('download');
   await backup.locator('[data-backup-export]').click();
@@ -99,7 +115,7 @@ try {
   const sw=await page.evaluate(()=>('serviceWorker'in navigator));
   if(!sw)throw new Error('Service Worker API unavailable in Chromium test context');
   if(errors.length)throw new Error('Browser runtime errors: '+errors.join(' | '));
-  process.stdout.write(JSON.stringify({ok:true,checks:['Writer sanitizer, formatting, HTML export and persistence','notes persistence','IDE sandbox preview and source download','workspace JSON backup','IndexedDB mirror and reload persistence','minimize/restore/maximize/close','system diagnostics','Calc SUM formula','CSV download','Paint PNG download','Service Worker API'],formulaResult}));
+  process.stdout.write(JSON.stringify({ok:true,checks:['Writer sanitizer, formatting, HTML export and persistence','notes persistence','IDE sandbox preview and source download','workspace JSON backup','IndexedDB mirror and reload persistence','virtual file create/edit/delete/restore','minimize/restore/maximize/close','system diagnostics','Calc SUM formula','CSV download','Paint PNG download','Service Worker API'],formulaResult}));
 } finally {
   await browser.close();
   await new Promise(resolveClose=>server.close(resolveClose));
