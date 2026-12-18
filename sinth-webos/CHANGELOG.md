@@ -154,5 +154,5 @@
 - Próxima fase: testes E2E em Chromium/Firefox/WebKit, armazenamento IndexedDB com migração e backup, política de segurança CSP, identidade/SSO e backend auditável.
 
 ### Validação
-- Workflow automatizado: pendente de execução no branch sinth-webos-v0.9.
-- Testes reais em navegadores/dispositivos: pendentes; não declarar homologação antes de executar a matriz E2E.
+- Workflow automatizado da versão 0.9.0 executado com testes estáticos e E2E em Chromium (execução de referência: https://github.com/linkialex-star/xcape/actions/runs/50216734186).
+- Cobertura limitada aos fluxos explicitamente listados no teste; homologação em Firefox, Safari/WebKit e dispositivos móveis permanece pendente.
