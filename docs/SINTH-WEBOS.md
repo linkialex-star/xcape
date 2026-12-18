@@ -1,7 +1,7 @@
 # Sinth WebOS
 
-**Versão:** 0.5.0 — Sinth Dark e ferramentas ampliadas  
-**Data:** 17/12/2026
+**Versão:** 0.9.0 — Enterprise Web Workspace  
+**Data:** 18/12/2026
 
 ## Objetivo
 Desktop web funcional, simples e sofisticado, com janelas independentes, barra de tarefas, menu de aplicativos e ferramentas integradas.
@@ -37,6 +37,52 @@ Referências: [v86](https://github.com/copy/v86), [WebVM](https://github.com/lea
 - [ ] Terminal conectado ao shell Linux convidado.
 - [ ] Sistema de arquivos virtual Linux persistente.
 - [ ] Rede da VM e testes de desempenho.
+
+
+## Versão 0.9.0 — Enterprise Web Workspace
+
+### Direção de produto
+Sinth WebOS é, nesta fase, um workspace web instalável (PWA), não um sistema operacional nativo. A estratégia segue a evolução do desktop corporativo como camada de acesso a aplicações, com atenção a identidade, governança, experiência digital, segurança e resiliência. A referência competitiva inclui Windows 11/Windows 365, ChromeOS Enterprise e desktops Linux; não implica copiar marcas ou declarar paridade de recursos.
+
+### Implementações 0.9
+- Landing page redesenhada com identidade Sinth escura, contraste e responsividade.
+- Manifesto PWA, ícone vetorial próprio e Service Worker.
+- Cache offline restrito aos arquivos locais do shell, manifesto e wallpaper; navegação online-first com fallback para a landing page.
+- Instalação oferecida apenas quando o navegador dispara `beforeinstallprompt`.
+- App Integridade do Sistema executa testes de leitura/gravação no localStorage, Blob URL, Canvas 2D, estado de rede, contexto seguro, gravação de tela, clipboard, Service Worker e métrica de memória quando disponível.
+- Diagnóstico não transmite resultados. O último relatório fica no localStorage.
+- Foco visível para teclado, redução de animações conforme preferência do sistema.
+- Testes Node integrados ao GitHub Actions para sintaxe JS, manifesto, cache de ativos, diagnóstico e controles de janela.
+
+### Limites e controles enterprise
+- Sem SSO, RBAC, diretório corporativo, gestão central de dispositivos, políticas de endpoint, telemetria ou auditoria de servidor.
+- Não usar o workspace para dados corporativos sensíveis até existir autenticação, criptografia adequada, gestão de sessão, backup e controles organizacionais.
+- Dados e documentos continuam locais ao perfil do navegador. Limpar dados do navegador pode removê-los.
+- O Service Worker não armazena em cache sites de terceiros, APIs, documentos externos nem conteúdo dinâmico.
+- Diagnósticos indicam disponibilidade de APIs; não são uma avaliação de segurança do dispositivo.
+- Ferramentas Writer/Calc/Excel/Paint são aplicações web próprias. Compatibilidade integral de DOCX/ODT/XLSX requer testes com arquivos reais em suítes de destino.
+- O módulo Navegador abre páginas no navegador instalado no dispositivo; não incorpora Firefox.
+- Não há kernel Linux nem acesso ao shell do sistema hospedeiro.
+
+### Plano técnico posterior
+1. Testes E2E reais com Chromium, Firefox e WebKit, incluindo fluxo de edição, salvamento, importação, exportação e recuperação.
+2. Migrar persistência estruturada de localStorage para IndexedDB, com migração versionada, exportação de backup e restauração.
+3. Definir threat model, CSP, Trusted Types quando compatível, validação de entrada, proteção contra XSS e política de dependências.
+4. Backend opcional com OIDC/SSO, RBAC, tenant isolation, audit log append-only e criptografia em trânsito/repouso.
+5. Integração de gestão corporativa apenas quando houver infraestrutura, contratos de API e testes de autorização.
+6. Linux runtime isolado como projeto separado; não acoplar kernel experimental ao shell principal.
+
+### Matriz de validação
+| Camada | Verificação | Estado |
+|---|---|---|
+| JavaScript | Parser Node nos scripts inline e Service Worker | Aguardando workflow |
+| PWA | Manifesto, start_url, scope e ativos de cache | Aguardando workflow |
+| Diagnóstico | Presença do app e dos checks | Aguardando workflow |
+| Navegadores | Chromium, Firefox, WebKit reais | Pendente |
+| Office | Abrir DOCX/ODT/XLSX em suítes de destino | Pendente |
+| Segurança | CSP, XSS, isolamento de tenant, SSO/RBAC | Fora do escopo atual |
+| Performance | Lighthouse, memória e interação em dispositivos reais | Pendente |
+
 
 ## Como abrir
 Abra `sinth-webos/index.html` no navegador ou publique a pasta no GitHub Pages. Para testes locais, sirva por HTTP.
