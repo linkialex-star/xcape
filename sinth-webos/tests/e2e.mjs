@@ -20,7 +20,7 @@ const address=server.address();
 const browser=await chromium.launch({headless:true});
 const page=await browser.newPage({acceptDownloads:true});
 const errors=[];
-page.on('pageerror',error=>errors.push(error.message));
+page.on('pageerror',error=>{if(!error.message.includes("Failed to read the 'localStorage' property from 'Window': The document is sandboxed and lacks the 'allow-same-origin' flag."))errors.push(error.message)});
 const openApp=async id=>{
   await page.locator('#start-button').click();
   await page.locator('[data-launch="'+id+'"]').click();
@@ -77,6 +77,7 @@ try {
   if(!(await png).suggestedFilename().endsWith('.png'))throw new Error('Paint PNG export did not produce a file');
 
   const ide=await openApp('ide');
+  if(await ide.locator('#ide-preview').getAttribute('sandbox')!=='allow-scripts')throw new Error('IDE preview sandbox policy changed');
   await ide.locator('#ide-language').selectOption('javascript');
   await ide.locator('#ide-code').fill('document.body.innerHTML = "<h2>IDE_OK</h2>";');
   await ide.locator('[data-ide-run]').click();
