@@ -53,5 +53,5 @@ test('window controls expose all three actions', () => {
 
 test('product copy does not claim a native Linux kernel or Firefox engine', () => {
   assert.match(landing, /não inclui kernel Linux/i);
-  assert.match(landing, /não incorpora.*Firefox/i);
+  assert.match(landing, /não substitui.*Firefox/i);
 });
