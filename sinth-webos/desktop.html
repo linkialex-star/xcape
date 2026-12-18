@@ -306,7 +306,8 @@ button:disabled{opacity:.55;cursor:not-allowed}
 </div><div id="toast"></div><footer id="taskbar"><button id="start-button" class="start" aria-label="Iniciar" title="Iniciar" aria-expanded="false"><svg width="25" height="25" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16 25V13m0 5-6-5m6 2 6-6m-6 3-2-6m2 11 7 2m-7-1-7 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M16 8c-3-1-5-3-5-5 4 0 6 2 5 5Zm1 2c1-4 4-5 7-5-1 4-3 6-7 5Z" fill="currentColor"/></svg></button><div id="task-apps" class="task-apps"></div><div class="tray"><div class="background-apps" id="background-apps" aria-label="Aplicativos em segundo plano"></div><span class="tray-status" title="Estado da conexão"><i class="net-dot" id="network-dot"></i><span id="network-state">Internet</span></span><button id="language-button" class="tray-language" title="Idioma e teclado">PT</button><div id="language-menu"><button data-language="pt-BR">Português (Brasil) · PT</button><button data-language="en-US">English (United States) · US</button></div><button id="sound-button" title="Som">◖))</button><button id="record-button" title="Gravar tela">●</button><span id="clock"></span><button id="power" title="Finalizar sessão">⏻</button></div></footer></main>
 <script src="./sinth-storage.js"></script>
 <script>
-(()=> {
+(async()=> {
+await window.SinthStorage?.ready;
 const $=s=>document.querySelector(s),root=$('#windows'),menu=$('#start-menu'),tasks=$('#task-apps');
 const bootScreen=$('#sinth-boot');window.setTimeout(()=>bootScreen?.classList.add('boot-out'),2500);window.setTimeout(()=>bootScreen?.remove(),3000);
 let z=10,n=0,active=null;
