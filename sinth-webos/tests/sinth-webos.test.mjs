@@ -57,7 +57,7 @@ test('product copy does not claim a native Linux kernel or Firefox engine', () =
 });
 
 test('Writer sanitizes persisted rich text and constrains links', () => {
-  assert.match(desktop, /function sanitizeWriterHtml\(html\)/);
+  assert.match(desktop, /const sanitizeWriterHtml=html=>/);
   assert.match(desktop, /const safeWriterUrl=/);
   assert.match(desktop, /sanitizeWriterHtml\(stored/);
   assert.match(desktop, /sanitizeWriterHtml\(p\.innerHTML\)/);
