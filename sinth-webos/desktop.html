@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0877c9"><title>Sinth WebOS 0.3.0</title>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0877c9"><title>Sinth WebOS 0.4.0</title>
 <style>
 *{box-sizing:border-box}body{margin:0;overflow:hidden;font:14px "Segoe UI",Tahoma,Arial,sans-serif}button,input,textarea{font:inherit}button{cursor:pointer;border:0}
 #desktop{height:100dvh;position:relative;overflow:hidden;isolation:isolate;background:#0879c8}.wallpaper-mark{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:0;font-size:min(38vw,420px);color:#fff;opacity:.14}
@@ -109,29 +109,163 @@ button{touch-action:manipulation}
   .start-list{max-height:calc(100% - 84px)}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* 0.4 — compact shell, system tray and native-style web apps */
+.desktop-icons{grid-template-columns:86px;gap:7px}
+#start-menu{width:min(350px,calc(100vw - 18px));height:min(455px,calc(100dvh - 78px));background:#f4f8fc}
+.start-head{height:48px;padding:10px 14px}
+.start-layout{display:grid;grid-template-columns:minmax(0,1fr) 112px;height:calc(100% - 48px)}
+.start-programs{min-width:0;overflow:auto;padding:8px}
+.start-group{margin:4px 6px 7px;color:#67839a;font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.start-list{display:flex;flex-direction:column;gap:1px;padding:0;max-height:none}
+.start-item{display:flex;align-items:center;min-height:39px;padding:5px 7px;font-size:12px}
+.start-item span{flex:none;width:29px;height:29px;margin-right:8px}
+.start-item small{display:none}
+.start-search{height:32px;margin:6px 8px;width:calc(100% - 16px)}
+.start-side{display:flex;flex-direction:column;justify-content:space-between;padding:9px 7px;background:linear-gradient(#e4f0f9,#d5e8f5);border-left:1px solid #c3d9e9}
+.start-side button{display:flex;align-items:center;gap:7px;width:100%;padding:9px 5px;text-align:left;border-radius:4px;background:transparent;color:#17466b;font-size:11px}
+.start-side button:hover{background:#c5e2f6}
+.start-side .logout{border-top:1px solid #b7cfdf;border-radius:0;font-weight:700}
+.tray{gap:8px}
+.tray-status{display:flex;align-items:center;gap:5px;white-space:nowrap;font-size:10px}
+.net-dot{width:8px;height:8px;border-radius:50%;background:#55d47a;box-shadow:0 0 5px #55d47a}
+.net-dot.offline{background:#ffcc55;box-shadow:none}
+.background-apps{display:flex;align-items:center;gap:4px;max-width:130px;overflow:hidden}
+.background-apps button{width:25px;height:28px;padding:0;border-radius:4px;background:#ffffff25;color:white;font-size:14px}
+.background-apps button:hover{background:#ffffff55}
+.app-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-bottom:10px}
+.app-toolbar button,.app-toolbar select,.app-toolbar input{min-height:32px;padding:5px 9px;border:1px solid #a9c6dc;border-radius:4px;background:#fff;color:#17466b}
+.office-sheet{width:100%;border-collapse:collapse;background:white;font-size:11px;table-layout:fixed}
+.office-sheet th,.office-sheet td{border:1px solid #d3e0e9;height:27px;padding:3px 5px;overflow:hidden}
+.office-sheet th{background:#e8f1f7;color:#547188;font-weight:700}
+.office-sheet td{min-width:55px;color:#193d5a;outline:none}
+.office-sheet td:focus{outline:2px solid #1888d1;outline-offset:-2px;background:#f3fbff}
+.office-sheet td:first-child{background:#f3f7fa}
+.writer-page{max-width:760px;min-height:440px;margin:0 auto;padding:42px;background:#fff;border:1px solid #d5e0e8;box-shadow:0 2px 8px #173b5d18;color:#222;line-height:1.65;outline:none}
+.paint-wrap{display:flex;flex-direction:column;gap:9px;height:100%}
+.paint-canvas-wrap{flex:1;min-height:200px;overflow:hidden;background:#dce5ec;border:1px solid #b8cbd9;display:grid;place-items:center}
+#paint-canvas{width:100%;height:100%;min-height:200px;background:white;touch-action:none;cursor:crosshair}
+.browser-bar{display:flex;gap:6px;margin-bottom:9px}
+.browser-bar input{flex:1;min-width:0}
+.browser-frame{width:100%;height:calc(100% - 48px);min-height:240px;border:1px solid #c4d7e5;background:white}
+.browser-note{font-size:10px;color:#69849a;margin:0 0 7px}
+.file-action{margin-left:auto}
+@media(max-width:640px){
+ #start-menu{height:min(430px,calc(100dvh - 82px));width:auto;left:6px;right:6px}
+ .start-layout{grid-template-columns:minmax(0,1fr) 105px}
+ .start-item{min-height:40px}
+ .start-side button{font-size:10px;padding:8px 3px}
+ .tray-status{font-size:0}.tray-status .net-dot{width:9px;height:9px}
+ .background-apps{max-width:64px}
+ .background-apps button{width:22px}
+ .office-sheet th,.office-sheet td{height:25px;padding:2px;font-size:10px}
+ .writer-page{padding:18px;min-height:350px}
+}
 </style></head><body><main id="desktop" data-session="xp"><div class="wallpaper-mark">▱</div><div class="brand"><span class="brand-mark">S</span><span>SINTH WEBOS</span></div><nav class="session-switcher" aria-label="Escolher sessão visual"><button type="button" data-session-choice="xp" aria-pressed="true">XP</button><button type="button" data-session-choice="7" aria-pressed="false">7 · Aero</button><button type="button" data-session-choice="10" aria-pressed="false">10 · Tiles</button></nav>
-<div class="desktop-icons"><button class="desk-icon" data-app="files"><span class="glyph">▤</span><span>Arquivos</span></button><button class="desk-icon" data-app="notes"><span class="glyph">▧</span><span>Notas</span></button><button class="desk-icon" data-app="terminal"><span class="glyph">⌘</span><span>Terminal</span></button><button class="desk-icon" data-app="settings"><span class="glyph">⚙</span><span>Configurações</span></button></div><div id="windows"></div>
-<div id="start-menu"><div class="start-head"><b>SINTH WEBOS</b><span class="muted">Workspace</span></div><input id="app-search" class="field start-search" placeholder="Pesquisar aplicativos…"><div class="start-list"><button class="start-item" data-launch="files"><span>▤</span>Arquivos<small>Explorador</small></button><button class="start-item" data-launch="notes"><span>▧</span>Notas<small>Editor de texto</small></button><button class="start-item" data-launch="terminal"><span>⌘</span>Terminal<small>Ambiente de comandos</small></button><button class="start-item" data-launch="calculator"><span>＋</span>Calculadora<small>Cálculos rápidos</small></button><button class="start-item" data-launch="settings"><span>⚙</span>Configurações<small>Personalização</small></button><button class="start-item" data-launch="about"><span>◈</span>Sobre<small>Informações do sistema</small></button></div></div>
-<div id="toast"></div><footer id="taskbar"><button id="start-button" class="start" aria-label="Iniciar" title="Iniciar">S</button><div id="task-apps" class="task-apps"></div><div class="tray"><span>WEB SHELL</span><span id="clock"></span><button id="power" title="Encerrar sessão">⏻</button></div></footer></main>
+<div class="desktop-icons">
+<button class="desk-icon" data-app="documents"><span class="glyph">📁</span><span>Documentos</span></button>
+<button class="desk-icon" data-app="trash"><span class="glyph">🗑️</span><span>Lixeira</span></button>
+<button class="desk-icon" data-app="programs"><span class="glyph">▦</span><span>Programa</span></button>
+</div><div id="windows"></div>
+<div id="start-menu">
+ <div class="start-head"><b>SINTH WEBOS</b><span class="muted">Programas</span></div>
+ <div class="start-layout">
+  <div class="start-programs">
+   <input id="app-search" class="field start-search" placeholder="Pesquisar programas…">
+   <div class="start-group">Programas instalados</div>
+   <div class="start-list">
+    <button class="start-item" data-launch="writer"><span>📝</span>LibreOffice Writer</button>
+    <button class="start-item" data-launch="calc"><span>📊</span>LibreOffice Calc</button>
+    <button class="start-item" data-launch="excel"><span>🟩</span>Excel</button>
+    <button class="start-item" data-launch="browser"><span>🦊</span>Firefox</button>
+    <button class="start-item" data-launch="paint"><span>🎨</span>Paint</button>
+    <button class="start-item" data-launch="files"><span>📁</span>Explorador de arquivos</button>
+    <button class="start-item" data-launch="notes"><span>▧</span>Notas</button>
+    <button class="start-item" data-launch="calculator"><span>＋</span>Calculadora</button>
+   </div>
+  </div>
+  <aside class="start-side">
+   <div>
+    <button data-launch="documents">📂 Documentos</button>
+    <button data-launch="programs">▦ Programas</button>
+    <button data-launch="settings">⚙ Configurações</button>
+   </div>
+   <button class="logout" id="menu-power">⏻ Finalizar sessão</button>
+  </aside>
+ </div>
+</div><div id="toast"></div><footer id="taskbar"><button id="start-button" class="start" aria-label="Iniciar" title="Iniciar">S</button><div id="task-apps" class="task-apps"></div><div class="tray"><div class="background-apps" id="background-apps" aria-label="Aplicativos em segundo plano"></div><span class="tray-status" title="Estado da conexão"><i class="net-dot" id="network-dot"></i><span id="network-state">Internet</span></span><span id="clock"></span><button id="power" title="Finalizar sessão">⏻</button></div></footer></main>
 <script>
-(()=>{const $=s=>document.querySelector(s),root=$('#windows'),menu=$('#start-menu'),tasks=$('#task-apps');let z=10,n=0,active=null;
+(()=> {
+const $=s=>document.querySelector(s),root=$('#windows'),menu=$('#start-menu'),tasks=$('#task-apps');
+let z=10,n=0,active=null;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const write=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
 const apps={
-files:{title:'Arquivos',icon:'▤',w:560,h:390,body:()=>'<h2>Arquivos</h2><p>Seu espaço de trabalho local.</p><div class="file-row"><span>📁</span><div><b>Documentos</b><small>Pasta do workspace</small></div></div><div class="file-row"><span>📁</span><div><b>Projetos</b><small>Seus projetos</small></div></div><div class="file-row"><span>🗒️</span><div><b>Bem-vindo.txt</b><small>Arquivo de exemplo</small></div></div><p>O navegador não recebe acesso irrestrito aos arquivos do dispositivo.</p>'},
-notes:{title:'Notas',icon:'▧',w:560,h:400,body:()=>'<div class="notes"><div class="row"><b>Bloco de notas</b><span class="muted" id="save-state">Salvamento automático</span></div><textarea id="note-area" class="field" placeholder="Comece a escrever…"></textarea></div>'},
-terminal:{title:'Terminal',icon:'⌘',w:620,h:410,body:()=>'<div class="terminal"><div class="terminal-output" id="term-out">Sinth WebOS [versão 0.3.0]\nTerminal demonstrativo do shell.\nDigite help para ver os comandos disponíveis.\n\n</div><div class="terminal-inputrow"><span>sinth@webos:~$</span><input id="term-in" class="terminal-input" autocomplete="off"></div></div>'},
+documents:{title:'Documentos',icon:'📁',w:620,h:430,body:()=>fileExplorer('documents')},
+trash:{title:'Lixeira',icon:'🗑️',w:540,h:360,body:()=>fileExplorer('trash')},
+programs:{title:'Programas',icon:'▦',w:560,h:420,body:()=>'<h2>Programas instalados</h2><p>Aplicativos disponíveis neste ambiente.</p><div class="stat-grid">'+[['📝','LibreOffice Writer','writer'],['📊','LibreOffice Calc','calc'],['🟩','Excel','excel'],['🦊','Firefox','browser'],['🎨','Paint','paint'],['📁','Arquivos','files']].map(x=>'<button class="app-tile" data-open-app="'+x[2]+'"><strong style="font-size:22px">'+x[0]+'</strong><br>'+x[1]+'</button>').join('')+'</div>'},
+files:{title:'Explorador de arquivos',icon:'📁',w:600,h:410,body:()=>fileExplorer('documents')},
+writer:{title:'LibreOffice Writer',icon:'📝',w:760,h:560,body:()=>'<div class="app-toolbar"><button data-save-writer>Salvar</button><button data-writer-bold><b>B</b></button><button data-writer-italic><i>I</i></button><span class="muted">Documento de texto · formato local</span></div><div id="writer-page" class="writer-page" contenteditable="true" spellcheck="true">'+esc(read('sinth-writer',''))+'</div><p class="muted">Documento salvo no armazenamento deste navegador. Exportação .odt/.docx ainda não integrada.</p>'},
+calc:{title:'LibreOffice Calc',icon:'📊',w:800,h:520,body:()=>spreadsheet('calc')},
+excel:{title:'Excel · compatibilidade',icon:'🟩',w:800,h:520,body:()=>spreadsheet('excel')},
+browser:{title:'Firefox · Navegador',icon:'🦊',w:850,h:580,body:()=>'<div class="browser-bar"><input class="field" id="browser-url" value="https://www.mozilla.org/pt-BR/" placeholder="Digite uma URL ou pesquisa"><button class="action" data-go>Ir</button><button class="action secondary" data-external>Abrir ↗</button></div><p class="browser-note">Navegador integrado experimental. Alguns sites bloqueiam exibição incorporada; use “Abrir” para acessar em uma nova aba.</p><iframe class="browser-frame" id="browser-frame" title="Navegador web" src="https://www.mozilla.org/pt-BR/" referrerpolicy="no-referrer"></iframe>'},
+paint:{title:'Paint',icon:'🎨',w:760,h:540,body:()=>'<div class="paint-wrap"><div class="app-toolbar"><label>Cor <input type="color" id="paint-color" value="#174fce"></label><label>Pincel <input type="range" id="paint-size" min="1" max="40" value="6"></label><button data-paint-clear>Limpar</button><button data-paint-save>Baixar PNG</button></div><div class="paint-canvas-wrap"><canvas id="paint-canvas" width="1000" height="650"></canvas></div></div>'},
+notes:{title:'Notas',icon:'▧',w:560,h:420,body:()=>'<div class="notes"><div class="row"><b>Notas rápidas</b><span class="muted" id="save-state">Salvamento automático</span></div><textarea id="note-area" class="field" placeholder="Comece a escrever…"></textarea></div>'},
 calculator:{title:'Calculadora',icon:'＋',w:330,h:360,body:()=>'<h2>Calculadora</h2><input id="calc-display" class="field" value="0" readonly style="font-size:25px;text-align:right;margin:8px 0 12px"><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:7px">'+['7','8','9','÷','4','5','6','×','1','2','3','−','C','0','=','+'].map(x=>'<button class="app-tile calc-key" style="text-align:center;padding:15px">'+x+'</button>').join('')+'</div>'},
-settings:{title:'Configurações',icon:'⚙',w:540,h:420,body:()=>'<h2>Configurações</h2><p>Escolha uma sessão visual completa.</p><h3>SESSÃO VISUAL</h3><div class="row"><button class="action secondary" data-session-choice="xp">Windows XP · Luna</button><button class="action secondary" data-session-choice="7">Windows 7 · Aero</button><button class="action secondary" data-session-choice="10">Windows 10 · Tiles</button></div><h3>SISTEMA</h3><div class="stat-grid"><div class="stat"><strong>0.3.0</strong><span>VERSÃO</span></div><div class="stat"><strong>Web</strong><span>PLATAFORMA</span></div><div class="stat"><strong>Local</strong><span>ARMAZENAMENTO</span></div></div><p>O shell gráfico funciona no navegador. O kernel Linux virtualizado ainda não está conectado.</p>'},
-about:{title:'Sobre o Sinth WebOS',icon:'◈',w:440,h:320,body:()=>'<div style="text-align:center;padding:25px 10px"><div style="font-size:48px">◈</div><h2>Sinth WebOS</h2><p>Um espaço de trabalho web, modular e independente.</p><p>Versão 0.3.0 · Preview</p><p class="muted">Interface de desktop experimental. Não é um sistema operacional instalado.</p></div>'}};
-function setSession(mode){if(!['xp','7','10'].includes(mode))return;$('#desktop').dataset.session=mode;document.querySelectorAll('.session-switcher [data-session-choice]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sessionChoice===mode)));localStorage.setItem('sinth-session',mode);toast('Sessão '+(mode==='xp'?'XP · Luna':mode==='7'?'7 · Aero':'10 · Tiles')+' ativada')}
-function toast(s){const t=$('#toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2100)}
+settings:{title:'Configurações',icon:'⚙',w:520,h:390,body:()=>'<h2>Configurações</h2><p>Personalize a aparência do Sinth WebOS.</p><h3>SESSÃO VISUAL</h3><div class="row"><button class="action secondary" data-session-choice="xp">XP · Luna</button><button class="action secondary" data-session-choice="7">7 · Aero</button><button class="action secondary" data-session-choice="10">10 · Tiles</button></div><h3>SISTEMA</h3><p>Shell web experimental · armazenamento local do navegador.</p>'}
+};
+function fileExplorer(folder){
+ const docs=read('sinth-files',[]),trash=read('sinth-trash',[]);
+ const rows=folder==='trash'?trash:docs;
+ return '<h2>'+(folder==='trash'?'Lixeira':'Documentos')+'</h2><div class="app-toolbar"><button data-new-file>Novo documento</button><button data-new-folder>Nova pasta</button><button data-empty-trash> esvaziar Lixeira</button></div>'+ (rows.length?rows.map((x,i)=>'<div class="file-row"><span>'+(x.type==='folder'?'📁':'📄')+'</span><div><b>'+esc(x.name)+'</b><small>'+(x.type==='folder'?'Pasta':'Documento local')+'</small></div>'+(folder==='trash'?'<button class="secondary file-action" data-restore="'+i+'">Restaurar</button>':'<button class="secondary file-action" data-delete="'+i+'">Excluir</button>')+'</div>').join(''):'<p class="muted">Esta pasta está vazia. Crie um documento para começar.</p>')+'<p class="muted">Arquivos virtuais salvos neste navegador; não representam os arquivos do aparelho.</p>';
+}
+function spreadsheet(kind){
+ const key='sinth-sheet-'+kind,grid=read(key,Array.from({length:12},()=>Array(8).fill('')));
+ let out='<h2>'+(kind==='excel'?'Excel · planilha compatível':'LibreOffice Calc')+'</h2><div class="app-toolbar"><button data-sheet-save>Salvar</button><button data-sheet-add>Adicionar linha</button><span class="muted">Edite as células diretamente. Fórmulas simples: =SOMA(A1:A5) ou =A1+B1.</span></div><div style="overflow:auto;max-height:calc(100% - 70px)"><table class="office-sheet"><thead><tr><th></th>'+Array.from({length:8},(_,i)=>'<th>'+'ABCDEFGH'[i]+'</th>').join('')+'</tr></thead><tbody>';
+ for(let r=0;r<Math.max(12,grid.length);r++){out+='<tr><th>'+(r+1)+'</th>';for(let c=0;c<8;c++)out+='<td contenteditable="true" data-cell="'+r+','+c+'">'+esc(grid[r]?.[c]||'')+'</td>';out+='</tr>'}
+ return out+'</tbody></table></div><p class="muted" id="sheet-status">Planilha local · '+(kind==='excel'?'modo de compatibilidade Excel':'formato de trabalho Calc')+'</p>';
+}
+function setSession(mode){if(!['xp','7','10'].includes(mode))return;$('#desktop').dataset.session=mode;document.querySelectorAll('.session-switcher [data-session-choice]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sessionChoice===mode)));localStorage.setItem('sinth-session',mode)}
+function toast(s){const t=$('#toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
 function focus(w){document.querySelectorAll('.window').forEach(x=>x.classList.remove('active'));w.classList.add('active');w.style.zIndex=++z;active=w.dataset.id;document.querySelectorAll('.task-app').forEach(b=>b.classList.toggle('active',b.dataset.id===active))}
+function refreshBackground(){const host=$('#background-apps');if(!host)return;host.innerHTML=[...document.querySelectorAll('.window')].filter(w=>w.style.display==='none').map(w=>'<button title="App em segundo plano: '+esc(w.dataset.app)+'" data-restore-window="'+w.dataset.id+'">'+(apps[w.dataset.app]?.icon||'◦')+'</button>').join('')}
 function drag(w){if(matchMedia('(max-width: 900px), (pointer: coarse)').matches)return;const bar=w.querySelector('.titlebar');let sx,sy,ox,oy;bar.addEventListener('pointerdown',e=>{if(e.target.closest('button')||w.classList.contains('maximized'))return;sx=e.clientX;sy=e.clientY;ox=w.offsetLeft;oy=w.offsetTop;bar.setPointerCapture(e.pointerId);const move=v=>{w.style.left=Math.max(0,Math.min(innerWidth-w.offsetWidth,ox+v.clientX-sx))+'px';w.style.top=Math.max(0,Math.min(innerHeight-w.offsetHeight-60,oy+v.clientY-sy))+'px'};const end=()=>{bar.removeEventListener('pointermove',move);bar.removeEventListener('pointerup',end)};bar.addEventListener('pointermove',move);bar.addEventListener('pointerup',end)})}
-function launch(id){menu.classList.remove('open');let old=[...document.querySelectorAll('.window')].find(w=>w.dataset.app===id);if(old){old.style.display='flex';focus(old);return}const a=apps[id];if(!a)return;const idn=++n,w=document.createElement('section');w.className='window active';w.dataset.id=idn;w.dataset.app=id;w.style.zIndex=++z;w.style.width='min('+a.w+'px, calc(100vw - 24px))';w.style.height='min('+a.h+'px, calc(100dvh - 100px))';w.style.left=Math.max(12,Math.min(innerWidth-a.w-20,110+(n%5)*28))+'px';w.style.top=Math.max(12,Math.min(innerHeight-a.h-85,65+(n%5)*24))+'px';w.innerHTML='<header class="titlebar"><div class="win-title"><span>'+a.icon+'</span>'+a.title+'</div><div class="win-controls"><button data-min>—</button><button data-max>□</button><button class="close" data-close>×</button></div></header><div class="window-body">'+a.body()+'</div>';root.append(w);const task=document.createElement('button');task.className='task-app active';task.dataset.id=idn;task.textContent=a.icon+' '+a.title;tasks.append(task);focus(w);wire(w,id);w.addEventListener('pointerdown',()=>focus(w));w.querySelector('[data-close]').onclick=()=>{w.remove();task.remove();active=null};w.querySelector('[data-min]').onclick=()=>{w.style.display='none';task.classList.remove('active')};w.querySelector('[data-max]').onclick=()=>w.classList.toggle('maximized');task.onclick=()=>{if(w.style.display==='none'||active!==String(idn)){w.style.display='flex';focus(w)}else{w.style.display='none';task.classList.remove('active')}};drag(w)}
-function fitWindows(){document.querySelectorAll('.window:not(.maximized)').forEach(w=>{if(innerWidth<=640){w.style.left='6px';w.style.top='6px';return}const r=w.getBoundingClientRect();if(r.right>innerWidth)w.style.left=Math.max(8,innerWidth-w.offsetWidth-8)+'px';if(r.bottom>innerHeight-64)w.style.top=Math.max(8,innerHeight-w.offsetHeight-64)+'px'})}window.addEventListener('resize',fitWindows);
-function wire(w,id){if(id==='notes'){const t=w.querySelector('#note-area');t.value=localStorage.getItem('sinth-notes')||'';t.oninput=()=>{localStorage.setItem('sinth-notes',t.value);w.querySelector('#save-state').textContent='Salvo neste navegador'}}
-if(id==='terminal'){const i=w.querySelector('#term-in'),o=w.querySelector('#term-out');i.focus();i.onkeydown=e=>{if(e.key!=='Enter')return;const c=i.value.trim(),safe=c.replace(/[&<>"]/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]));o.innerHTML+='<span style="color:#a9c3a5">sinth@webos:~$</span> '+safe+'\n';const r={help:'Comandos: help, date, whoami, uname, clear, ls, pwd, about',whoami:'sinth',uname:'Sinth WebOS browser shell (não é kernel Linux)',pwd:'/home/sinth',ls:'Desktop  Documents  Projects  Notes',about:'Shell gráfico 0.3.0. Runtime Linux pendente.'};if(c==='clear')o.textContent='';else if(c==='date')o.textContent+=new Date().toString()+'\n';else o.textContent+=(r[c]||(c?'Comando não encontrado. Digite help.':''))+'\n';i.value='';o.scrollTop=o.scrollHeight}}
-if(id==='calculator'){let exp='';const d=w.querySelector('#calc-display');w.querySelectorAll('.calc-key').forEach(b=>b.onclick=()=>{const k=b.textContent;if(k==='C'){exp='';d.value='0'}else if(k==='='){try{const s=exp.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-');if(!/^[0-9+*/(). -]+$/.test(s))throw Error();d.value=String(Function('"use strict";return ('+s+')')());exp=d.value}catch{d.value='Erro';exp=''}}else{exp+=k;d.value=exp}})}
-if(id==='settings')w.querySelectorAll('[data-session-choice]').forEach(b=>b.onclick=()=>setSession(b.dataset.sessionChoice))}
-document.querySelectorAll('[data-session-choice]').forEach(b=>b.addEventListener('click',()=>setSession(b.dataset.sessionChoice)));setSession(localStorage.getItem('sinth-session')||'xp');$('#start-button').onclick=()=>menu.classList.toggle('open');document.addEventListener('click',e=>{if(!e.target.closest('#start-menu')&&!e.target.closest('#start-button'))menu.classList.remove('open')});document.querySelectorAll('[data-app]').forEach(b=>b.ondblclick=()=>launch(b.dataset.app));document.querySelectorAll('[data-launch]').forEach(b=>b.onclick=()=>launch(b.dataset.launch));$('#app-search').oninput=e=>document.querySelectorAll('[data-launch]').forEach(b=>b.style.display=b.textContent.toLowerCase().includes(e.target.value.toLowerCase())?'block':'none');function tick(){$('#clock').textContent=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}tick();setInterval(tick,15000);$('#power').onclick=()=>toast('Feche esta aba para encerrar a sessão.');document.addEventListener('keydown',e=>{if(e.key==='Escape')menu.classList.remove('open');if((e.ctrlKey||e.metaKey)&&e.key===' '){e.preventDefault();menu.classList.toggle('open')}});launch('about')
+function launch(id){
+ menu.classList.remove('open');let old=[...document.querySelectorAll('.window')].find(w=>w.dataset.app===id);
+ if(old){old.style.display='flex';focus(old);return}
+ const a=apps[id];if(!a)return;const idn=++n,w=document.createElement('section');w.className='window active';w.dataset.id=idn;w.dataset.app=id;w.style.zIndex=++z;w.style.width='min('+a.w+'px, calc(100vw - 24px))';w.style.height='min('+a.h+'px, calc(100dvh - 100px))';w.style.left=Math.max(12,Math.min(innerWidth-a.w-20,110+(n%5)*28))+'px';w.style.top=Math.max(12,Math.min(innerHeight-a.h-85,65+(n%5)*24))+'px';
+ w.innerHTML='<header class="titlebar"><div class="win-title"><span>'+a.icon+'</span>'+a.title+'</div><div class="win-controls"><button data-min title="Minimizar">—</button><button data-max title="Maximizar">□</button><button class="close" data-close title="Fechar">×</button></div></header><div class="window-body">'+a.body()+'</div>';
+ root.append(w);const task=document.createElement('button');task.className='task-app active';task.dataset.id=idn;task.textContent=a.icon+' '+a.title;tasks.append(task);focus(w);wire(w,id);
+ w.addEventListener('pointerdown',()=>focus(w));w.querySelector('[data-close]').onclick=()=>{w.remove();task.remove();active=null;refreshBackground()};w.querySelector('[data-min]').onclick=()=>{w.style.display='none';task.classList.remove('active');refreshBackground()};w.querySelector('[data-max]').onclick=()=>w.classList.toggle('maximized');
+ task.onclick=()=>{if(w.style.display==='none'||active!==String(idn)){w.style.display='flex';focus(w)}else{w.style.display='none';task.classList.remove('active')}refreshBackground()};drag(w);
+}
+function wire(w,id){
+ if(id==='notes'){const t=w.querySelector('#note-area');t.value=localStorage.getItem('sinth-notes')||'';t.oninput=()=>{localStorage.setItem('sinth-notes',t.value);w.querySelector('#save-state').textContent='Salvo neste navegador'}}
+ if(id==='writer'){const p=w.querySelector('#writer-page');w.querySelector('[data-save-writer]').onclick=()=>{localStorage.setItem('sinth-writer',p.innerHTML);toast('Documento salvo')};w.querySelector('[data-writer-bold]').onclick=()=>document.execCommand('bold');w.querySelector('[data-writer-italic]').onclick=()=>document.execCommand('italic');p.oninput=()=>localStorage.setItem('sinth-writer',p.innerHTML)}
+ if(id==='calc'||id==='excel'){w.querySelector('[data-sheet-save]').onclick=()=>{const data=Array.from({length:w.querySelectorAll('tbody tr').length},(_,r)=>Array.from({length:8},(_,c)=>w.querySelector('[data-cell="'+r+','+c+'"]').textContent));write('sinth-sheet-'+id,data);w.querySelector('#sheet-status').textContent='Salvo neste navegador';toast('Planilha salva')};w.querySelector('[data-sheet-add]').onclick=()=>{const body=w.querySelector('tbody'),r=body.rows.length;const tr=body.insertRow();tr.innerHTML='<th>'+(r+1)+'</th>'+Array.from({length:8},(_,c)=>'<td contenteditable="true" data-cell="'+r+','+c+'"></td>').join('')}}
+ if(id==='paint'){const c=w.querySelector('#paint-canvas'),ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);let down=false;const pos=e=>{const r=c.getBoundingClientRect();return {x:(e.clientX-r.left)*c.width/r.width,y:(e.clientY-r.top)*c.height/r.height}};c.onpointerdown=e=>{down=true;c.setPointerCapture(e.pointerId);const p=pos(e);ctx.beginPath();ctx.moveTo(p.x,p.y)};c.onpointermove=e=>{if(!down)return;const p=pos(e);ctx.strokeStyle=w.querySelector('#paint-color').value;ctx.lineWidth=Number(w.querySelector('#paint-size').value);ctx.lineCap='round';ctx.lineJoin='round';ctx.lineTo(p.x,p.y);ctx.stroke()};c.onpointerup=()=>down=false;c.onpointercancel=()=>down=false;w.querySelector('[data-paint-clear]').onclick=()=>{ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height)};w.querySelector('[data-paint-save]').onclick=()=>{const a=document.createElement('a');a.download='desenho-sinth.png';a.href=c.toDataURL('image/png');a.click()}}
+ if(id==='browser'){const go=()=>{let v=w.querySelector('#browser-url').value.trim();if(!/^https?:\/\//i.test(v))v='https://www.google.com/search?q='+encodeURIComponent(v);w.querySelector('#browser-url').value=v;w.querySelector('#browser-frame').src=v};w.querySelector('[data-go]').onclick=go;w.querySelector('#browser-url').onkeydown=e=>{if(e.key==='Enter')go()};w.querySelector('[data-external]').onclick=()=>{let v=w.querySelector('#browser-url').value;if(!/^https?:\/\//i.test(v))v='https://www.google.com/search?q='+encodeURIComponent(v);window.open(v,'_blank','noopener')}}
+ if(id==='calculator'){let exp='';const d=w.querySelector('#calc-display');w.querySelectorAll('.calc-key').forEach(b=>b.onclick=()=>{const k=b.textContent;if(k==='C'){exp='';d.value='0'}else if(k==='='){try{const s=exp.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-');if(!/^[0-9+*/(). -]+$/.test(s))throw Error();d.value=String(Function('"use strict";return ('+s+')')());exp=d.value}catch{d.value='Erro';exp=''}}else{exp+=k;d.value=exp}})}
+ if(id==='files'||id==='documents'||id==='trash'){w.querySelector('[data-new-file]')?.addEventListener('click',()=>{const name=prompt('Nome do documento:','Novo documento.txt');if(!name)return;const a=read('sinth-files',[]);a.push({name,type:'file'});write('sinth-files',a);w.querySelector('.window-body').innerHTML=fileExplorer('documents');wire(w,'documents')});w.querySelector('[data-new-folder]')?.addEventListener('click',()=>{const name=prompt('Nome da pasta:','Nova pasta');if(!name)return;const a=read('sinth-files',[]);a.push({name,type:'folder'});write('sinth-files',a);w.querySelector('.window-body').innerHTML=fileExplorer('documents');wire(w,'documents')});w.querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>{const a=read('sinth-files',[]),t=read('sinth-trash',[]);t.push(a.splice(Number(b.dataset.delete),1)[0]);write('sinth-files',a);write('sinth-trash',t);w.querySelector('.window-body').innerHTML=fileExplorer('documents');wire(w,'documents')});w.querySelectorAll('[data-restore]').forEach(b=>b.onclick=()=>{const t=read('sinth-trash',[]),a=read('sinth-files',[]);a.push(t.splice(Number(b.dataset.restore),1)[0]);write('sinth-files',a);write('sinth-trash',t);w.querySelector('.window-body').innerHTML=fileExplorer('trash');wire(w,'trash')});w.querySelector('[data-empty-trash]')?.addEventListener('click',()=>{write('sinth-trash',[]);w.querySelector('.window-body').innerHTML=fileExplorer('trash')})}
+ if(id==='programs')w.querySelectorAll('[data-open-app]').forEach(b=>b.onclick=()=>launch(b.dataset.openApp));
+}
+function sessionEnd(){document.querySelectorAll('.window').forEach(w=>w.remove());tasks.innerHTML='';menu.classList.remove('open');const overlay=document.createElement('div');overlay.style.cssText='position:absolute;z-index:2000;inset:0;display:grid;place-items:center;background:linear-gradient(145deg,#07549b,#092e4d);color:white;text-align:center;padding:24px';overlay.innerHTML='<div><div style="font-size:46px">◈</div><h2 style="color:white">Sessão finalizada</h2><p>Seu espaço de trabalho foi encerrado.</p><button class="action" id="session-return">Iniciar nova sessão</button></div>';$('#desktop').append(overlay);overlay.querySelector('button').onclick=()=>location.reload()}
+document.querySelectorAll('[data-session-choice]').forEach(b=>b.addEventListener('click',()=>setSession(b.dataset.sessionChoice)));
+setSession(localStorage.getItem('sinth-session')||'xp');
+$('#start-button').onclick=()=>menu.classList.toggle('open');
+document.addEventListener('click',e=>{if(!e.target.closest('#start-menu')&&!e.target.closest('#start-button'))menu.classList.remove('open')});
+document.querySelectorAll('[data-app]').forEach(b=>b.ondblclick=()=>launch(b.dataset.app));
+document.querySelectorAll('[data-launch]').forEach(b=>b.onclick=()=>launch(b.dataset.launch));
+$('#app-search').oninput=e=>document.querySelectorAll('[data-launch]').forEach(b=>b.style.display=b.textContent.toLowerCase().includes(e.target.value.toLowerCase())?'flex':'none');
+$('#menu-power').onclick=sessionEnd;
+$('#power').onclick=sessionEnd;
+function tick(){$('#clock').textContent=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}
+tick();setInterval(tick,15000);
+function network(){const online=navigator.onLine;$('#network-state').textContent=online?'Internet':'Offline';$('#network-dot').classList.toggle('offline',!online);$('#network-state').title=online?'Conexão de rede disponível':'Sem conexão de rede'}
+window.addEventListener('online',network);window.addEventListener('offline',network);network();
+$('#background-apps').onclick=e=>{const b=e.target.closest('[data-restore-window]');if(!b)return;const w=document.querySelector('.window[data-id="'+b.dataset.restoreWindow+'"]');if(w){w.style.display='flex';focus(w);refreshBackground()}};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')menu.classList.remove('open');if((e.ctrlKey||e.metaKey)&&e.key===' '){e.preventDefault();menu.classList.toggle('open')}});
+window.addEventListener('resize',()=>document.querySelectorAll('.window:not(.maximized)').forEach(w=>{if(innerWidth<=640){w.style.left='6px';w.style.top='6px'}}));
 })();
 </script></body></html>
