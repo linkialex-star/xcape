@@ -1,6 +1,6 @@
 # Sinth WebOS
 
-**Versão:** 0.2.0 — desktop com identidade visual clássica  
+**Versão:** 0.3.0 — experiência adaptável a telefone, tablet e desktop  
 **Data:** 17/12/2026
 
 ## Objetivo
@@ -89,3 +89,14 @@ Abra `sinth-webos/index.html` no navegador ou publique a pasta no GitHub Pages. 
 - Revisão final aplicada após as camadas anteriores de CSS, substituindo visualmente a direção escura/grafite.
 - Metadados, títulos e documentação atualizados para 0.2.0.
 - Aplicativos e limitações técnicas permanecem conforme estado real do protótipo; terminal ainda demonstrativo e kernel Linux não integrado.
+
+
+## Responsividade — versão 0.3.0
+
+O shell apresenta três composições responsivas:
+
+- **Telefone (até 640 px):** aplicativos em área de trabalho móvel, menu compacto, barra inferior com rolagem horizontal, controles de toque e respeito às áreas seguras do aparelho.
+- **Tablet (641–1024 px):** janelas intermediárias, controles ampliados e organização de ícones e menu para interação tátil.
+- **Desktop (acima de 1024 px):** experiência de janelas livres, arraste com mouse, barra de tarefas e menu completo.
+
+A adaptação também responde à rotação e ao redimensionamento da janela. XP Luna, Windows 7 Aero e Windows 10 Tiles continuam selecionáveis em qualquer dispositivo. O comportamento depende do espaço de viewport e da capacidade de toque, não apenas do nome comercial do aparelho.
