@@ -409,7 +409,7 @@ function wire(w,id){
  code.value=localStorage.getItem('sinth-ide-html')||defaults.html;
  lang.onchange=()=>{code.value=localStorage.getItem('sinth-ide-'+lang.value)||defaults[lang.value];persist()};
  code.oninput=persist;
- const run=()=>{persist();let src=code.value;if(lang.value==='css')src='<!doctype html><meta charset="utf-8"><style>'+src.replace(/<\\/style/gi,'')+'</style><h1>Prévia CSS</h1>';if(lang.value==='javascript')src='<!doctype html><meta charset="utf-8"><body><h1>Prévia JavaScript</h1><script>'+src.replace(/<\\/script/gi,'')+'<\\/script></body>';preview.srcdoc=src;status.textContent='Executado em sandbox isolado'};
+ const run=()=>{persist();let src=code.value;if(lang.value==='css')src='<!doctype html><meta charset="utf-8"><style>'+src.replace(/<\/style/gi,'')+'</style><h1>Prévia CSS</h1>';if(lang.value==='javascript')src='<!doctype html><meta charset="utf-8"><body><h1>Prévia JavaScript</h1><script>'+src.replace(/<\/script/gi,'')+'<\\/script></body>';preview.srcdoc=src;status.textContent='Executado em sandbox isolado'};
  w.querySelector('[data-ide-run]').onclick=run;w.querySelector('[data-ide-download]').onclick=()=>{persist();downloadFile('projeto-sinth.'+({html:'html',css:'css',javascript:'js'}[lang.value]),code.value,'text/plain;charset=utf-8')};run();
  }
  if(id==='health'){w.querySelector('[data-run-diagnostics]').onclick=()=>runDiagnostics(w);runDiagnostics(w)}
