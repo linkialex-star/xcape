@@ -113,3 +113,30 @@
 - Calc/Excel continuam como grades editáveis com salvamento local, sem motor de fórmulas nem importação/exportação XLSX/ODS.
 - Writer ainda não exporta ODT/DOCX; oferece TXT.
 - Documentos e Lixeira são virtuais e locais ao navegador.
+
+
+## 0.9.0 — Enterprise Web Workspace
+
+### Entregue nesta etapa
+- Landing page redesenhada com identidade escura Sinth, contraste, tipografia responsiva e descrição técnica sem promessas indevidas.
+- Aplicação PWA com manifesto, ícone original e Service Worker.
+- Cache offline restrito ao shell e aos ativos explicitamente listados; navegação usa rede primeiro e fallback local para a página inicial.
+- Botão de instalação exibido apenas quando o navegador oferece o evento de instalação.
+- Aplicativo Integridade do Sistema com verificações reais de armazenamento local, Blob/URL, Canvas 2D, conectividade, contexto seguro, gravação de tela, clipboard, Service Worker e métricas de memória quando expostas.
+- Diagnóstico local não transmite documentos nem resultados a servidores; último relatório é guardado no armazenamento local.
+- Foco de teclado visível, respeito a preferência por movimento reduzido e layout adaptável do diagnóstico.
+- Testes automatizados Node.js para sintaxe dos scripts, manifesto, ativos offline, presença do diagnóstico e controles de janela.
+- Workflow GitHub Actions independente para validar o Sinth WebOS em pushes e pull requests.
+- Interface chama o módulo de navegação de Navegador; não afirma incorporar o motor Firefox.
+
+### Limites conhecidos e próximos marcos
+- PWA/offline depende de HTTPS e de uma primeira visita online bem-sucedida. O cache não inclui conteúdo de sites externos, documentos remotos nem APIs.
+- Persistência segue isolada por navegador/dispositivo; não existe sincronização multiusuário, SSO, RBAC ou administração central nesta versão.
+- Diagnóstico mede capacidades expostas pelo navegador; não é auditoria de segurança do endpoint nem certificação enterprise.
+- Writer/Calc/Excel/Paint continuam ferramentas web próprias. Exportações devem ser validadas em LibreOffice e Microsoft Office antes de declarar compatibilidade integral.
+- Sem kernel Linux, execução de processos do host ou controle do sistema operacional nativo.
+- Próxima fase: testes E2E em Chromium/Firefox/WebKit, armazenamento IndexedDB com migração e backup, política de segurança CSP, identidade/SSO e backend auditável.
+
+### Validação
+- Workflow automatizado: pendente de execução no branch sinth-webos-v0.9.
+- Testes reais em navegadores/dispositivos: pendentes; não declarar homologação antes de executar a matriz E2E.
