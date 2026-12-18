@@ -1,5 +1,5 @@
-/* Sinth WebOS 0.9 — cache offline conservador */
-const CACHE='sinth-webos-shell-v0.10';
+/* Sinth WebOS Beta 1.0 — cache offline conservador */
+const CACHE='sinth-webos-shell-beta-1.0';
 const SHELL=['./','./index.html','./desktop.html','./sinth-storage.js','./manifest.webmanifest','./assets/sinth-cosmos.jpg','./assets/sinth-icon.svg'];
 self.addEventListener('install',event=>{
   event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL)).then(()=>self.skipWaiting()));
