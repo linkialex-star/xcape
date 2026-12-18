@@ -188,6 +188,7 @@ html,body{background:#070b10;color:#edf7fc}
 #desktop{background:#080d14!important;color:#f2f8fc}
 #desktop:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 52% 46%,#073b5b66,transparent 42%),radial-gradient(circle at 12% 18%,#8ddfff55 0 1px,transparent 1.5px),radial-gradient(circle at 72% 22%,#8ddfff88 0 1px,transparent 1.5px),radial-gradient(circle at 87% 73%,#8ddfff66 0 1px,transparent 1.5px),radial-gradient(circle at 26% 82%,#8ddfff66 0 1px,transparent 1.5px),linear-gradient(135deg,#05080d,#0b1722 58%,#07111a)}
 #desktop:after{content:"";position:absolute;z-index:0;pointer-events:none;width:min(58vw,650px);aspect-ratio:1;left:50%;top:47%;transform:translate(-50%,-50%);border-radius:50%;opacity:.72;background:radial-gradient(circle,#06131d 0 8%,#2ac4ff 8.3% 8.7%,#0a2538 9% 21%,transparent 21.4%),repeating-radial-gradient(circle,#51caff24 0 1px,transparent 2px 17px),conic-gradient(from 12deg,transparent,#1f9ed455,transparent,#8bdfff44,transparent);box-shadow:0 0 80px #007eb744,inset 0 0 70px #007eb733}
+.wallpaper-mark{z-index:1;font-size:clamp(38px,8vw,92px);font-weight:900;letter-spacing:.24em;color:#a7eaff;opacity:.2;text-shadow:0 0 30px #28b8f5;pointer-events:none}.window.maximizing{transform:scale(.985)}
 .brand{color:#e8f8ff;text-shadow:0 1px 8px #000}.brand-mark{border:1px solid #55c8ff;background:#0d2838;color:#8be0ff;border-radius:50%}
 .session-switcher{display:none!important}
 .desktop-icons{top:66px;left:12px;width:92px;z-index:8;gap:5px}
@@ -230,7 +231,7 @@ html,body{background:#070b10;color:#edf7fc}
 #sinth-boot{background:#05090e}#sinth-boot .brand-word{color:#e7f9ff;text-shadow:0 1px 0 #fff,0 2px 0 #7799aa,0 3px 0 #24475a,0 0 28px #55c8ff77}#sinth-boot .sub-word{color:#8bdfff}
 @media(max-width:640px){#windows{inset:0 0 54px 0}.desktop-icons{top:53px;left:8px;right:8px;width:auto;grid-template-columns:repeat(4,minmax(0,1fr));z-index:2}.desk-icon{width:auto;min-height:55px}.window{left:6px!important;top:116px!important;width:calc(100% - 12px)!important;height:calc(100% - 122px)!important;min-width:0;min-height:0}.window.maximized{inset:0!important;width:100%!important;height:100%!important}.control-grid{grid-template-columns:1fr}#start-menu{left:6px;right:6px;bottom:60px;width:auto}#language-menu{right:72px;bottom:58px}.tray{gap:5px}}
 @media(prefers-reduced-motion:reduce){.window,#start-menu{transition:none!important}}
-</style></head><body><div id="sinth-boot" role="status" aria-label="Iniciando Sinth Web OS"><div class="wafer"></div><div class="engraving"><div class="brand-word">Sinth</div><div class="sub-word">WEB OS</div><div class="boot-line"></div><div class="boot-caption">Inicializando ambiente</div></div></div><main id="desktop" data-session="xp"><div class="wallpaper-mark">▱</div><div class="brand"><span class="brand-mark">S</span><span>SINTH WEBOS</span></div><nav class="session-switcher" aria-label="Escolher sessão visual"><button type="button" data-session-choice="xp" aria-pressed="true">XP</button><button type="button" data-session-choice="7" aria-pressed="false">7 · Aero</button><button type="button" data-session-choice="10" aria-pressed="false">10 · Tiles</button></nav>
+</style></head><body><div id="sinth-boot" role="status" aria-label="Iniciando Sinth Web OS"><div class="wafer"></div><div class="engraving"><div class="brand-word">Sinth</div><div class="sub-word">WEB OS</div><div class="boot-line"></div><div class="boot-caption">Inicializando ambiente</div></div></div><main id="desktop" data-session="xp"><div class="wallpaper-mark"><span>SINTH</span></div><div class="brand"><span class="brand-mark">S</span><span>SINTH WEBOS</span></div><nav class="session-switcher" aria-label="Escolher sessão visual"><button type="button" data-session-choice="xp" aria-pressed="true">XP</button><button type="button" data-session-choice="7" aria-pressed="false">7 · Aero</button><button type="button" data-session-choice="10" aria-pressed="false">10 · Tiles</button></nav>
 <div class="desktop-icons">
 <button class="desk-icon" data-app="documents"><span class="glyph">📁</span><span>Documentos</span></button>
 <button class="desk-icon" data-app="trash"><span class="glyph">🗑️</span><span>Lixeira</span></button>
@@ -266,7 +267,7 @@ html,body{background:#070b10;color:#edf7fc}
 <script>
 (()=> {
 const $=s=>document.querySelector(s),root=$('#windows'),menu=$('#start-menu'),tasks=$('#task-apps');
-const bootScreen=$('#sinth-boot');window.setTimeout(()=>bootScreen?.classList.add('boot-out'),3000);window.setTimeout(()=>bootScreen?.remove(),3550);
+const bootScreen=$('#sinth-boot');window.setTimeout(()=>bootScreen?.classList.add('boot-out'),2500);window.setTimeout(()=>bootScreen?.remove(),3000);
 let z=10,n=0,active=null;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
