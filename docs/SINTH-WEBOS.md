@@ -1,6 +1,6 @@
 # Sinth WebOS
 
-**Versão:** 0.3.0 — experiência adaptável a telefone, tablet e desktop  
+**Versão:** 0.4.0 — menu compacto, bandeja do sistema e aplicativos integrados  
 **Data:** 17/12/2026
 
 ## Objetivo
@@ -8,7 +8,7 @@ Desktop web funcional, simples e sofisticado, com janelas independentes, barra d
 
 ## Arquitetura em camadas
 1. **Sinth Shell:** HTML/CSS/JavaScript hospedável como site estático no GitHub Pages.
-2. **Aplicativos web:** Arquivos (workspace demonstrativo), Notas (localStorage), Terminal demonstrativo, Calculadora, Configurações e Sobre.
+2. **Aplicativos web:** Documentos/Lixeira (workspace virtual), Writer, Calc, Excel, Firefox experimental, Paint, Notas, Calculadora e Configurações. Persistência local no navegador.
 3. **Linux Runtime (próxima fase):** kernel Linux convidado executado no navegador via emulador x86/WebAssembly.
 4. **Persistência e segurança:** armazenamento local no protótipo; integração futura opcional, sem permissões implícitas ao computador.
 
@@ -32,7 +32,7 @@ Referências: [v86](https://github.com/copy/v86), [WebVM](https://github.com/lea
 - [x] Notas com salvamento automático no navegador.
 - [x] Calculadora.
 - [x] Terminal demonstrativo com comandos locais limitados.
-- [x] Configurações de aparência.
+- [x] Configurações de aparência.\n- [x] Menu compacto com programas, Documentos, Configurações e encerramento de sessão.\n- [x] Bandeja com estado de conexão e atalhos de aplicativos em segundo plano.\n- [x] Writer web simplificado com salvamento local.\n- [x] Calc e Excel web simplificados com planilhas locais.\n- [x] Navegador experimental com opção de abrir em nova aba.\n- [x] Paint com desenho e exportação PNG.\n- [x] Documentos e Lixeira virtuais.
 - [ ] Kernel Linux real inicializando no navegador.
 - [ ] Terminal conectado ao shell Linux convidado.
 - [ ] Sistema de arquivos virtual Linux persistente.
@@ -100,3 +100,22 @@ O shell apresenta três composições responsivas:
 - **Desktop (acima de 1024 px):** experiência de janelas livres, arraste com mouse, barra de tarefas e menu completo.
 
 A adaptação também responde à rotação e ao redimensionamento da janela. XP Luna, Windows 7 Aero e Windows 10 Tiles continuam selecionáveis em qualquer dispositivo. O comportamento depende do espaço de viewport e da capacidade de toque, não apenas do nome comercial do aparelho.
+
+
+## Versão 0.4.0 — organização do desktop e aplicativos
+
+### Menu e área de trabalho
+- Menu Iniciar compacto, com lista pesquisável de programas e coluna de acesso a Documentos, Programas, Configurações e Finalizar sessão.
+- Área de trabalho reduzida a três atalhos: Documentos, Lixeira e Programa.
+- Bandeja direita da barra de tarefas: estado online/offline informado pelo navegador, relógio e atalhos para apps abertos em segundo plano.
+
+### Aplicativos incluídos
+- **LibreOffice Writer (adaptado):** editor de texto no navegador, com salvamento local.
+- **LibreOffice Calc (adaptado):** planilha editável no navegador.
+- **Excel (compatibilidade visual):** segunda planilha local, independente do Calc.
+- **Firefox (navegador experimental):** campo de endereço e visualização incorporada; sites que bloqueiam iframe podem ser abertos em nova aba.
+- **Paint:** tela de desenho, cor, espessura do pincel, limpeza e exportação PNG.
+- **Documentos e Lixeira:** estrutura virtual local, com criação de pastas/itens, exclusão e restauração.
+
+### Limites conhecidos
+Esses aplicativos são implementações web simplificadas com identidade própria. Não são os pacotes oficiais instalados. A grade de planilha ainda não importa/exporta ODS/XLSX nem calcula fórmulas; o Writer ainda não exporta ODT/DOCX. O navegador não consegue incorporar sites que bloqueiam iframes. O workspace não tem acesso irrestrito aos arquivos físicos do aparelho.
