@@ -22,3 +22,9 @@ jobs:
           node-version: 22
       - name: Verify Sinth WebOS assets and scripts
         run: node --test sinth-webos/tests/*.test.mjs
+      - name: Install Playwright and Chromium
+        run: |
+          npm install --no-save playwright@1.58.0
+          npx playwright install --with-deps chromium
+      - name: Exercise desktop workflows in Chromium
+        run: node sinth-webos/tests/e2e.mjs
