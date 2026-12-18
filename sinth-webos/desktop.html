@@ -231,6 +231,30 @@ html,body{background:#070b10;color:#edf7fc}
 #sinth-boot{background:#05090e}#sinth-boot .brand-word{color:#e7f9ff;text-shadow:0 1px 0 #fff,0 2px 0 #7799aa,0 3px 0 #24475a,0 0 28px #55c8ff77}#sinth-boot .sub-word{color:#8bdfff}
 @media(max-width:640px){#windows{inset:0 0 54px 0}.desktop-icons{top:53px;left:8px;right:8px;width:auto;grid-template-columns:repeat(4,minmax(0,1fr));z-index:2}.desk-icon{width:auto;min-height:55px}.window{left:6px!important;top:116px!important;width:calc(100% - 12px)!important;height:calc(100% - 122px)!important;min-width:0;min-height:0}.window.maximized{inset:0!important;width:100%!important;height:100%!important}.control-grid{grid-template-columns:1fr}#start-menu{left:6px;right:6px;bottom:60px;width:auto}#language-menu{right:72px;bottom:58px}.tray{gap:5px}}
 @media(prefers-reduced-motion:reduce){.window,#start-menu{transition:none!important}}
+
+/* 0.5.1 — controles de janela com contraste inequívoco */
+.window .titlebar .win-controls button[data-min],
+.window .titlebar .win-controls button[data-max]{
+  background:#e8f1f6!important;
+  color:#111!important;
+  border:1px solid #8295a3!important;
+  border-radius:2px!important;
+  box-shadow:none!important;
+  font-weight:800!important;
+  text-shadow:none!important;
+}
+.window .titlebar .win-controls button[data-close]{
+  background:#e81123!important;
+  color:#fff!important;
+  border:1px solid #b90d1b!important;
+  border-radius:2px!important;
+  box-shadow:none!important;
+  font-weight:900!important;
+  text-shadow:none!important;
+}
+.window .titlebar .win-controls button[data-close]:hover{background:#c50f1f!important}
+.window .titlebar .win-controls button[data-min]:hover,
+.window .titlebar .win-controls button[data-max]:hover{background:#d2e2ed!important}
 </style></head><body><div id="sinth-boot" role="status" aria-label="Iniciando Sinth Web OS"><div class="wafer"></div><div class="engraving"><div class="brand-word">Sinth</div><div class="sub-word">WEB OS</div><div class="boot-line"></div><div class="boot-caption">Inicializando ambiente</div></div></div><main id="desktop" data-session="xp"><div class="wallpaper-mark"><span>SINTH</span></div><div class="brand"><span class="brand-mark">S</span><span>SINTH WEBOS</span></div><nav class="session-switcher" aria-label="Escolher sessão visual"><button type="button" data-session-choice="xp" aria-pressed="true">XP</button><button type="button" data-session-choice="7" aria-pressed="false">7 · Aero</button><button type="button" data-session-choice="10" aria-pressed="false">10 · Tiles</button></nav>
 <div class="desktop-icons">
 <button class="desk-icon" data-app="documents"><span class="glyph">📁</span><span>Documentos</span></button>
