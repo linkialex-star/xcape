@@ -76,3 +76,16 @@ test('landing source link targets the maintained main branch', () => {
   assert.match(landing, /tree\/main\/sinth-webos/);
   assert.doesNotMatch(landing, /tree\/sinth-webos-v0\.9/);
 });
+
+test('0.10 workspace modules and apps are present', () => {
+  const storage = read('sinth-storage.js');
+  assert.match(desktop, /SinthStorage/);
+  assert.match(desktop, /title:'Sinth Studio · IDE'/);
+  assert.match(desktop, /title:'Backup e restauração'/);
+  assert.match(desktop, /sandbox="allow-scripts"/);
+  assert.match(desktop, /data-file-open/);
+  assert.match(storage, /indexedDB\.open\(DB,1\)/);
+  assert.match(storage, /sinth-workspace/);
+  assert.match(worker, /sinth-storage\.js/);
+  assert.match(worker, /shell-v0\.10/);
+});
