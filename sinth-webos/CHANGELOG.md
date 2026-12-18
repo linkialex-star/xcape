@@ -49,3 +49,25 @@
 - Ajuste ao redimensionamento e à rotação da tela; janelas são reposicionadas para permanecer na área visível.
 - Suporte a áreas seguras (notch e indicadores de gesto), altura dinâmica de viewport e preferência por movimento reduzido.
 - As três sessões visuais (XP Luna, Windows 7 Aero e Windows 10 Tiles) permanecem disponíveis nos três formatos.
+
+
+## 0.4.0 — menu compacto, bandeja do sistema e aplicativos
+
+- Menu Iniciar compacto, com acesso aos programas instalados, Documentos, Configurações e Finalizar sessão.
+- Área de trabalho simplificada: apenas Documentos, Lixeira e Programa.
+- Bandeja à direita da barra de tarefas com indicador de conexão à Internet e atalhos para aplicativos em segundo plano.
+- LibreOffice Writer adaptado: edição de texto e salvamento local.
+- LibreOffice Calc e Excel adaptados: planilhas editáveis e armazenamento local no navegador.
+- Firefox integrado como navegador web experimental, com opção de abrir páginas em nova aba quando o site bloquear incorporação.
+- Paint adaptado: desenho por toque ou mouse, escolha de cor e espessura e exportação PNG.
+- Explorador com Documentos e Lixeira virtuais, com criação de pastas/itens, exclusão e restauração.
+- Finalização de sessão com tela de encerramento e opção de iniciar novamente.
+- Mantidas as três sessões visuais e os layouts responsivos.
+
+### Limitações da versão 0.4.0
+- Os aplicativos de produtividade são implementações simplificadas no navegador, não pacotes oficiais LibreOffice, Microsoft Excel ou Mozilla Firefox.
+- Writer salva conteúdo no armazenamento local; exportação ODT/DOCX ainda não integrada.
+- Calc/Excel salvam a grade localmente; importação/exportação XLSX/ODS e cálculo de fórmulas ainda não integrados.
+- O navegador depende do suporte de cada site a iframes; abrir em nova aba é a alternativa.
+- Documentos e Lixeira são um workspace virtual no navegador, não acesso irrestrito ao armazenamento do dispositivo.
+- O indicador de Internet reflete o estado de rede reportado pelo navegador, não uma medição de velocidade.
