@@ -801,3 +801,16 @@ O repositório também registra o projeto **AppWeb**, um portal web para autenti
 Escopo, arquitetura, etapas, critérios de aceite, segurança, backup e histórico estão em **[docs/APPWEB.md](docs/APPWEB.md)**.
 
 **Estado em 17/12/2026:** planejamento inicial registrado; interface, servidor MeshCentral, agente Windows e integração ainda não implantados. Próxima etapa: confirmar se o PC Windows também será o host do servidor e se o acesso será privado ou pela internet pública.
+
+
+---
+
+## Sinth WebOS — Desktop Web
+
+Projeto experimental: **Sinth WebOS**, desktop web com interface em janelas, barra de tarefas, menu e aplicativos.
+
+- Preview: [sinth-webos/index.html](sinth-webos/index.html)
+- Arquitetura e roadmap: [docs/SINTH-WEBOS.md](docs/SINTH-WEBOS.md)
+- Interface inicial: janelas móveis, minimizar/maximizar/fechar, Arquivos demonstrativo, Notas persistentes no navegador, Calculadora, Terminal demonstrativo e Configurações.
+
+**Nota técnica:** a versão 0.1.0 é um shell desktop web funcional, mas ainda não contém kernel Linux. A camada Linux real será avaliada com v86/WebAssembly e imagem mínima Alpine Linux. O terminal atual não executa comandos do host nem de um kernel convidado.
