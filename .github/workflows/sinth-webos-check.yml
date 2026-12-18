@@ -1,0 +1,24 @@
+name: Sinth WebOS 0.9 quality checks
+on:
+  push:
+    branches: [main, sinth-webos-v0.9]
+    paths:
+      - 'sinth-webos/**'
+      - '.github/workflows/sinth-webos-check.yml'
+  pull_request:
+    paths:
+      - 'sinth-webos/**'
+      - '.github/workflows/sinth-webos-check.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify Sinth WebOS assets and scripts
+        run: node --test sinth-webos/tests/*.test.mjs
