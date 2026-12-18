@@ -80,7 +80,7 @@ try {
   await ide.locator('#ide-language').selectOption('javascript');
   await ide.locator('#ide-code').fill('document.body.innerHTML = "<h2>IDE_OK</h2>";');
   await ide.locator('[data-ide-run]').click();
-  await ide.waitForTimeout(250);
+  await page.waitForTimeout(250);
   if(await ide.locator('#ide-preview').contentFrame().locator('h2').textContent()!=='IDE_OK')throw new Error('IDE preview failed');
   const codeDownload=page.waitForEvent('download');
   await ide.locator('[data-ide-download]').click();
