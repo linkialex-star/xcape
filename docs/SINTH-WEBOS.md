@@ -1,6 +1,6 @@
 # Sinth WebOS
 
-**Versão:** 0.1.0 — preview inicial  
+**Versão:** 0.2.0 — desktop com identidade visual clássica  
 **Data:** 17/12/2026
 
 ## Objetivo
@@ -82,3 +82,10 @@ Abra `sinth-webos/index.html` no navegador ou publique a pasta no GitHub Pages. 
 - `sinth-webos/index.html` é a página pública de apresentação, avaliação e acesso à versão.
 - `sinth-webos/desktop.html` contém o ambiente desktop executável.
 - A página inicial descreve recursos disponíveis, itens demonstrativos, limitações e próximos passos.
+
+ 
+### 18/12/2026 — Sinth WebOS 0.2.0
+- Landing page e desktop atualizados para uma identidade visual clássica mais expressiva: céu azul, paisagem verde, superfícies claras, molduras azuis, botão Iniciar verde e barra translúcida.
+- Revisão final aplicada após as camadas anteriores de CSS, substituindo visualmente a direção escura/grafite.
+- Metadados, títulos e documentação atualizados para 0.2.0.
+- Aplicativos e limitações técnicas permanecem conforme estado real do protótipo; terminal ainda demonstrativo e kernel Linux não integrado.
