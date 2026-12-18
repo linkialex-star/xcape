@@ -67,17 +67,17 @@ Abra `sinth-webos/index.html` no navegador ou publique a pasta no GitHub Pages. 
 - Commit:
 ~~~
 
-### 17/12/2026 — revisão visual Windows 10
+### 17/12/2026 — revisão visual desktop clássico
 - Substituída a estética translúcida/arredondada por uma linguagem desktop clássica inspirada no Windows 10.
 - Barra de tarefas escura e reta, botão Iniciar quadrado, menu alinhado ao canto inferior esquerdo e janelas retangulares com barra de título clara.
 - Ícones de desktop reorganizados em coluna no desktop; layout responsivo mantido para telas pequenas.
 - Aplicativos e interações existentes preservados.
 
-### Diretriz de identidade visual independente
-- O Sinth WebOS não utiliza ativos de propriedade da Microsoft nem reproduz identidade visual proprietária.
-- Não incorporar logotipos, ícones, fontes exclusivas, wallpapers, sons, nomes de produtos ou outros recursos protegidos de terceiros.
-- A interface usa convenções genéricas de desktop (janelas, barra de tarefas, menu de aplicativos e área de trabalho), com composição, paleta grafite/bronze, tipografia de sistema e componentes próprios.
-- Referências a sistemas conhecidos devem orientar somente usabilidade e organização funcional, nunca cópia de ativos ou elementos distintivos.
+### Diretriz de identidade visual aberta
+- A interface pode utilizar convenções comuns de sistemas desktop: janelas, painéis, barras de tarefas, menus de aplicativos, cantos arredondados, transparências, ícones funcionais e diferentes paletas.
+- Referências de usabilidade podem incluir ambientes Linux como Zorin OS e Linux Mint, sem exclusividade de estilo ou restrição artificial a cores e formas genéricas.
+- A identidade própria do Sinth está na composição, marca, nomenclatura, experiência e componentes desenvolvidos para o projeto.
+- Evitar copiar logotipos, ilustrações, fontes licenciadas, wallpapers ou outros ativos específicos de terceiros; isso não impede o uso de padrões visuais comuns de interface.
 
 ### Página de entrada e avaliação — 0.1
 - `sinth-webos/index.html` é a página pública de apresentação, avaliação e acesso à versão.
