@@ -1,6 +1,6 @@
 # Sinth WebOS
 
-**Versão:** 0.4.1 — correções de funcionamento nos aplicativos  
+**Versão:** 0.5.0 — Sinth Dark e ferramentas ampliadas  
 **Data:** 17/12/2026
 
 ## Objetivo
@@ -137,3 +137,36 @@ Esses aplicativos são implementações web simplificadas com identidade própri
 - Calc/Excel ainda não calculam fórmulas nem importam/exportam ODS/XLSX.
 - Writer não exporta ODT/DOCX.
 - Arquivos são registros virtuais armazenados no navegador, não arquivos reais do sistema.
+
+
+## Versão 0.5.0 — estado funcional e limites
+
+### Shell e interface
+- Identidade Sinth Dark em preto/grafite, azul-claro para foco, seleção e ações; linhas retas e maior contraste.
+- Fundo cósmico procedural com núcleo gráfico inspirado em wafer de silício e marca Sinth.
+- Apresentação inicial de três segundos; depois o desktop é exibido.
+- Área de ícones isolada da área de janelas; no celular, janelas abrem abaixo dos atalhos.
+- Menu Iniciar com animação e botão circular com árvore.
+- Painel de Controle em ícone próprio no desktop, sem painel persistente ocupando a tela.
+- Animações de abertura, minimização, maximização e fechamento.
+
+### Painel de Controle
+- Aparência e cor de destaque.
+- Idioma PT-BR padrão e English (US), com seletor PT/US na bandeja.
+- Relógio com seleção de fuso horário e formato de 12/24 horas.
+- Volume dos elementos de áudio/vídeo da página e teste sonoro.
+- Gravação de tela via MediaDevices/MediaRecorder, sujeita às permissões do navegador.
+
+### Ferramentas
+- **Sinth Writer:** formatação básica, listas, alinhamento, links, desfazer/refazer e salvamento local; exporta TXT, HTML, RTF, DOCX e ODT.
+- **Sinth Calc / Excel:** grade editável, fórmulas aritméticas e funções SUM, AVERAGE, MIN, MAX e COUNT; importa CSV e exporta CSV, TSV e XLSX.
+- **Sinth Paint:** lápis, borracha, linha, retângulo, elipse, texto, importação de imagem, desfazer, persistência local e exportação PNG.
+- **Navegador:** campo de endereço e pesquisa funcional, abre destinos em nova aba usando o navegador do dispositivo.
+
+### Limitações
+- Não é um sistema operacional instalado, não controla o volume global do dispositivo e não acessa livremente os arquivos físicos.
+- A gravação exige contexto seguro (HTTPS), permissão do usuário e suporte do navegador.
+- O módulo Navegador não incorpora o motor Firefox.
+- Os editores são ferramentas web simplificadas. Exportações DOCX/ODT/XLSX fornecem interoperabilidade básica, não substituem os pacotes oficiais.
+- O fundo cósmico é desenhado proceduralmente em CSS; não é uma fotografia incorporada ao repositório.
+- Dados permanecem no armazenamento local do navegador.
