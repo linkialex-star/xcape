@@ -118,8 +118,8 @@ try {
   if(!JSON.stringify(await page.evaluate(()=>JSON.parse(localStorage.getItem('sinth-files')))).includes('beta shell works'))throw new Error('Terminal workspace persistence failed');
   await terminal.locator('[data-close]').click();
   const calendar=await openApp('calendar');
-  page.once('dialog',dialog=>dialog.accept('Reunião de homologação'));page.once('dialog',dialog=>dialog.accept('14:30'));
-  await calendar.locator('[data-cal-add]').click();
+  const calendarDialogs=['Reunião de homologação','14:30'];const onCalendarDialog=dialog=>dialog.accept(calendarDialogs.shift()||'');page.on('dialog',onCalendarDialog);
+  await calendar.locator('[data-cal-add]').click();await page.waitForTimeout(150);page.off('dialog',onCalendarDialog);
   if(!(await calendar.locator('#calendar-events').textContent()).includes('Reunião de homologação'))throw new Error('Calendar event creation failed');
   if(!JSON.stringify(await page.evaluate(()=>JSON.parse(localStorage.getItem('sinth-calendar')))).includes('Reunião de homologação'))throw new Error('Calendar persistence failed');
   const sys=await openApp('system');
