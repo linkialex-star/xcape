@@ -75,11 +75,31 @@ try {
   const png=page.waitForEvent('download');
   await paint.locator('[data-paint-save]').click();
   if(!(await png).suggestedFilename().endsWith('.png'))throw new Error('Paint PNG export did not produce a file');
+
+  const ide=await openApp('ide');
+  await ide.locator('#ide-language').selectOption('javascript');
+  await ide.locator('#ide-code').fill('document.body.innerHTML = "<h2>IDE_OK</h2>";');
+  await ide.locator('[data-ide-run]').click();
+  await ide.waitForTimeout(250);
+  if(await ide.locator('#ide-preview').contentFrame().locator('h2').textContent()!=='IDE_OK')throw new Error('IDE preview failed');
+  const codeDownload=page.waitForEvent('download');
+  await ide.locator('[data-ide-download]').click();
+  if(!(await codeDownload).suggestedFilename().endsWith('.js'))throw new Error('IDE source download failed');
+  const backup=await openApp('backup');
+  const jsonDownload=page.waitForEvent('download');
+  await backup.locator('[data-backup-export]').click();
+  if(!(await jsonDownload).suggestedFilename().endsWith('.json'))throw new Error('Backup export failed');
+  await page.waitForFunction(()=>window.SinthStorage&&window.SinthStorage.backend()==='IndexedDB',{timeout:8000});
+  await page.evaluate(()=>localStorage.setItem('sinth-idb-e2e','persisted'));
+  await page.waitForFunction(async()=>{const db=await new Promise((resolve,reject)=>{const r=indexedDB.open('sinth-workspace');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});return await new Promise(resolve=>{const tx=db.transaction('kv','readonly'),r=tx.objectStore('kv').get('sinth-idb-e2e');r.onsuccess=()=>resolve(r.result?.value==='persisted');r.onerror=()=>resolve(false)})});
+  await page.reload();
+  await page.waitForFunction(()=>localStorage.getItem('sinth-idb-e2e')==='persisted');
+
   await page.waitForTimeout(800);
   const sw=await page.evaluate(()=>('serviceWorker'in navigator));
   if(!sw)throw new Error('Service Worker API unavailable in Chromium test context');
   if(errors.length)throw new Error('Browser runtime errors: '+errors.join(' | '));
-  process.stdout.write(JSON.stringify({ok:true,checks:['Writer sanitizer, formatting, HTML export and persistence','notes persistence','minimize/restore/maximize/close','system diagnostics','Calc SUM formula','CSV download','Paint PNG download','Service Worker API'],formulaResult}));
+  process.stdout.write(JSON.stringify({ok:true,checks:['Writer sanitizer, formatting, HTML export and persistence','notes persistence','IDE sandbox preview and source download','workspace JSON backup','IndexedDB mirror and reload persistence','minimize/restore/maximize/close','system diagnostics','Calc SUM formula','CSV download','Paint PNG download','Service Worker API'],formulaResult}));
 } finally {
   await browser.close();
   await new Promise(resolveClose=>server.close(resolveClose));
