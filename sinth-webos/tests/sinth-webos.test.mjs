@@ -11,7 +11,7 @@ const worker = read('sw.js');
 const manifest = JSON.parse(read('manifest.webmanifest'));
 
 test('desktop HTML contains one parseable application script', () => {
-  const scripts = [...desktop.matchAll(/<script[^>]*>([\\s\\S]*?)<\\/script>/gi)];
+  const scripts = [...desktop.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/gi)];
   assert.ok(scripts.length >= 1, 'inline application script missing');
   for (const match of scripts) new vm.Script(match[1]);
 });
@@ -29,20 +29,20 @@ test('PWA manifest has a valid standalone launch target', () => {
 });
 
 test('all precached shell assets exist', () => {
-  const match = worker.match(/const SHELL=\\[([\\s\\S]*?)\\];/);
+  const match = worker.match(/const SHELL=\[([\s\S]*?)\];/);
   assert.ok(match, 'precache list missing');
   const paths = [...match[1].matchAll(/'([^']+)'/g)].map(x => x[1]);
   for (const path of paths) {
     if (path === './') continue;
-    assert.ok(existsSync(new URL(path.replace(/^\\.\\//, ''), root)), `missing offline asset: ${path}`);
+    assert.ok(existsSync(new URL(path.replace(/^\.\//, ''), root)), `missing offline asset: ${path}`);
   }
 });
 
 test('diagnostics app is registered and reachable from Start', () => {
-  assert.match(desktop, /health:\\{title:'Integridade do sistema'/);
+  assert.match(desktop, /health:\{title:'Integridade do sistema'/);
   assert.match(desktop, /data-launch="health"/);
   assert.match(desktop, /data-run-diagnostics/);
-  assert.match(desktop, /function runDiagnostics\\(/);
+  assert.match(desktop, /function runDiagnostics\(/);
 });
 
 test('window controls expose all three actions', () => {
