@@ -1,6 +1,25 @@
 # Sinth WebOS — histórico de versões
 
-## 0.9.1 — segurança e estabilidade (em validação)
+## 0.10.0 — Workspace persistente e extensível
+
+### Implementado nesta versão
+- Ponte IndexedDB com migração inicial das chaves sinth-* do localStorage e espelhamento compatível; fallback automático quando IndexedDB não estiver disponível.
+- Backup JSON local com exportação e restauração validada, limite de arquivo, confirmação e escopo restrito às chaves Sinth.
+- Sinth Studio: editor local de HTML, CSS e JavaScript, persistência por linguagem, download do código e prévia em iframe sandbox sem acesso à origem do sistema.
+- Explorador: criação de documentos e pastas, edição simples, exclusão para Lixeira, restauração e esvaziamento confirmado.
+- Service Worker inclui o módulo de persistência no cache do shell.
+
+### Limites deliberados
+- IndexedDB recebe um espelho; localStorage permanece como camada síncrona de compatibilidade nesta etapa. A migração integral será gradual.
+- Perfis autenticados, marketplace remoto, FTP, sincronização multiusuário e permissões corporativas exigem backend e não são simulados no GitHub Pages.
+- IDE não equivale a ambiente profissional completo; execução ocorre em iframe sandbox com origem opaca.
+- Arquivos e pastas são virtuais, sem acesso ao disco do aparelho.
+
+### Validação
+- CI amplia os testes estáticos e E2E em Chromium para IDE, backup, IndexedDB e persistência após recarga.
+- Firefox, WebKit e dispositivos móveis permanecem fora da matriz automatizada atual.
+
+## 0.9.1 — segurança e estabilidade
 
 ### Alterações implementadas nesta branch
 - Writer: conteúdo HTML persistido é sanitizado antes de ser restaurado; a lista permitida mantém formatação textual básica e remove scripts, elementos ativos, atributos de evento e marcação não autorizada.
@@ -11,7 +30,7 @@
 - E2E: adicionado cenário Chromium para carga maliciosa no Writer, preservação de formatação, persistência, reabertura e exportação HTML.
 
 ### Limites e validação
-- Esta branch ainda não está publicada em produção. A validação depende do workflow de CI.
+- Versão 0.9.1 incorporada à main; conferir o deploy antes de anunciar uma atualização pública.
 - CSP estrita não foi ativada: o desktop ainda contém CSS e JavaScript inline, e uma política restritiva aplicada agora bloquearia o aplicativo. A migração para arquivos externos/hashes e a política de cabeçalhos devem ser tratadas como etapa própria.
 - A sanitização reduz o risco de XSS no conteúdo do Writer, mas não substitui uma auditoria de segurança de todos os aplicativos e caminhos de importação/exportação.
 - Testes E2E em Chromium não equivalem a homologação em Firefox, Safari/WebKit ou dispositivos móveis.
