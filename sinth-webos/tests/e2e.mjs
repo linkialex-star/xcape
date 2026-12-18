@@ -8,7 +8,7 @@ const mime = {'.html':'text/html; charset=utf-8','.js':'text/javascript; charset
 const server = createServer(async (req,res) => {
   try {
     const pathname = decodeURIComponent(new URL(req.url,'http://localhost').pathname);
-    const relative = pathname === '/' ? 'index.html' : pathname.replace(/^\\//,'');
+    const relative = pathname === '/' ? 'index.html' : pathname.replace(/^\//,'');
     const file = resolve(base,relative);
     if(file!==base && !file.startsWith(base+sep)){res.writeHead(403).end();return;}
     const data=await readFile(file);
