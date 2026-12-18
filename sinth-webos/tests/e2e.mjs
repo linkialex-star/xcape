@@ -111,11 +111,33 @@ try {
   await page.reload();
   await page.waitForFunction(()=>localStorage.getItem('sinth-idb-e2e')==='persisted');
 
+  const terminal=await openApp('terminal');
+  const command=async value=>{await terminal.locator('#terminal-input').fill(value);await terminal.locator('#terminal-input').press('Enter')};
+  await command('touch beta-e2e.txt');await command('write beta-e2e.txt "beta shell works"');await command('cat beta-e2e.txt');
+  if(!(await terminal.locator('#terminal-output').textContent()).includes('beta shell works'))throw new Error('Terminal virtual file commands failed');
+  if(!JSON.stringify(await page.evaluate(()=>JSON.parse(localStorage.getItem('sinth-files')))).includes('beta shell works'))throw new Error('Terminal workspace persistence failed');
+  await terminal.locator('[data-close]').click();
+  const calendar=await openApp('calendar');
+  page.once('dialog',dialog=>dialog.accept('Reunião de homologação'));page.once('dialog',dialog=>dialog.accept('14:30'));
+  await calendar.locator('[data-cal-add]').click();
+  if(!(await calendar.locator('#calendar-events').textContent()).includes('Reunião de homologação'))throw new Error('Calendar event creation failed');
+  if(!JSON.stringify(await page.evaluate(()=>JSON.parse(localStorage.getItem('sinth-calendar')))).includes('Reunião de homologação'))throw new Error('Calendar persistence failed');
+  const sys=await openApp('system');
+  if(!(await sys.locator('#system-stats').textContent()).includes('Beta 1.0'))throw new Error('System information app failed');
+  if(await sys.locator('#system-capabilities .diagnostic-item').count()<4)throw new Error('System capabilities list incomplete');
+  const background=await openApp('notes');
+  const manager=await openApp('taskmgr');
+  if(await manager.locator('#task-processes tr').count()<2)throw new Error('Task manager did not list active apps');
+  const noteId=await background.getAttribute('data-id');
+  await manager.locator('[data-task-kill="'+noteId+'"]').click();
+  if(await page.locator('.window[data-app="notes"]').count()!==0)throw new Error('Task manager did not terminate desktop app');
+  await manager.locator('[data-task-refresh]').click();
+
   await page.waitForTimeout(800);
   const sw=await page.evaluate(()=>('serviceWorker'in navigator));
   if(!sw)throw new Error('Service Worker API unavailable in Chromium test context');
   if(errors.length)throw new Error('Browser runtime errors: '+errors.join(' | '));
-  process.stdout.write(JSON.stringify({ok:true,checks:['Writer sanitizer, formatting, HTML export and persistence','notes persistence','IDE sandbox preview and source download','workspace JSON backup','IndexedDB mirror and reload persistence','virtual file create/edit/delete/restore','minimize/restore/maximize/close','system diagnostics','Calc SUM formula','CSV download','Paint PNG download','Service Worker API'],formulaResult}));
+  process.stdout.write(JSON.stringify({ok:true,checks:['Writer sanitizer, formatting, HTML export and persistence','notes persistence','IDE sandbox preview and source download','workspace JSON backup','IndexedDB mirror and reload persistence','virtual file create/edit/delete/restore','minimize/restore/maximize/close','system diagnostics','virtual terminal commands and workspace CRUD','calendar event create/persist','task manager process termination','system information and browser capabilities','Calc SUM formula','CSV download','Paint PNG download','Service Worker API'],formulaResult}));
 } finally {
   await browser.close();
   await new Promise(resolveClose=>server.close(resolveClose));
